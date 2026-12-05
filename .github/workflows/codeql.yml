@@ -34,3 +34,11 @@ jobs:
       - uses: github/codeql-action/analyze@v4
         with:
           category: "/language:${{ matrix.language }}"
+      - name: Upload SARIF for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codeql-results-${{ matrix.language }}
+          path: results/*.sarif
+          if-no-files-found: warn
+          retention-days: 7
