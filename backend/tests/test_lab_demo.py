@@ -167,7 +167,7 @@ def test_verbose_error_signature_is_reported_without_copying_trace_contents():
     findings = run_page_checks("https://scanner.example/lab-demo/insecure/product", response)
     verbose = next(x for x in findings if x.check_id == "disclosure.verbose_errors")
     assert verbose.status == "WARNING"
-    assert "SQLite" not in verbose.evidence
+    assert "near quote syntax error" not in verbose.evidence
     assert "verbose error signature" in verbose.evidence
 
 
