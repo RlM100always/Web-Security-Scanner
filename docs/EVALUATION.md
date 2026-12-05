@@ -58,9 +58,11 @@ Run the repeatable scanner evaluation from the repository root with the deployme
 
 The script records scan duration, page coverage, expected checks, detections, false positives, false negatives and calculated rates in JSON. It exits non-zero if the detection or false-positive targets are missed.
 
-## 5. Compare with OWASP ZAP Baseline
+## 5. Compare with a targeted OWASP ZAP passive scan
 
-The ZAP baseline scan is a separate passive comparison. It does not replace the scanner's planted-vulnerability ground truth and differences between tools must be reviewed rather than treated as proof that one tool is correct.
+The ZAP runner starts a local ZAP daemon and sends one GET request to the exact built-in demo URL. It waits for passive analysis and saves the standard ZAP JSON report. It does not spider the host, follow redirects, run active attacks or visit unrelated application routes. This keeps the comparison limited to the selected fixture page.
+
+This is a targeted passive comparison, not a full ZAP Baseline spider scan. It does not replace the scanner's planted-vulnerability ground truth, and differences between tools must be reviewed rather than treated as proof that one tool is correct.
 
 With Docker installed, run:
 
@@ -84,11 +86,11 @@ After the scanner changes are merged to `main`, the GitHub Actions workflow **Co
 
 1. Runs the SentinelScope Lab profile against both fixtures.
 2. Records the 20 planted check IDs, true positives, false negatives, false positives, false-positive rate, precision, detection rate, page coverage, duration, remediation and standards references.
-3. Runs OWASP ZAP Baseline against both fixtures.
+3. Runs a targeted OWASP ZAP passive scan against the exact secure and insecure demo URLs, without crawling the rest of the host.
 4. Produces a title-mapped comparison JSON and uploads all JSON evidence as a workflow artifact.
 
-The workflow fails its evaluation gate if detection is below 90%, if the secure fixture has more than one false positive, if either demo scan exceeds 60 seconds, or if the ZAP runner itself fails. ZAP alert exit codes for expected findings are retained as evidence and do not by themselves fail the gate.
+The workflow fails its evaluation gate if detection is below 90%, if the secure fixture has more than one false positive, if either SentinelScope demo scan exceeds 60 seconds, or if either ZAP JSON report cannot be generated and validated. ZAP alerts are retained as comparison evidence and do not by themselves fail the gate.
 
 The 60-second measurement is for these small, controlled demo fixtures. It must not be presented as a benchmark for larger sites or authenticated workflows. Use the artifact's actual measured values in the dissertation rather than copying the proposal targets as achieved results.
 
-The comparison script maps a limited set of ZAP alert titles to SentinelScope check IDs. This is a review aid, not proof that the two scanners have identical coverage. ZAP Baseline is passive; the Lab-only reflected-input, single-quote and HEAD-only dotfile checks are not equivalent to ZAP active scanning.
+The comparison script maps a limited set of ZAP alert titles to SentinelScope check IDs. This is a review aid, not proof that the two scanners have identical coverage. The targeted ZAP run is passive and requests only one demo page; the Lab-only reflected-input, single-quote and HEAD-only dotfile checks are not equivalent to ZAP active scanning.
