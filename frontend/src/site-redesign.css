@@ -440,3 +440,14 @@
   .publicSite .demoTargetCard p{min-height:0}
   .publicSite .heroStandardsText{font-size:10px;line-height:1.45}
 }
+
+
+/* Keep public page shells and the responsive product preview constrained to the viewport. */
+.publicSite #main-content{display:block;width:100%;max-width:100%;min-width:0;margin:0!important;padding:0!important;overflow-x:clip}
+.publicSite #main-content>main{display:block;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;overflow-x:clip}
+@media(max-width:720px){
+  .publicSite .pageHero.pageHeroVisual>.pageVisual{display:block!important;width:100%!important;max-width:100%!important;min-width:220px!important}
+  .publicSite .pageVisualWindow{display:block!important;width:100%!important;max-width:100%!important;min-width:220px!important}
+  .publicSite .pageVisualApp{display:block!important;width:100%!important;max-width:100%!important;min-width:220px!important}
+  .publicSite .pageVisualMain{display:block!important;width:100%!important;max-width:100%!important;min-width:220px!important}
+}
