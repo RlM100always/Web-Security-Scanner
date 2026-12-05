@@ -417,11 +417,11 @@ Two built-in demonstration targets are available on the deployed application:
 
 Add either exact URL to a project, confirm authorization, and select the Lab profile. Only these two exact paths are auto-verified by the application. The Lab profile runs bounded reflected-input, SQL-error and HEAD-only dotfile probes only against these fixtures; it never runs them against arbitrary targets. It also reports verbose error signatures without copying raw stack traces into finding evidence.
 
-See docs/DEMO_SITES.md and docs/EVALUATION.md for the expected behavior, evaluation metrics and OWASP ZAP Baseline comparison. Run the repeatable evaluation with:
+See docs/DEMO_SITES.md and docs/EVALUATION.md for the expected behavior, evaluation metrics and targeted OWASP ZAP passive comparison. Run the repeatable evaluation with:
 
     PYTHONPATH=backend PUBLIC_APP_URL=https://sentinelscope-web-security-scanner.onrender.com python tools/evaluate_demo.py
 
 
 ### Controlled evaluation evidence
 
-The **Controlled Demo Evaluation** GitHub Actions workflow runs the scanner against the built-in secure and intentionally insecure fixtures, then runs OWASP ZAP Baseline against both. It uploads the detection/false-positive metrics, scan durations, remediation evidence and ZAP comparison JSON as an artifact. The workflow enforces the proposal's 90% detection, one-or-fewer secure-site false positives and 60-second demo-scan targets; results must be read from the artifact and not assumed in advance.
+The **Controlled Demo Evaluation** GitHub Actions workflow runs the scanner against the built-in secure and intentionally insecure fixtures, then runs a targeted OWASP ZAP passive scan against each exact demo URL without crawling the rest of the host. It uploads the detection/false-positive metrics, scan durations, remediation evidence and ZAP comparison JSON as an artifact. The workflow enforces the proposal's 90% detection, one-or-fewer secure-site false positives and 60-second SentinelScope demo-scan targets; results must be read from the artifact and not assumed in advance.
