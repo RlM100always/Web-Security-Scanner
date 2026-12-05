@@ -13,7 +13,7 @@ The secure route returns a restrictive Content-Security-Policy, frame protection
 
 ## Intentionally insecure fixture
 
-The insecure route omits browser security headers and cookie flags, includes an X-Powered-By version banner, omits token-like fields from POST forms, and returns one dedicated non-executable custom-element marker without encoding in a `text/plain` response. The marker is not parsed as HTML. Other submitted search text is HTML-encoded so this public demonstration does not accept executable script payloads. Its product route returns a fixed simulated SQLite error for a single quote. No SQL statement is executed and no data is read or changed.
+The insecure route omits browser security headers and cookie flags, includes an X-Powered-By version banner, omits token-like fields from POST forms, and returns one dedicated non-executable custom-element marker as raw JSON string data. The marker is not parsed as HTML. Other submitted search text is HTML-encoded so this public demonstration does not accept executable script payloads. Its product route returns a fixed simulated SQLite error for a single quote. No SQL statement is executed and no data is read or changed.
 
 The insecure fixture also returns two harmless placeholder responses to HEAD requests for `/.env` and `/.git/HEAD`. They contain no real credentials or repository information. The secure fixture returns 404 for both paths.
 
