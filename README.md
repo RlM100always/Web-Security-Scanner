@@ -406,3 +406,17 @@ The Dashboard readiness journey is derived from real persisted state rather than
 - first completed assessment baseline.
 
 The guide can be dismissed without changing security state, and Lab readiness remains separately indicated by ownership verification.
+
+
+## Proposal evaluation demos
+
+Two built-in demonstration targets are available on the deployed application:
+
+- Secure fixture: /lab-demo/secure
+- Intentionally insecure fixture: /lab-demo/insecure
+
+Add either exact URL to a project, confirm authorization, and select the Lab profile. Only these two exact paths are auto-verified by the application. The Lab profile runs the two additional benign input probes (reflected HTML marker and SQL error disclosure) only against these fixtures; it never runs them against arbitrary targets.
+
+See docs/DEMO_SITES.md and docs/EVALUATION.md for the expected behavior, evaluation metrics and OWASP ZAP Baseline comparison. Run the repeatable evaluation with:
+
+    PYTHONPATH=backend PUBLIC_APP_URL=https://sentinelscope-web-security-scanner.onrender.com python tools/evaluate_demo.py

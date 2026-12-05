@@ -8,6 +8,7 @@ def create_app(config_object=None):
     from .repository import Repository
     from .api import create_blueprint
     from .admin_api import create_admin_blueprint
+    from .demo_sites import create_demo_blueprint
     from .auth import current_identity
 
     config_object = config_object or Config
@@ -97,6 +98,7 @@ def create_app(config_object=None):
     app.extensions["repo"]=repo
     app.register_blueprint(create_blueprint(), url_prefix="/api/v1")
     app.register_blueprint(create_admin_blueprint(), url_prefix="/api/v1/admin")
+    app.register_blueprint(create_demo_blueprint())
 
     @app.before_request
     def csrf_guard():
@@ -144,6 +146,11 @@ def create_app(config_object=None):
 
     @app.after_request
     def security_headers(response):
+        # The intentionally insecure lab fixture must remain intentionally weak;
+        # its route is isolated by Nginx and contains no real user data.
+        if request.path.startswith("/lab-demo/insecure"):
+            response.headers.setdefault("Cache-Control","no-store")
+            return response
         response.headers.setdefault("X-Content-Type-Options","nosniff")
         response.headers.setdefault("Referrer-Policy","no-referrer")
         response.headers.setdefault("X-Frame-Options","DENY")

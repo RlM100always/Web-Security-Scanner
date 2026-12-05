@@ -3,9 +3,9 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 from .http_client import SafeHttpClient
 from .crawler import crawl
-from .checks import run_page_checks,run_transport_checks,run_origin_checks,SEV_WEIGHT,mk
+from .checks import run_page_checks,run_transport_checks,run_origin_checks,run_lab_input_checks,SEV_WEIGHT,mk
 from .models import ScanResult,Asset
-from ..security.targets import validate_target
+from ..security.targets import validate_target,is_builtin_demo_target
 
 PROFILE_DEFAULTS={
     "quick":{"max_pages":1,"max_depth":0,"request_delay_ms":0},
@@ -49,7 +49,7 @@ def normalize_policy(profile,policy=None):
     base["disabled_checks"]=set(str(x) for x in p.get("disabled_checks",[]))
     return base
 
-def run_scan(target,profile="standard",allow_private=False,progress=None,policy=None):
+def run_scan(target,profile="standard",allow_private=False,progress=None,policy=None,lab_demo_base_url=None):
     start=time.perf_counter();target=validate_target(target,allow_private);emit=progress or (lambda *a,**k:None)
     policy=normalize_policy(profile,policy)
     client=SafeHttpClient(allow_private=allow_private)
@@ -80,6 +80,9 @@ def run_scan(target,profile="standard",allow_private=False,progress=None,policy=
             assets.append(_asset(url,resp,depth,source))
             findings.extend(run_page_checks(url,resp))
             emit("SCANNING",30+int(50*idx/max(1,len(pages))),f"Checked {url}")
+        if profile=="lab" and is_builtin_demo_target(target,lab_demo_base_url):
+            findings.extend(run_lab_input_checks(target,client))
+            emit("SCANNING",84,"Completed two bounded input checks against the built-in demonstration site")
         disabled=policy["disabled_checks"]
         if disabled:findings=[f for f in findings if f.check_id not in disabled]
         seen=set();unique=[]

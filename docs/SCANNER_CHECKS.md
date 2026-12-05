@@ -76,3 +76,13 @@ Successive completed scans produce asset baseline analysis for added, removed an
 The scanner does not implement destructive exploitation, credential stuffing, brute force, credential theft, persistence, destructive data modification, data extraction or denial-of-service testing. Same-origin crawling, target validation, redirect re-validation, response-size limits, request timeouts, crawl/page caps and request pacing remain part of the scanner boundary.
 
 The Lab profile requires verified target ownership, but verification does not remove the non-destructive safety model.
+
+
+## Controlled active input checks
+
+The Lab profile adds two bounded probes only when the target is one of the exact built-in demo URLs served by the current deployment:
+
+- Reflected input handling: sends a unique, non-executable HTML marker to the demo search route and checks whether it is returned raw or HTML-encoded.
+- Database error disclosure: sends one single-quote value to the demo product route and checks for common database error signatures. The demo fixture returns a fixed simulated error; it does not execute SQL.
+
+These checks are not run against arbitrary verified websites. Built-in demo targets are recognized by exact deployment origin and exact path. The API still requires the user to confirm that the target is authorized, and the Lab profile remains restricted to verified targets. The secure fixture should pass both probes; the intentionally insecure fixture should fail both.

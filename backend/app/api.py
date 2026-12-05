@@ -5,7 +5,7 @@ import secrets
 import time
 from datetime import datetime, timezone, timedelta
 from flask import Blueprint,current_app,request,jsonify,Response,stream_with_context,send_file
-from .security.targets import validate_target,TargetValidationError
+from .security.targets import validate_target,TargetValidationError,is_builtin_demo_target
 from .reports import as_json,as_html,as_pdf
 from .auth import current_identity,require_auth,require_role,require_scope,ROLES
 from .crypto import hash_password,verify_password,token_hash,encrypt_secret,decrypt_secret
@@ -611,11 +611,12 @@ def create_blueprint():
         if project.get('status')=='archived':return {'error':'Archived projects cannot accept new targets'},409
         try:url=validate_target(d.get('url'),current_app.config['SCANNER_ALLOW_PRIVATE'])
         except TargetValidationError as e:return {'error':str(e)},400
-        t=repo().create_target(project['id'],url,d.get('name') or url,True,False,ident['user_id'],d.get('criticality','medium'),d.get('environment','production'),d.get('tags') if isinstance(d.get('tags'),list) else [])
+        builtin_demo=is_builtin_demo_target(url,current_app.config.get('PUBLIC_APP_URL',''))
+        t=repo().create_target(project['id'],url,d.get('name') or url,True,builtin_demo,ident['user_id'],d.get('criticality','medium'),d.get('environment','production'),d.get('tags') if isinstance(d.get('tags'),list) else [])
         owner=d.get('owner_user_id')
         if owner and owner not in {m['id'] for m in repo().list_members(ident['organization_id'])}:return {'error':'Target owner must be an active workspace member'},400
         t=repo().update_target_metadata(t['id'],ident['organization_id'],{'owner_user_id':owner or ident['user_id'],'notes':str(d.get('notes') or '')[:4000]})
-        audit('TARGET_CREATED','target',t['id'],{'url':url,'criticality':t.get('criticality'),'environment':t.get('environment'),'owner_user_id':t.get('owner_user_id')});return t,201
+        audit('TARGET_CREATED','target',t['id'],{'url':url,'criticality':t.get('criticality'),'environment':t.get('environment'),'owner_user_id':t.get('owner_user_id'),'built_in_demo':builtin_demo});return t,201
 
     @bp.patch('/targets/<target_id>')
     @require_role('analyst')
