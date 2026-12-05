@@ -161,6 +161,33 @@ def test_lab_disclosure_checks_use_head_and_detect_only_the_planted_files():
     assert all(x.metadata["body_read"] is False for x in insecure)
 
 
+def test_cookie_attributes_are_parsed_without_matching_cookie_value_text():
+    from types import SimpleNamespace
+    from app.scanner.checks import run_page_checks
+
+    insecure_response = SimpleNamespace(
+        headers={
+            "Content-Type": "text/html; charset=utf-8",
+            "Set-Cookie": "demo_session=insecure-demo; Path=/",
+        },
+        text="<html><body>Demo</body></html>",
+    )
+    insecure_findings = run_page_checks("https://scanner.example/lab-demo/insecure", insecure_response)
+    insecure_cookie = next(item for item in insecure_findings if item.check_id == "cookie.secure")
+    assert insecure_cookie.status == "FAIL"
+
+    secure_response = SimpleNamespace(
+        headers={
+            "Content-Type": "text/html; charset=utf-8",
+            "Set-Cookie": "demo_session=secure-demo; Path=/; Secure; HttpOnly; SameSite=Lax",
+        },
+        text="<html><body>Demo</body></html>",
+    )
+    secure_findings = run_page_checks("https://scanner.example/lab-demo/secure", secure_response)
+    secure_cookie = next(item for item in secure_findings if item.check_id == "cookie.secure")
+    assert secure_cookie.status == "PASS"
+
+
 def test_verbose_error_signature_is_reported_without_copying_trace_contents():
     from types import SimpleNamespace
     from app.scanner.checks import run_page_checks
