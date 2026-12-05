@@ -18,7 +18,7 @@ This document maps the proposal's technical objectives to the repository. It dis
 - Target validation is performed before requests and again for every redirect hop.
 - The scanner applies bounded crawling, request timeouts and scan policies.
 - The reflected-input, single-quote error and dotfile probes run only for the exact built-in demo targets when the Lab profile is selected.
-- The reflected marker is a non-executable custom HTML element. Other search input is encoded.
+- The reflected marker is a non-executable custom HTML element returned as `text/plain`; other search input is HTML-encoded.
 - The SQL check sends one single-quote value to a demo endpoint that returns a fixed simulated error; it does not execute SQL, extract data or modify records.
 - Dotfile checks use HEAD and record response metadata only. They never read or retain file bodies.
 - The intentionally insecure fixture contains no real user data, credentials or database.

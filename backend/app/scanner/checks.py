@@ -262,9 +262,13 @@ def run_lab_input_checks(url, client):
         escaped_payload = html_escape(payload, quote=True)
         raw_reflection = payload in body
         encoded_reflection = escaped_payload in body
-        if raw_reflection:
-            status, severity, confidence = "FAIL", "HIGH", "HIGH"
-            evidence = "The unique harmless HTML marker was returned without HTML encoding."
+        content_type = str(getattr(response, "headers", {}).get("Content-Type", "")).lower()
+        if raw_reflection and "text/plain" in content_type:
+            status, severity, confidence = "FAIL", "LOW", "HIGH"
+            evidence = "The unique non-executable marker was returned raw in a text/plain response."
+        elif raw_reflection:
+            status, severity, confidence = "WARNING", "LOW", "MEDIUM"
+            evidence = "The marker was reflected without HTML entity encoding, but a plain-text response was not confirmed."
         elif encoded_reflection:
             status, severity, confidence = "PASS", "INFO", "HIGH"
             evidence = "The unique marker was returned with HTML entity encoding."
@@ -277,9 +281,9 @@ def run_lab_input_checks(url, client):
         findings.append(mk(
             "input.reflected", "Reflected Input Handling", "Forms and Input",
             status, severity, confidence, search_url, evidence,
-            "Sends a unique non-executable HTML marker to the built-in demo search endpoint and checks the response encoding.",
-            "Unencoded reflected input can allow attacker-controlled markup to be interpreted by a browser.",
-            "Encode untrusted output for its HTML context and validate input on the server.",
+            "Sends a unique non-executable marker to the built-in demo search endpoint and checks whether it is returned raw or HTML-encoded.",
+            "Raw reflection can become unsafe if the value is later inserted into an HTML context; this check does not execute JavaScript.",
+            "Apply context-aware output encoding whenever untrusted input is rendered into HTML or another active content context.",
             ["OWASP WSTG-INPV-01", "OWASP ASVS V5"],
             {"active_test": True, "probe": "non-executable HTML marker", "scope": "built-in demo site"}
         ))

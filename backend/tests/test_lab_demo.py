@@ -72,6 +72,7 @@ def test_demo_input_behaviour_is_planted_only_in_insecure_site():
         assert marker not in secure_reflection.get_data(as_text=True)
         assert html.escape(marker, quote=True) in secure_reflection.get_data(as_text=True)
         assert marker in insecure_reflection.get_data(as_text=True)
+        assert insecure_reflection.mimetype == "text/plain"
 
         secure_sql = client.get("/lab-demo/secure/product", query_string={"id": "'"})
         insecure_sql = client.get("/lab-demo/insecure/product", query_string={"id": "'"})
@@ -101,8 +102,9 @@ def test_builtin_demo_target_requires_exact_deployment_origin_and_path():
 
 def test_lab_active_probes_detect_only_the_two_expected_signals():
     class Response:
-        def __init__(self, text):
+        def __init__(self, text, content_type="text/html"):
             self.text = text
+            self.headers = {"Content-Type": content_type}
 
     class FakeClient:
         def __init__(self, vulnerable):
@@ -112,7 +114,10 @@ def test_lab_active_probes_detect_only_the_two_expected_signals():
             parsed = urlsplit(url)
             if parsed.path.endswith("/search"):
                 query = parse_qs(parsed.query).get("q", [""])[0]
-                return Response(query if self.vulnerable else html.escape(query, quote=True))
+                return Response(
+                    query if self.vulnerable else html.escape(query, quote=True),
+                    "text/plain" if self.vulnerable else "text/html",
+                )
             if parsed.path.endswith("/product"):
                 return Response("SQLite error: near quote syntax error" if self.vulnerable else "Product not found.")
             raise AssertionError("Unexpected lab probe URL: " + url)

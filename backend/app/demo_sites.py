@@ -99,7 +99,14 @@ def create_demo_blueprint():
         if action == "search":
             query = request.args.get("q", "")[:200]
             harmless_marker = bool(re.fullmatch(r"<sscope-probe-[A-Za-z0-9-]+>", query))
-            rendered = query if mode == "insecure" and harmless_marker else escape(query, quote=True)
+            if mode == "insecure" and harmless_marker:
+                # Reflect only the harmless marker in plain text; it is never parsed as HTML.
+                response = make_response(f"Search term: {query}", 200)
+                response.headers["Content-Type"] = "text/plain; charset=utf-8"
+                response.headers["Cache-Control"] = "no-store"
+                response.headers["X-Powered-By"] = "PHP/7.4 (intentionally vulnerable demo)"
+                return response
+            rendered = escape(query, quote=True)
             return response_for(mode, f"<h2>Search results</h2><p>Search term: {rendered}</p>")
         if action == "product":
             product_id = request.args.get("id", "")[:100]

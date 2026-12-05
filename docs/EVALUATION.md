@@ -9,7 +9,7 @@ The deployed application exposes:
 - Secure fixture: /lab-demo/secure
 - Intentionally insecure fixture: /lab-demo/insecure
 
-Open both URLs on the same deployment. The secure fixture uses HTTPS response controls, protected cookie attributes, a CSRF-token field, encoded reflected output, generic product errors and 404 responses for common dotfile paths. The insecure fixture deliberately omits those controls, reflects only the dedicated harmless custom-element marker, returns a fixed simulated SQLite error for a single quote, and exposes harmless placeholder responses to HEAD-only `/.env` and `/.git/HEAD` checks. Other search input is encoded; no SQL statement is executed and no real secrets or submitted data are stored.
+Open both URLs on the same deployment. The secure fixture uses HTTPS response controls, protected cookie attributes, a CSRF-token field, encoded reflected output, generic product errors and 404 responses for common dotfile paths. The insecure fixture deliberately omits those controls, reflects only the dedicated harmless custom-element marker in a `text/plain` response, returns a fixed simulated SQLite error for a single quote, and exposes harmless placeholder responses to HEAD-only `/.env` and `/.git/HEAD` checks. Other search input is encoded; no SQL statement is executed and no real secrets or submitted data are stored.
 
 ## 2. Run both assessments
 
