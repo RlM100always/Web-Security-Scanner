@@ -27,6 +27,10 @@ PLANTED_CHECKS = {
     "forms.csrf",
     "forms.password_autocomplete",
     "disclosure.server",
+    "disclosure.comments",
+    "disclosure.verbose_errors",
+    "disclosure.env_file",
+    "disclosure.git_metadata",
     "input.reflected",
     "input.sql_error",
 }

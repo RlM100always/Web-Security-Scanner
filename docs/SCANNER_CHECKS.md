@@ -86,3 +86,12 @@ The Lab profile adds two bounded probes only when the target is one of the exact
 - Database error disclosure: sends one single-quote value to the demo product route and checks for common database error signatures. The demo fixture returns a fixed simulated error; it does not execute SQL.
 
 These checks are not run against arbitrary verified websites. Built-in demo targets are recognized by exact deployment origin and exact path. The API still requires the user to confirm that the target is authorized, and the Lab profile remains restricted to verified targets. The secure fixture should pass both probes; the intentionally insecure fixture should fail both.
+
+
+## Information disclosure checks added for the controlled Lab targets
+
+- Verbose error signatures: passively reviews returned page content and the bounded demo SQL-error response for common database/runtime diagnostics. Evidence records the signature category, not the raw stack trace.
+- Environment file exposure: issues a HEAD request to the built-in demo `/.env` path and records only status and response metadata.
+- Git metadata exposure: issues a HEAD request to the built-in demo `/.git/HEAD` path and records only status and response metadata.
+
+The two dotfile probes are hard-limited to the exact built-in demo paths and the Lab profile. They use HEAD and never read or retain the file body. NCSC secure-configuration advice is treated as supporting guidance alongside WSTG and ASVS references; the scanner does not claim NCSC or OWASP compliance.

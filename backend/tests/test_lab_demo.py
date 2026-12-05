@@ -122,6 +122,7 @@ def test_lab_active_probes_detect_only_the_two_expected_signals():
     assert {item.check_id: item.status for item in insecure} == {
         "input.reflected": "FAIL",
         "input.sql_error": "FAIL",
+        "disclosure.verbose_errors": "WARNING",
     }
     assert {item.check_id: item.status for item in secure} == {
         "input.reflected": "PASS",

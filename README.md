@@ -415,7 +415,7 @@ Two built-in demonstration targets are available on the deployed application:
 - Secure fixture: /lab-demo/secure
 - Intentionally insecure fixture: /lab-demo/insecure
 
-Add either exact URL to a project, confirm authorization, and select the Lab profile. Only these two exact paths are auto-verified by the application. The Lab profile runs the two additional benign input probes (reflected HTML marker and SQL error disclosure) only against these fixtures; it never runs them against arbitrary targets.
+Add either exact URL to a project, confirm authorization, and select the Lab profile. Only these two exact paths are auto-verified by the application. The Lab profile runs bounded reflected-input, SQL-error and HEAD-only dotfile probes only against these fixtures; it never runs them against arbitrary targets. It also reports verbose error signatures without copying raw stack traces into finding evidence.
 
 See docs/DEMO_SITES.md and docs/EVALUATION.md for the expected behavior, evaluation metrics and OWASP ZAP Baseline comparison. Run the repeatable evaluation with:
 

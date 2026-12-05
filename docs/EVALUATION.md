@@ -9,7 +9,7 @@ The deployed application exposes:
 - Secure fixture: /lab-demo/secure
 - Intentionally insecure fixture: /lab-demo/insecure
 
-Open both URLs on the same deployment. The secure fixture uses HTTPS response controls, protected cookie attributes, a CSRF-token field, encoded reflected output and generic product errors. The insecure fixture deliberately omits those controls, reflects a harmless HTML marker, and returns a fixed simulated SQLite error when given a single quote. It does not execute SQL or store submitted data.
+Open both URLs on the same deployment. The secure fixture uses HTTPS response controls, protected cookie attributes, a CSRF-token field, encoded reflected output, generic product errors and 404 responses for common dotfile paths. The insecure fixture deliberately omits those controls, reflects only the dedicated harmless custom-element marker, returns a fixed simulated SQLite error for a single quote, and exposes harmless placeholder responses to HEAD-only `/.env` and `/.git/HEAD` checks. Other search input is encoded; no SQL statement is executed and no real secrets or submitted data are stored.
 
 ## 2. Run both assessments
 
@@ -19,7 +19,7 @@ Open both URLs on the same deployment. The secure fixture uses HTTPS response co
 4. Select the Lab profile and run a scan for each target.
 5. Save the PDF or HTML report for each completed scan.
 
-The Lab profile is required for the two active input checks. Quick and Standard profiles remain non-intrusive.
+The Lab profile is required for the four bounded active checks: reflected marker, single-quote error probe and two HEAD-only dotfile probes. Quick and Standard profiles do not run these probes. The verbose-error check is passive and does not store raw error content.
 
 ## 3. Expected observations
 
@@ -31,10 +31,14 @@ The Lab profile is required for the two active input checks. Quick and Standard 
 | POST form CSRF heuristic | Token-like field present | Token-like field absent |
 | Password autocomplete | Explicit current-password value | Missing |
 | Technology banner | No detailed version banner | X-Powered-By version banner |
-| Reflected input probe | Output HTML-encoded | Harmless marker returned raw |
+| Developer comments | No TODO/FIXME marker | Harmless TODO comment present |
+| Verbose errors | Generic product error | Fixed simulated SQLite diagnostic |
+| Exposed environment file | HEAD returns 404 | HEAD returns 200 for a fake placeholder |
+| Exposed Git metadata | HEAD returns 404 | HEAD returns 200 for a fake placeholder |
+| Reflected input probe | Output HTML-encoded | Dedicated harmless marker returned raw |
 | SQL error probe | Generic product error | Fixed simulated database error |
 
-The CSRF result is a source-inspection heuristic: a token-like form field does not prove that the server validates it. Likewise, the SQL check detects error disclosure; it does not prove or exploit SQL injection.
+The CSRF result is a source-inspection heuristic: a token-like form field does not prove that the server validates it. Likewise, the SQL check detects error disclosure; it does not prove or exploit SQL injection. The dotfile checks use HEAD only and never retrieve file bodies. The intentionally insecure file responses contain fake placeholders, not secrets.
 
 ## 4. Calculate the metrics
 
