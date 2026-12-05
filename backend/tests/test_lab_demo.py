@@ -144,3 +144,30 @@ def test_builtin_demo_target_is_auto_verified_but_other_targets_are_not(monkeypa
         }, headers={"X-CSRF-Token": csrf})
         assert ordinary.status_code == 201
         assert ordinary.get_json()["verified"] is False
+
+
+
+def test_engine_runs_active_probes_only_for_lab_profile_and_builtin_target(monkeypatch):
+    from app.scanner import engine
+
+    class DummyClient:
+        def close(self):
+            pass
+
+    calls = []
+    monkeypatch.setattr(engine, "validate_target", lambda value, allow_private: value)
+    monkeypatch.setattr(engine, "SafeHttpClient", lambda allow_private=False: DummyClient())
+    monkeypatch.setattr(engine, "run_transport_checks", lambda *args: [])
+    monkeypatch.setattr(engine, "run_origin_checks", lambda *args: [])
+    monkeypatch.setattr(engine, "crawl", lambda *args: ([], [], {}))
+    monkeypatch.setattr(engine, "run_lab_input_checks", lambda url, client: calls.append(url) or [])
+
+    base = "https://scanner.example"
+    engine.run_scan(base + "/lab-demo/insecure", profile="standard", lab_demo_base_url=base)
+    assert calls == []
+
+    engine.run_scan(base + "/lab-demo/insecure", profile="lab", lab_demo_base_url=base)
+    assert calls == [base + "/lab-demo/insecure"]
+
+    engine.run_scan("https://other.example/lab-demo/insecure", profile="lab", lab_demo_base_url=base)
+    assert calls == [base + "/lab-demo/insecure"]
