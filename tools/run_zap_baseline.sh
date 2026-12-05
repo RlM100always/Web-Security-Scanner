@@ -1,88 +1,124 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-target_url="${1:?Usage: bash tools/run_zap_baseline.sh <target-url> [report-file]}"
+target_url="${1:?Usage: bash tools/run_zap_baseline.sh <demo-url> [report-file]}"
 report_file="${2:-zap-baseline.json}"
-
-case "$target_url" in
-  http://*|https://*) ;;
-  *) echo "Target must be an HTTP or HTTPS URL." >&2; exit 2 ;;
-esac
 
 case "$report_file" in
   ""|*/*|*..*) echo "Use a simple report filename in the current directory." >&2; exit 2 ;;
 esac
 
-work_dir="$(mktemp -d)"
-cleanup() { rm -rf "$work_dir"; }
-trap cleanup EXIT
-chmod 0777 "$work_dir"
-
-# Restrict the passive scan to the supplied demo path and its descendants.
-target_regex="$(python3 - "$target_url" <<'PY'
-import re
+# This runner is deliberately limited to the two built-in demo routes.
+python3 - "$target_url" <<'PY'
 import sys
-from urllib.parse import urlsplit, urlunsplit
-from xml.sax.saxutils import escape
+from urllib.parse import urlsplit
 
-parsed = urlsplit(sys.argv[1])
-if parsed.scheme not in {"http", "https"} or not parsed.hostname:
-    raise SystemExit("Invalid HTTP(S) target URL")
-base = urlunsplit((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", ""))
-print(escape("^" + re.escape(base) + r"(?:/.*)?(?:[?].*)?$"))
+target = urlsplit(sys.argv[1])
+if (
+    target.scheme != "https"
+    or not target.hostname
+    or target.path not in {"/lab-demo/secure", "/lab-demo/insecure"}
+    or target.query
+    or target.fragment
+    or target.username
+    or target.password
+):
+    raise SystemExit("Target must be an HTTPS built-in /lab-demo/secure or /lab-demo/insecure URL.")
 PY
-)"
 
-cat > "$work_dir/zap.context" <<EOF
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<configuration>
-  <context>
-    <name>SentinelScope Demo</name>
-    <desc>Restricts passive ZAP evaluation to the requested built-in demo path.</desc>
-    <inscope>true</inscope>
-    <incregexes>$target_regex</incregexes>
-    <excregexes/>
-    <tech/>
-    <urlparser>
-      <class>org.zaproxy.zap.model.StandardParameterParser</class>
-      <config>{"kvps":"&amp;","kvs":"=","struct":[]}</config>
-    </urlparser>
-    <postparser>
-      <class>org.zaproxy.zap.model.StandardParameterParser</class>
-      <config>{"kvps":"&amp;","kvs":"=","struct":[]}</config>
-    </postparser>
-    <authentication>
-      <type>0</type>
-      <strategy>EACH_RESP</strategy>
-      <pollurl/>
-      <polldata/>
-      <pollfreq>60</pollfreq>
-      <pollunits>REQUESTS</pollunits>
-    </authentication>
-    <forceduser>-1</forceduser>
-    <session><type>0</type></session>
-    <authorization>
-      <type>0</type>
-      <basic><header/><body/><logic>AND</logic><code>-1</code></basic>
-    </authorization>
-  </context>
-</configuration>
-EOF
+work_dir="$(mktemp -d)"
+container_name="zap-demo-$$"
+zap_port=8090
+cleanup() {
+  docker rm -f "$container_name" >/dev/null 2>&1 || true
+  rm -rf "$work_dir"
+}
+trap cleanup EXIT
 
-set +e
-docker run --rm -t \
+# Start ZAP's API daemon. Unlike zap-baseline.py, this does not spider the
+# entire host; it sends one GET request to the exact demo route and passively
+# scans only that response.
+docker run --rm --name "$container_name" --user zap \
+  -p "127.0.0.1:$zap_port:$zap_port" \
   -v "$work_dir:/zap/wrk/:rw" \
-  ghcr.io/zaproxy/zaproxy:stable \
-  zap-baseline.py -t "$target_url" -n /zap/wrk/zap.context -J "$report_file"
-status=$?
-set -e
+  -d ghcr.io/zaproxy/zaproxy:stable \
+  zap-x.sh -daemon -port "$zap_port" -host 0.0.0.0 \
+  -config database.recoverylog=false \
+  -config api.disablekey=true \
+  -config api.addrs.addr.name=.* \
+  -config api.addrs.addr.regex=true >/dev/null
 
-if [ -s "$work_dir/$report_file" ]; then
-  cp "$work_dir/$report_file" "$report_file"
-else
-  echo "OWASP ZAP did not create the requested JSON report: $report_file" >&2
-  # A missing report is an incomplete run and must fail the evaluation gate.
-  if [ "$status" -le 2 ]; then status=3; fi
+api="http://127.0.0.1:$zap_port"
+ready=0
+for attempt in $(seq 1 60); do
+  if curl --fail --silent --max-time 5 "$api/JSON/core/view/version/" > "$work_dir/version.json"; then
+    ready=1
+    break
+  fi
+  sleep 2
+done
+
+if [ "$ready" -ne 1 ]; then
+  echo "OWASP ZAP API did not become ready." >&2
+  docker logs "$container_name" >&2 || true
+  exit 3
 fi
 
-exit "$status"
+# Do not follow redirects. The report must stay on the one requested demo URL.
+curl --fail --silent --show-error --get \
+  --data-urlencode "url=$target_url" \
+  --data-urlencode "followRedirects=false" \
+  "$api/JSON/core/action/accessUrl/" > "$work_dir/access.json"
+
+# Wait for ZAP's passive scanner to finish processing that response.
+complete=0
+for attempt in $(seq 1 90); do
+  records="$(curl --fail --silent --max-time 5 "$api/JSON/pscan/view/recordsToScan/" | python3 -c 'import json,sys; print(int(json.load(sys.stdin)["recordsToScan"]))')"
+  if [ "$records" -eq 0 ]; then
+    complete=1
+    break
+  fi
+  sleep 2
+done
+
+if [ "$complete" -ne 1 ]; then
+  echo "OWASP ZAP passive scan did not finish within 180 seconds." >&2
+  exit 3
+fi
+
+curl --fail --silent --show-error "$api/OTHER/core/other/jsonreport/" > "$report_file"
+
+# Validate the report and ensure no URL outside the requested demo route appears.
+python3 - "$report_file" "$target_url" <<'PY'
+import json
+import sys
+from urllib.parse import urlsplit
+
+report_path, target_url = sys.argv[1:]
+target = urlsplit(target_url)
+with open(report_path, encoding="utf-8") as stream:
+    report = json.load(stream)
+
+sites = report.get("site")
+if not isinstance(sites, list):
+    raise SystemExit("ZAP returned an invalid JSON report (missing site list).")
+
+unexpected = []
+alert_count = 0
+for site in sites:
+    for alert in site.get("alerts", []):
+        for instance in alert.get("instances", []):
+            uri = instance.get("uri", "")
+            parsed = urlsplit(uri)
+            if parsed.netloc != target.netloc or parsed.path != target.path:
+                unexpected.append(uri)
+        alert_count += 1
+
+if unexpected:
+    print("ZAP report contains URLs outside the requested demo route:", file=sys.stderr)
+    for uri in sorted(set(unexpected)):
+        print(uri, file=sys.stderr)
+    raise SystemExit(3)
+
+print(f"ZAP passive scan completed for {target_url}: {alert_count} alert types.")
+PY
