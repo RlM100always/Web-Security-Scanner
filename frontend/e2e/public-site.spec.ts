@@ -5,6 +5,9 @@ test('public product site explains platform and routes to signup',async({page})=
   await expect(page).toHaveTitle(/SentinelScope — Web Security Assessment Platform/);
   await expect(page.getByRole('heading',{name:/See what matters/i})).toBeVisible();
   await expect(page.getByText('OWASP WSTG')).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Test the scanner against known outcomes.'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Open secure target'})).toHaveAttribute('href','/lab-demo/secure');
+  await expect(page.getByRole('link',{name:'Open insecure target'})).toHaveAttribute('href','/lab-demo/insecure');
   await expect(page.locator('.redesignedHero .heroCtas').getByRole('link',{name:/Start workspace/i})).toBeVisible();
   await expect(page.locator('.redesignedHero .heroVisual')).toBeVisible();
   await expect(page.getByRole('heading',{name:/A security assessment becomes useful/i})).toBeVisible();
