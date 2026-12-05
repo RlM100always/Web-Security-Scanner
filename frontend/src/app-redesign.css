@@ -618,3 +618,5 @@
   .app .headerActions{gap:5px}
   .app .headerActions .avatarBtn{flex:none}
 }
+
+.app .platformAdminShortcut{flex:none}
