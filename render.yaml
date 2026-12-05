@@ -17,8 +17,6 @@ services:
         value: /data/backups
       - key: PUBLIC_APP_URL
         value: https://sentinelscope-web-security-scanner.onrender.com
-      - key: PUBLIC_APP_URL
-        value: https://sentinelscope-web-security-scanner.onrender.com
       - key: SCANNER_ALLOW_PRIVATE
         value: "0"
       - key: SESSION_COOKIE_SECURE

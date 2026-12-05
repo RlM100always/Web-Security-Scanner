@@ -1,6 +1,8 @@
 import hashlib, re, ssl, socket
 from datetime import datetime, timezone
-from urllib.parse import urlsplit, urljoin
+from urllib.parse import urlsplit, urljoin, urlencode, urlunsplit
+from html import escape as html_escape
+import secrets
 from bs4 import BeautifulSoup
 from .models import Finding
 
@@ -58,8 +60,11 @@ def run_page_checks(url,resp):
           'A very short HSTS lifetime provides weaker downgrade protection.',
           'After validating HTTPS coverage, use an appropriately long max-age and evaluate includeSubDomains/preload deliberately.',
           ['OWASP ASVS V9','OWASP WSTG-CRYP']))
-    server=h.get('Server') or h.get('X-Powered-By')
-    fs.append(mk('disclosure.server','Technology Banner Exposure','Information Disclosure','WARNING' if server else 'PASS','LOW','MEDIUM',url,server or 'No obvious technology banner observed','Reviews response headers for technology/version disclosure.','Detailed banners can help attackers fingerprint software.','Remove unnecessary version or framework disclosure where practical.',['OWASP WSTG-INFO-02']))
+    server=(h.get('Server') or '').strip()
+    powered=(h.get('X-Powered-By') or '').strip()
+    detailed_banner=bool(powered or re.search(r'[/\d]',server))
+    banner_evidence=f"Server: {server or 'not present'}; X-Powered-By: {powered or 'not present'}"
+    fs.append(mk('disclosure.server','Technology Banner Exposure','Information Disclosure','WARNING' if detailed_banner else 'PASS','LOW','MEDIUM',url,banner_evidence,'Reviews response headers for unnecessary technology and version disclosure.','Detailed banners can help attackers fingerprint software and select targeted exploits.','Remove unnecessary product and version details from Server and X-Powered-By response headers.',['OWASP WSTG-INFO-02']))
     acao=h.get('Access-Control-Allow-Origin','')
     creds=h.get('Access-Control-Allow-Credentials','').lower()=='true'
     cors_bad=acao=='*' and creds
@@ -213,3 +218,96 @@ def run_origin_checks(url,client):
         fs.append(mk('wellknown.security_txt','Security.txt Disclosure Channel','Governance','INFO','INFO','LOW',url,str(e)[:300],
           'Checks the standardized security contact file.','No conclusion could be drawn.','Consider publishing security.txt if appropriate.',['RFC 9116']))
     return fs
+
+
+
+def run_lab_input_checks(url, client):
+    """Run two benign active probes against the built-in demonstration site only."""
+    parsed = urlsplit(url)
+    mode = (parsed.path or "").rstrip("/").rsplit("/", 1)[-1]
+    if mode not in {"secure", "insecure"}:
+        return []
+
+    base_path = (parsed.path or "").rstrip("/")
+    base = urlunsplit((parsed.scheme, parsed.netloc, base_path, "", ""))
+    findings = []
+
+    marker = "SENTINELSCOPE-" + secrets.token_hex(8)
+    payload = f"<sscope-probe-{marker}>"
+    search_url = base + "/search?" + urlencode({"q": payload})
+    try:
+        response = client.get(search_url)
+        body = response.text or ""
+        escaped_payload = html_escape(payload, quote=True)
+        raw_reflection = payload in body
+        encoded_reflection = escaped_payload in body
+        if raw_reflection:
+            status, severity, confidence = "FAIL", "HIGH", "HIGH"
+            evidence = "The unique harmless HTML marker was returned without HTML encoding."
+        elif encoded_reflection:
+            status, severity, confidence = "PASS", "INFO", "HIGH"
+            evidence = "The unique marker was returned with HTML entity encoding."
+        elif marker in body:
+            status, severity, confidence = "WARNING", "LOW", "MEDIUM"
+            evidence = "The marker was present, but its output encoding was inconclusive."
+        else:
+            status, severity, confidence = "PASS", "INFO", "HIGH"
+            evidence = "The unique marker was not reflected in the response."
+        findings.append(mk(
+            "input.reflected", "Reflected Input Handling", "Forms and Input",
+            status, severity, confidence, search_url, evidence,
+            "Sends a unique non-executable HTML marker to the built-in demo search endpoint and checks the response encoding.",
+            "Unencoded reflected input can allow attacker-controlled markup to be interpreted by a browser.",
+            "Encode untrusted output for its HTML context and validate input on the server.",
+            ["OWASP WSTG-INPV-01", "OWASP ASVS V5"],
+            {"active_test": True, "probe": "non-executable HTML marker", "scope": "built-in demo site"}
+        ))
+    except Exception as exc:
+        findings.append(mk(
+            "input.reflected", "Reflected Input Handling", "Forms and Input",
+            "ERROR", "LOW", "LOW", search_url, str(exc)[:300],
+            "Attempts a benign reflected-input check against the built-in demo site.",
+            "The scanner could not determine whether the marker is reflected.",
+            "Review input handling manually if this route accepts user-controlled data.",
+            ["OWASP WSTG-INPV-01"],
+            {"active_test": True, "scope": "built-in demo site"}
+        ))
+
+    sql_url = base + "/product?" + urlencode({"id": "'"})
+    try:
+        response = client.get(sql_url)
+        body = response.text or ""
+        patterns = (
+            r"sqlite(?:3)?(?:\.OperationalError)?",
+            r"sql syntax",
+            r"syntax error near",
+            r"mysql(?:_fetch| server| error)",
+            r"postgresql.{0,40}error",
+            r"ORA-\d{5}",
+            r"SQLSTATE",
+            r"ODBC.{0,40}error",
+        )
+        matched = next((pattern for pattern in patterns if re.search(pattern, body, re.I)), None)
+        status = "FAIL" if matched else "PASS"
+        severity = "HIGH" if matched else "INFO"
+        evidence = f"Database error signature observed: {matched}" if matched else "No common database error signature was returned."
+        findings.append(mk(
+            "input.sql_error", "Database Error Disclosure", "Forms and Input",
+            status, severity, "HIGH", sql_url, evidence,
+            "Sends one single-quote value to the built-in demo product endpoint and checks for common database error messages.",
+            "Database error details can disclose implementation information and may indicate unsafe query handling.",
+            "Use parameterized queries and return generic client-facing errors; keep database diagnostics in protected server logs.",
+            ["OWASP WSTG-INPV-05", "OWASP ASVS V5"],
+            {"active_test": True, "probe": "single quote only; no data modification", "scope": "built-in demo site"}
+        ))
+    except Exception as exc:
+        findings.append(mk(
+            "input.sql_error", "Database Error Disclosure", "Forms and Input",
+            "ERROR", "LOW", "LOW", sql_url, str(exc)[:300],
+            "Attempts a benign SQL-error disclosure check against the built-in demo site.",
+            "The scanner could not determine whether database errors are exposed.",
+            "Review database error handling manually if this route performs database operations.",
+            ["OWASP WSTG-INPV-05"],
+            {"active_test": True, "scope": "built-in demo site"}
+        ))
+    return findings
