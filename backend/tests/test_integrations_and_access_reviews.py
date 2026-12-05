@@ -1,11 +1,22 @@
 import os,sys,tempfile
+import socket
 sys.path.insert(0,os.path.abspath(os.path.join(os.path.dirname(__file__),'..')))
 
+import pytest
 from cryptography.fernet import Fernet
 from app.repository import Repository
 from app.crypto import hash_password,encrypt_secret
 from app.worker import process_webhook
 from app.scanner.models import Finding
+
+@pytest.fixture
+def webhook_dns(monkeypatch):
+    def resolve(host, port, *, type):
+        assert host == "example.com"
+        assert type == socket.SOCK_STREAM
+        return [(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP, "", ("93.184.216.34", 0))]
+
+    monkeypatch.setattr(socket, "getaddrinfo", resolve)
 
 class FakeResponse:
     status_code=204
@@ -48,7 +59,7 @@ def test_access_review_owner_cannot_be_revoked():
         except ValueError:
             pass
 
-def test_webhook_queue_signing_delivery_and_history(monkeypatch):
+def test_webhook_queue_signing_delivery_and_history(monkeypatch, webhook_dns):
     with tempfile.TemporaryDirectory() as d:
         r,owner,_=setup_repo(os.path.join(d,"webhook.sqlite3"))
         key=Fernet.generate_key().decode()
@@ -121,7 +132,7 @@ def test_overdue_finding_escalation_is_daily_deduplicated():
         assert len(history)==2 and all(x["finding_state_id"]==state["id"] for x in history)
 
 
-def test_webhook_response_body_is_bounded(monkeypatch):
+def test_webhook_response_body_is_bounded(monkeypatch, webhook_dns):
     with tempfile.TemporaryDirectory() as d:
         r,owner,_=setup_repo(os.path.join(d,"webhook-cap.sqlite3"))
         key=Fernet.generate_key().decode()
@@ -151,7 +162,7 @@ def test_webhook_response_body_is_bounded(monkeypatch):
         assert "truncated at 16384 bytes" in stored["response_body"]
 
 
-def test_webhook_retry_and_pause_lifecycle_is_safe(monkeypatch):
+def test_webhook_retry_and_pause_lifecycle_is_safe(monkeypatch, webhook_dns):
     with tempfile.TemporaryDirectory() as d:
         r,owner,_=setup_repo(os.path.join(d,"webhook-lifecycle.sqlite3"))
         key=Fernet.generate_key().decode()
