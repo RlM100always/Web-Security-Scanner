@@ -516,40 +516,32 @@ function RealWorldStory({page}:{page:string}){
       eyebrow:'BUILT FOR REAL SECURITY WORK',
       title:'Designed for the conversations that happen after a finding is detected.',
       text:'Security teams rarely struggle because they lack another alert. They struggle when evidence, ownership, engineering context and verification live in different places. SentinelScope is organised around that handoff.',
-      image:'https://images.pexels.com/photos/5380597/pexels-photo-5380597.jpeg?auto=compress&dpr=1&h=900&w=1440',
-      alt:'Cybersecurity professionals working together in a computer operations room',
-      credit:'Tima Miroshnichenko',
-      source:'https://www.pexels.com/photo/people-using-computers-5380597/',
+      image:'/security-operations.jpg',
+      alt:'Security analysts reviewing a network security dashboard together',
       points:[['Evidence stays with the issue','Keep the original observation, repeat occurrences and verification result connected.'],['Owners see a next action','Assignment, due date and remediation context sit beside the technical finding.'],['Security keeps the boundary clear','Authorisation, policy and limitations remain visible throughout the workflow.']]
     },
     engineering:{
       eyebrow:'ENGINEERING-FRIENDLY SECURITY',
       title:'Give developers useful context, not a screenshot of a scanner result.',
       text:'The best remediation handoff explains where the observation came from, why it matters, what changed and how the fix will be verified—without forcing engineering to reverse-engineer a security tool.',
-      image:'https://images.pexels.com/photos/7988079/pexels-photo-7988079.jpeg?auto=compress&dpr=1&h=900&w=1440',
-      alt:'Software developers programming on large monitors in a modern office',
-      credit:'Mikhail Nilov',
-      source:'https://www.pexels.com/photo/people-using-computers-at-work-7988079/',
+      image:'/engineering.jpg',
+      alt:'Software engineer reviewing an application beside a security dashboard',
       points:[['Structured technical context','Affected URL, evidence, confidence and remediation guidance are available together.'],['Repeatable automation','Profiles, API access and signed events support approved workflows without bypassing safety controls.'],['Verification is part of done','A fresh bounded assessment records whether the same issue still appears.']]
     },
     team:{
       eyebrow:'CROSS-TEAM OPERATING MODEL',
       title:'A shared workspace for security, engineering and platform operations.',
       text:'Different teams need different views of the same risk. SentinelScope keeps the issue record consistent while ownership, governance and operational context remain clear to the people responsible for each step.',
-      image:'https://images.pexels.com/photos/36706460/pexels-photo-36706460.jpeg?auto=compress&dpr=1&h=900&w=1440',
-      alt:'Developer working at a modern workstation with multiple displays',
-      credit:'Zayed Hossain',
-      source:'https://www.pexels.com/photo/developer-working-on-code-in-a-modern-office-36706460/',
+      image:'/team.jpg',
+      alt:'Security and engineering teammates reviewing a shared dashboard',
       points:[['Security can prioritise','Use severity, recurrence, criticality and evidence to focus the queue.'],['Engineering can remediate','Keep ownership, investigation notes and due dates on the same record.'],['Governance can review','Role boundaries, decisions, exports and audit history support later review.']]
     },
     workspace:{
       eyebrow:'A CALMER SECURITY WORKSPACE',
       title:'Clear hierarchy helps teams think before they click.',
       text:'The interface is intentionally built around readable evidence, explicit scope and visible next actions. Dense operational data is grouped into predictable views instead of competing for attention.',
-      image:'https://images.pexels.com/photos/28907898/pexels-photo-28907898.jpeg?auto=compress&dpr=1&h=900&w=1440',
-      alt:'Modern dual-monitor workspace with a clean desk and blue lighting',
-      credit:'Nafiz Barakah',
-      source:'https://www.pexels.com/photo/modern-workspace-with-dual-monitors-in-dhaka-28907898/',
+      image:'/workspace.jpg',
+      alt:'A tidy modern desk displaying a security findings dashboard',
       points:[['Readable by default','Typography, spacing and content density are tuned for long review sessions.'],['Context before action','Target, policy and evidence remain visible before important decisions.'],['Responsive without losing structure','Desktop, tablet and mobile layouts preserve the same information hierarchy.']]
     }
   };
@@ -558,7 +550,7 @@ function RealWorldStory({page}:{page:string}){
     <div className="realWorldMedia">
       <img src={s.image} alt={s.alt} loading="lazy" decoding="async"/>
       <div className="realWorldMediaOverlay"><span><ShieldCheck/> Authorised workflows</span><span><Users/> Human handoff</span></div>
-      <a className="realWorldCredit" href={s.source} target="_blank" rel="noreferrer">Photo: {s.credit} / Pexels <ArrowRight/></a>
+      <span className="realWorldCredit">SentinelScope visual library</span>
     </div>
     <div className="realWorldCopy">
       <span className="pageHeroEyebrow"><span className="pageHeroDot"/>{s.eyebrow}</span>

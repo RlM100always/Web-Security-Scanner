@@ -107,16 +107,16 @@ A future horizontally distributed or multi-region architecture would require rep
 
 ## Render Blueprint deployment
 
-The repository now includes a one-service Render Blueprint and root Dockerfile. The container serves the React frontend through Nginx, proxies API requests to Gunicorn/Flask, and runs the SQLite scan worker as a supervised process in the same instance. This keeps the worker and API on the same persistent database file.
+The repository now includes a one-service Render Blueprint and root Dockerfile. The container serves the React frontend through Nginx, proxies API requests to Gunicorn/Flask, and runs the SQLite scan worker as a supervised process in the same instance. This keeps the worker and API on the same SQLite database file.
 
 1. Use the Deploy to Render button in README.md.
-2. Connect the repository and select the main branch.
-3. Confirm the Starter service plan and 1 GB persistent disk.
-4. Set SYSTEM_ADMIN_EMAILS to the email that should have system-admin access before that person creates an account.
-5. Deploy and wait for the /health check.
-6. Copy the actual public HTTPS URL assigned by Render into README.md only after the service is live.
+2. Connect the repository and select the `main` branch.
+3. Review the Free service plan and single-instance setting in `render.yaml`.
+4. Set `SYSTEM_ADMIN_EMAILS` to the email that should have system-admin access before that person creates an account.
+5. Deploy and wait for the `/health` check.
+6. Confirm the public HTTPS URL matches `PUBLIC_APP_URL` in `render.yaml` before using the built-in demos or workflow evaluation.
 
-Render's free web-service filesystem is ephemeral and free web services do not support persistent disks. This Blueprint intentionally uses a paid service with a disk so accounts, scans, queue state and backups survive restarts and deployments. The Docker container keeps the API and worker together; keep one instance while SQLite is the database.
+The checked-in Blueprint is a Free demo configuration. It uses a single Docker instance to serve the React frontend through Nginx, proxy API requests to Gunicorn/Flask and run the scan worker beside SQLite. The Free service has no persistent disk, so accounts, scans, queue state and backups can be lost after a restart, sleep or deployment. For durable use, change the plan and attach a persistent disk before relying on stored data; keep one instance while SQLite is the database.
 
 Before inviting real users, configure SMTP delivery in the Render service environment. If SMTP is not configured, the app can use development/outbox verification links, which is not appropriate as the normal production email workflow. Keep SCANNER_ALLOW_PRIVATE set to 0 on the public deployment. Review backups, restore, authorization and scan behavior against a controlled target before announcing production readiness.
 
@@ -131,4 +131,4 @@ The Render Blueprint uses the **Free** web-service plan so a public preview can 
 - Free web services cannot send outbound SMTP traffic on ports 25, 465 or 587. Configure a suitable supported transactional-email provider or treat account-verification/reset flows as not production-ready until email delivery is verified.
 - The single container runs Nginx, Gunicorn and the scanner worker together because the free plan cannot provide the paid persistent-disk topology. Keep the instance count at one.
 
-The repository can prepare the deploy, but the hosting provider still requires an account owner to authorise GitHub and create the service. No deployment URL exists until Render has successfully provisioned it. See Render's [free-service limitations](https://render.com/docs/free).
+The repository can prepare the deploy, but the hosting provider still requires an account owner to authorise GitHub and create the service. See Render's [free-service limitations](https://render.com/docs/free).

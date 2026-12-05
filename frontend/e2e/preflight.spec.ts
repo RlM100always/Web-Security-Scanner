@@ -22,7 +22,8 @@ test('target setup preflight is visible before assessment',async({page})=>{
 
   await page.getByRole('button',{name:'Add target'}).click();
   await page.getByLabel('Display name').fill('Public Portal');
-  await page.getByLabel('Target URL').fill('https://example.com/');
+  // A public IP literal avoids making the browser suite depend on external DNS.
+  await page.getByLabel('Target URL').fill('https://93.184.216.34/');
   await page.getByLabel(/I own this target/).check();
   await page.getByRole('dialog',{name:'Add authorised target'}).getByRole('button',{name:'Add target',exact:true}).click();
   await expect(page.getByText('Public Portal')).toBeVisible();
@@ -34,7 +35,7 @@ test('target setup preflight is visible before assessment',async({page})=>{
     if(route.request().method()==='POST'){
       await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({
         id:'pf-test',target_id:target.id,profile:'standard',status:'READY',created_at:new Date().toISOString(),
-        result:{status:'READY',requested_url:'https://example.com/',final_url:'https://example.com/',elapsed_ms:85,checks:[
+        result:{status:'READY',requested_url:'https://93.184.216.34/',final_url:'https://93.184.216.34/',elapsed_ms:85,checks:[
           {key:'safe_destination',label:'Safe destination',status:'PASS',evidence:'Destination passed target-safety policy.'},
           {key:'reachability',label:'HTTP reachability',status:'PASS',evidence:'HTTP 200'},
           {key:'tls',label:'TLS handshake',status:'PASS',evidence:'TLSv1.3 · certificate valid'}

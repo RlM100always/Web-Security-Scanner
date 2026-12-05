@@ -30,7 +30,9 @@ test('enterprise integrations and access certification work',async({page},testIn
   await expect(page.getByRole('heading',{name:'Outbound webhooks'})).toBeVisible();
   await page.getByRole('button',{name:'New webhook'}).click();
   await page.getByLabel('Integration name').fill('Security automation');
-  await page.getByLabel('HTTPS endpoint').fill('https://example.com/sentinelscope-hook');
+  // Endpoint creation validates DNS safety but does not contact this destination.
+  // Use a public IP literal so this browser test stays independent of external DNS.
+  await page.getByLabel('HTTPS endpoint').fill('https://93.184.216.34/sentinelscope-hook');
   await page.getByRole('button',{name:'Create integration'}).click();
   await expect(page.getByText('Copy the signing secret now')).toBeVisible();
   await expect(page.locator('.codeBox')).toContainText('whsec_');

@@ -258,6 +258,8 @@ test('professional public design system keeps readable type cards and loaded rea
       await expect(story).toBeVisible();
       const image=story.locator('.realWorldMedia img');
       await expect(image).toBeVisible();
+      await expect(image).toHaveAttribute('src',/\.jpg$/);
+      await image.scrollIntoViewIfNeeded();
       await expect.poll(async()=>image.evaluate((el:any)=>el.complete&&el.naturalWidth>0)).toBe(true);
       const metrics=await page.evaluate(()=> {
         const sectionHeading=document.querySelector('.sectionHead h2') as HTMLElement|null;
@@ -291,6 +293,7 @@ test('authentication photography loads and form typography remains usable',async
       await page.goto(path);
       const image=page.locator('.authPhotoBand img');
       await expect(image).toBeVisible();
+      await image.scrollIntoViewIfNeeded();
       await expect.poll(async()=>image.evaluate((el:any)=>el.complete&&el.naturalWidth>0)).toBe(true);
       const metrics=await page.evaluate(()=> {
         const title=document.querySelector('.authCardExperience h1') as HTMLElement|null;

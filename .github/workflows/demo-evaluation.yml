@@ -7,6 +7,7 @@ on:
     paths:
       - "backend/app/scanner/**"
       - "backend/app/demo_sites.py"
+      - "deploy/nginx.conf.template"
       - "tools/evaluate_demo.py"
       - "tools/run_zap_baseline.sh"
       - "tools/compare_zap.py"

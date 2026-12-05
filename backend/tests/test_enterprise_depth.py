@@ -1,7 +1,9 @@
 import json,os,sys,tempfile
+import socket
 from datetime import datetime,timezone,timedelta
 
 import pyotp
+import pytest
 sys.path.insert(0,os.path.abspath(os.path.join(os.path.dirname(__file__),'..')))
 
 from app import create_app
@@ -9,6 +11,15 @@ from app.crypto import hash_password,encrypt_secret,decrypt_secret
 from app.repository import Repository
 from app.reports import as_json,as_html,as_pdf
 from app.scanner.models import Finding,Asset
+
+@pytest.fixture
+def example_com_dns(monkeypatch):
+    def resolve(host, port, *, type):
+        assert host in {"example.com", "example.org"}
+        assert type == socket.SOCK_STREAM
+        return [(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP, "", ("93.184.216.34", 0))]
+
+    monkeypatch.setattr(socket, "getaddrinfo", resolve)
 
 class EnterpriseDepthConfig:
     CORS_ORIGINS="http://localhost"
@@ -135,7 +146,7 @@ def test_audit_ready_report_formats_include_scope_assets_and_standards():
     assert pdf.startswith(b"%PDF") and len(pdf)>1500
 
 
-def test_project_archive_and_verified_email_are_enforced_by_api():
+def test_project_archive_and_verified_email_are_enforced_by_api(example_com_dns):
     with tempfile.TemporaryDirectory() as d:
         app=build(os.path.join(d,"governance.sqlite3"));client=app.test_client()
         signup=client.post("/api/v1/auth/signup",json={"name":"Owner","email":"owner@example.com","password":"correct-horse-battery","organization_name":"Acme"})
@@ -202,7 +213,7 @@ def test_stale_worker_lease_recovery_requeues_interrupted_scan():
         assert r.get_scan(scan["id"])["stage"]=="RECOVERED"
 
 
-def test_schedule_cannot_bypass_verified_lab_or_archived_project_controls():
+def test_schedule_cannot_bypass_verified_lab_or_archived_project_controls(example_com_dns):
     with tempfile.TemporaryDirectory() as d:
         app=build(os.path.join(d,"schedule-safety.sqlite3"));client=app.test_client()
         signup=client.post("/api/v1/auth/signup",json={"name":"Owner","email":"owner@example.com","password":"correct-horse-battery","organization_name":"Acme"})
@@ -224,13 +235,14 @@ def test_schedule_cannot_bypass_verified_lab_or_archived_project_controls():
         assert edit.status_code==409
 
 
-def test_workspace_scan_cancel_and_rerun_preserve_policy_and_scope():
+def test_workspace_scan_cancel_and_rerun_preserve_policy_and_scope(example_com_dns):
     with tempfile.TemporaryDirectory() as d:
         app=build(os.path.join(d,"scan-ops.sqlite3"));client=app.test_client()
         signup=client.post("/api/v1/auth/signup",json={"name":"Owner","email":"owner@example.com","password":"correct-horse-battery","organization_name":"Acme"})
         body=signup.get_json();csrf=body["csrf_token"];headers={"X-CSRF-Token":csrf}
         p=client.post("/api/v1/projects",json={"name":"Production"},headers=headers).get_json()
         t=client.post("/api/v1/targets",json={"project_id":p["id"],"name":"Portal","url":"https://example.com/","authorized":True},headers=headers).get_json()
+        app.extensions["repo"].save_target_preflight(t["id"],body["user"]["organization_id"],body["user"]["user_id"],"standard",{"status":"READY","checks":[]})
         first=client.post("/api/v1/scans",json={"target_id":t["id"],"profile":"standard","policy":{"max_pages":7,"max_depth":1,"request_delay_ms":250}},headers=headers)
         assert first.status_code==202
         scan=first.get_json()

@@ -2,8 +2,8 @@
 /* SentinelScope App + Auth Redesign — single visual layer over structural styles.css */
 :root{
   --app-bg:#f4f7fb;--app-surface:#fff;--app-surface-2:#f8fafc;--app-line:#dce4ef;--app-line-2:#e9eef5;
-  --app-text:#122036;--app-muted:#66768c;--app-blue:#2b67f6;--app-blue-2:#1e55d5;--app-green:#159b6c;
-  --app-red:#c64050;--app-amber:#ad7115;--app-navy:#07111f;--app-navy-2:#0b1a2c;
+  --app-text:#122036;--app-muted:#56677f;--app-blue:#245bdd;--app-blue-2:#1e55d5;--app-green:#0e7450;
+  --app-red:#c64050;--app-amber:#875810;--app-navy:#07111f;--app-navy-2:#0b1a2c;
   --app-shadow:0 12px 34px rgba(16,35,66,.06);--app-radius:16px;--app-radius-lg:22px;
 }
 :root[data-theme="dark"]{
@@ -32,12 +32,12 @@
 .app .brandmark svg{width:20px}
 .app .brand>div{display:grid;gap:2px;min-width:0}.app .brand b{font-size:14px;color:#fff;letter-spacing:-.025em}.app .brand small{font-size:9px;color:#6f859f;letter-spacing:.06em}
 .app .workspace{margin:12px 2px 10px;padding:11px;border:1px solid #172b42;border-radius:12px;background:#0b1a2c}
-.app .workspace>small{display:block;font-size:9px;font-weight:800;letter-spacing:.08em;color:#637c99}
+.app .workspace>small{display:block;font-size:9px;font-weight:800;letter-spacing:.08em;color:#9aadc5}
 .app .workspace select{width:100%;min-height:38px;margin-top:7px;padding:0 9px;border:1px solid #203651;border-radius:9px;background:#0f2239;color:#edf4fc;font-size:11px;font-weight:750}
 .app .workspace>span{display:inline-block;margin-top:7px;padding:4px 7px;border-radius:999px;background:#173761;color:#9dbbff;font-size:9px;font-weight:850;text-transform:uppercase}
 .app .groupedNav{padding:0 0 12px}
 .app .navGroup{margin-top:4px}
-.app .navGroupLabel{display:block;padding:10px 9px 5px;font-size:9px;font-weight:850;letter-spacing:.1em;color:#58708e}
+.app .navGroupLabel{display:block;padding:10px 9px 5px;font-size:9px;font-weight:850;letter-spacing:.1em;color:#94a9c3}
 .app .side nav button{width:100%;min-height:42px;margin:2px 0;padding:0 9px;border:0;border-radius:9px;background:transparent;color:#8fa2bb;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;text-align:left;cursor:pointer}
 .app .side nav button svg{width:17px;height:17px;color:#68809e;flex:none}
 .app .side nav button:hover{background:#0e2035;color:#eaf1fb}
@@ -173,6 +173,7 @@
 
 /* Mobile dock */
 .app .mobileDock{display:none}
+.app .mobileMoreScrim,.app .mobileMoreMenu{display:none}
 
 /* Admin area */
 .adminApp{min-height:100vh;background:var(--app-bg);color:var(--app-text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -241,6 +242,12 @@
   .app .mobileDock{position:fixed;z-index:95;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));height:64px;padding:5px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;border:1px solid var(--app-line);border-radius:17px;background:color-mix(in srgb,var(--app-surface) 95%,transparent);box-shadow:0 14px 38px rgba(6,19,38,.19);backdrop-filter:blur(18px)}
   .app .mobileDock button{position:relative;border:0;border-radius:11px;background:transparent;color:var(--app-muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9px;font-weight:750}
   .app .mobileDock button svg{width:18px;height:18px}.app .mobileDock button.active{background:color-mix(in srgb,var(--app-blue) 11%,var(--app-surface));color:var(--app-blue)}.app .mobileDock button em{position:absolute;top:4px;right:8px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#c64050;color:#fff;font-size:8px;font-style:normal;display:grid;place-items:center}
+  .app .mobileMoreScrim{display:block;position:fixed;inset:0;z-index:9998;width:100%;height:100%;border:0;background:transparent}
+  .app .mobileMoreMenu{position:fixed;z-index:10002;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:58dvh;overflow:auto;padding:10px;border:1px solid var(--app-line);border-radius:16px;background:var(--app-surface);box-shadow:0 18px 48px rgba(6,19,38,.25)}
+  .app .mobileMoreMenu button{position:relative;display:flex;align-items:center;gap:9px;min-width:0;min-height:44px;padding:9px 10px;border:0;border-radius:10px;background:transparent;color:var(--app-text);font:inherit;font-size:12px;text-align:left}
+  .app .mobileMoreMenu button:hover,.app .mobileMoreMenu button[aria-current="page"]{background:color-mix(in srgb,var(--app-blue) 12%,var(--app-surface));color:var(--app-blue)}
+  .app .mobileMoreMenu button svg{width:17px;height:17px;flex:none}.app .mobileMoreMenu button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .app .mobileMoreMenu button em{margin-left:auto;min-width:18px;padding:2px 5px;border-radius:99px;background:#c64050;color:#fff;font-size:10px;font-style:normal;text-align:center}
   .app .modal{width:calc(100vw - 18px);padding:0 16px 16px;border-radius:17px}
   .adminSide{display:none}.adminMain{margin-left:0}.adminHeader{padding:0 14px}.adminContent{padding:18px 14px 80px}.adminMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -529,6 +536,26 @@
 :root[data-theme="dark"] .adminApp .muted,:root[data-theme="dark"] .adminApp p,:root[data-theme="dark"] .adminApp small{color:var(--app-muted)}
 :root[data-theme="dark"] .authPage.authExperience{background:#f3f6fa;color:#112036} /* auth remains intentionally light for consistent unauthenticated branding */
 
+/* Keep ordinary workspace copy readable across legacy views and both themes. */
+.app p:not(.dangerPanel p):not(.successBox p):not(.toast p),.app small:not(.navGroupLabel):not(.workspace>small):not(.toast small){color:var(--app-muted)}
+.app .side .brand small{color:#a4b5ca!important}
+.app .dashboardScoreCard>small{color:#a4b3c6!important}
+.app .guideHero aside>p{color:#a8b8ca!important}
+.app .empty{background:var(--app-surface);border-color:var(--app-line);color:var(--app-muted)}
+.app .empty h3{color:var(--app-text)}
+.app .settingsList>div>span{color:var(--app-green)}
+.app .guideFlow article>span{color:var(--app-muted)}
+.app .readinessRing>span,.app .onboardingFoot>div{color:var(--app-muted)!important}
+.app .stepIndex{color:#4d5d73}
+.app .onboardingStep.done .stepIndex{color:#0e6648!important}
+.app .profileAvatar{background:#245bdd!important;color:#fff!important}
+.app .auditEvent{color:var(--app-blue)}
+.app .good,.app .healthScore.good{color:var(--app-green)}
+:root[data-theme="dark"] .app .onboardingStep .stepIndex{background:var(--app-surface-2);color:var(--app-muted)}
+:root[data-theme="dark"] .app .onboardingStep.current .stepIndex{background:var(--app-blue);color:#07111f}
+:root[data-theme="dark"] .app .onboardingStep.done .stepIndex{background:color-mix(in srgb,var(--app-green) 16%,var(--app-surface));color:var(--app-green)}
+:root[data-theme="dark"] .app .inboxItem{background:var(--app-surface)!important;border-color:var(--app-line)!important;color:var(--app-text)}
+
 /* Responsive clarity */
 @media(max-width:1020px){
   .app .guideFlow{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -629,3 +656,22 @@
   .app .accessReviewRow{grid-template-columns:30px minmax(0,1fr) auto 14px!important}
   .app .accessReviewRow>.status{display:inline-flex!important;min-height:20px;padding:0 6px;font-size:8px;white-space:nowrap}
 }
+
+/* Admin pages also use legacy table/card styles; keep their labels in both themes. */
+.adminHeader small,.adminContent .eyebrow,.adminContent small,.adminContent th,
+.adminContent .muted,.adminContent .emptyRow{color:var(--app-muted)!important}
+.adminContent p:not(.adminHero p):not(.notice p):not(.successBox p):not(.toast p){color:var(--app-muted)}
+.adminApp .adminHero .eyebrow{color:#b1bfd2!important}
+.adminApp .link{color:var(--app-blue)!important}
+.adminApp .adminForm label{color:var(--app-text)!important}
+.adminApp .adminMetrics>.card,.adminApp .workerCard{background:var(--app-surface);border-color:var(--app-line);color:var(--app-text)}
+.adminApp .status.completed,.adminApp .status.pass,.adminApp .status.healthy{background:color-mix(in srgb,var(--app-green) 12%,var(--app-surface))!important;color:var(--app-green)!important}
+.adminApp .status.failed,.adminApp .status.fail,.adminApp .status.cancelled{background:color-mix(in srgb,var(--app-red) 11%,var(--app-surface))!important;color:var(--app-red)!important}
+.adminApp .status.warning,.adminApp .status.queued,.adminApp .status.scanning{background:color-mix(in srgb,var(--app-amber) 13%,var(--app-surface))!important;color:var(--app-amber)!important}
+:root[data-theme="dark"] .adminApp .card,
+:root[data-theme="dark"] .adminApp .adminMetrics>.card,
+:root[data-theme="dark"] .adminApp .workerCard{background:var(--app-surface)!important;border-color:var(--app-line)!important;color:var(--app-text)!important}
+:root[data-theme="dark"] .adminApp .adminForm label{color:var(--app-text)!important}
+:root[data-theme="dark"] .adminApp .settingsList>div>span{color:var(--app-green)!important}
+:root[data-theme="dark"] .adminApp .notice{background:color-mix(in srgb,var(--app-amber) 12%,var(--app-surface))!important;border-color:var(--app-line)!important;color:var(--app-text)!important}
+:root[data-theme="dark"] .adminApp .notice p{color:var(--app-text)!important}

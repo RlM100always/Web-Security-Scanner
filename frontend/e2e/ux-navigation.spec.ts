@@ -15,10 +15,12 @@ test('workspace navigation, command search and mobile layout are user-friendly',
   await expect(page.getByRole('heading',{name:'Know what needs attention.'})).toBeVisible();
   await expect(page.locator('.dashboardIntro')).toBeVisible();
   await expect(page.getByText('Workspace Owner',{exact:true}).first()).toBeVisible();
-  const guideButton=testInfo.project.name==='mobile-chromium'
-    ? page.locator('.mobileDock').getByRole('button',{name:'Guide',exact:true})
-    : page.locator('aside.side').getByRole('button',{name:'Guide',exact:true});
-  await guideButton.click();
+  if(testInfo.project.name==='mobile-chromium'){
+    await page.locator('.mobileDock').getByRole('button',{name:'More workspace sections'}).click();
+    await page.getByRole('menuitem',{name:'Guide'}).click();
+  }else{
+    await page.locator('aside.side').getByRole('button',{name:'Guide',exact:true}).click();
+  }
   await expect(page.getByRole('heading',{name:'From authorised scope to verified remediation.'})).toBeVisible();
   await expect(page.getByText('Where to go for each job')).toBeVisible();
   await page.locator('.guidePanelMap').getByRole('button',{name:/Manage your account/}).click();
@@ -61,6 +63,13 @@ test('workspace navigation, command search and mobile layout are user-friendly',
 
   if(testInfo.project.name==='mobile-chromium'){
     await expect(page.locator('.mobileDock')).toBeVisible();
+    const moreButton=page.locator('.mobileDock').getByRole('button',{name:'More workspace sections'});
+    await moreButton.click();
+    await expect(moreButton).toHaveAttribute('aria-expanded','true');
+    await expect(page.getByRole('menuitem',{name:'Projects'})).toBeVisible();
+    await page.getByRole('menuitem',{name:'Projects'}).click();
+    await expect(page).toHaveURL(/#\/projects$/);
+    await page.locator('.mobileDock').getByRole('button',{name:'Dashboard',exact:true}).click();
     await page.getByRole('button',{name:'Open navigation'}).click();
     await expect(page.getByRole('button',{name:'Close navigation menu'})).toBeVisible();
     await expect(page.getByRole('button',{name:'Open navigation'})).toHaveAttribute('aria-expanded','true');
