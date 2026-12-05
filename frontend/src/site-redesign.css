@@ -450,4 +450,5 @@
   .publicSite .pageVisualWindow{display:block!important;width:100%!important;max-width:100%!important;min-width:220px!important}
   .publicSite .pageVisualApp{display:block!important;width:100%!important;max-width:100%!important;min-width:220px!important}
   .publicSite .pageVisualMain{display:block!important;width:100%!important;max-width:100%!important;min-width:220px!important}
+  .publicSite .pageVisualMainHead>div{flex:1 1 auto}
 }
