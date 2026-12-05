@@ -32,7 +32,7 @@ def process_scan(repo, config, payload):
         repo.add_scan_event(scan['id'],'PROGRESS',stage,pct,msg)
     try:
         policy=repo.scan_policy(scan['id'])
-        result=run_scan(target['url'],scan['profile'],config.SCANNER_ALLOW_PRIVATE,progress,policy=policy)
+        result=run_scan(target['url'],scan['profile'],config.SCANNER_ALLOW_PRIVATE,progress,policy=policy,lab_demo_base_url=config.PUBLIC_APP_URL)
         repo.add_findings(scan['id'],result.findings)
         repo.add_assets(scan['id'],target['id'],result.assets)
         repo.sync_finding_states(scan['id'])

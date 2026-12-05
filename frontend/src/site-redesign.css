@@ -17,8 +17,8 @@
 .publicSite .skipLink:focus{top:12px}
 
 /* Header */
-.publicSite .publicNav{
-  position:sticky;top:0;z-index:120;height:72px;background:rgba(255,255,255,.94);
+.publicSite header.publicNav{
+  position:sticky;top:0;z-index:120;height:72px;padding:0!important;background:rgba(255,255,255,.94);
   border-bottom:1px solid var(--line-soft);backdrop-filter:blur(16px) saturate(150%);
 }
 .publicSite .publicNavInner{width:min(1380px,100%);height:100%;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px}
@@ -309,7 +309,8 @@
 
 /* Mobile */
 @media(max-width:1020px){
-  .publicSite .publicNavInner{grid-template-columns:auto 1fr auto}
+  .publicSite .publicNavInner{grid-template-columns:auto 1fr auto;padding:0 18px}
+  .publicSite .pageHero.pageHeroVisual{padding:48px 24px}
   .publicSite .publicNav nav{position:fixed;left:16px;right:16px;top:80px;display:none;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 24px 60px rgba(11,28,53,.18)}
   .publicSite .publicNav nav.open{display:block}
   .publicSite .publicNavLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
@@ -320,7 +321,7 @@
   .publicSite .publicMenu{display:flex}
   .publicSite .redesignedHero{grid-template-columns:1fr;min-height:0}
   .publicSite .heroVisual{justify-self:center;max-width:800px}
-  .publicSite .pageHero.pageHeroVisual{grid-template-columns:1fr;gap:22px}
+  .publicSite .pageHero.pageHeroVisual{width:100%;margin:0;border-radius:0;grid-template-columns:1fr;gap:22px}
   .publicSite .pageVisual{justify-self:center;max-width:800px}
   .publicSite .realWorldSection,.publicSite .modernEvidenceSection .splitStory,.publicSite .pageDeepDiveGrid{grid-template-columns:1fr;gap:36px}
   .publicSite .homeModuleCard:nth-child(1),.publicSite .homeModuleCard:nth-child(2){grid-column:span 6}
@@ -359,13 +360,13 @@
   .publicSite .modernOpsSection{padding-left:16px;padding-right:16px}
   .publicSite .mockColumns{grid-template-columns:1fr}.publicSite .findingMock{padding:18px}
   .publicSite .workflowCompareGrid{grid-template-columns:1fr;gap:10px}.publicSite .workflowCompareBridge{height:28px;transform:rotate(90deg)}
-  .publicSite .pageHero.pageHeroVisual{width:calc(100% - 16px);margin-top:8px;padding:30px 16px 22px;border-radius:22px}
+  .publicSite .pageHero.pageHeroVisual{width:100%;margin:0;padding:30px 16px 22px;border-radius:0}
   .publicSite .pageHeroCopy h1{font-size:clamp(34px,9vw,46px);line-height:1.03}.publicSite .pageHeroCopy>p{font-size:15px}.publicSite .pageHeroProof{grid-template-columns:1fr 1fr}
   .publicSite .pageVisual{width:100%;max-width:none;padding:8px 0 0}
   .publicSite .pageVisualFloat,.publicSite .pageVisualGlow{display:none}
   .publicSite .pageVisualWindow{width:100%;border-radius:14px;box-shadow:0 12px 28px rgba(17,39,78,.12)}
   .publicSite .pageVisualChrome{height:32px;padding:0 8px}.publicSite .pageVisualChrome>b{font-size:8px}.publicSite .pageVisualChrome>em{font-size:7px}
-  .publicSite .pageVisualApp{grid-template-columns:1fr;min-height:0}.publicSite .pageVisualSide{display:none}.publicSite .pageVisualMain{width:100%;padding:10px}
+  .publicSite .pageVisualApp{display:block!important;width:100%!important;min-width:0!important;min-height:0!important}.publicSite .pageVisualSide{display:none!important}.publicSite .pageVisualMain{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:10px!important}
   .publicSite .pageVisualMainHead{margin-bottom:8px}.publicSite .pageVisualMainHead b{font-size:14px}.publicSite .pageVisualMainHead>span{display:none}
   .publicSite .pageVisualScore{padding:12px}.publicSite .pageVisualScore b{font-size:28px}.publicSite .pageVisualScore small{font-size:9px}.publicSite .pageVisualBars{height:36px}.publicSite .pageVisualBars i{width:5px}
   .publicSite .pageVisualStats{gap:5px}.publicSite .pageVisualStats>div{padding:8px 6px}.publicSite .pageVisualStats small{font-size:8px;line-height:1.3}.publicSite .pageVisualStats b{font-size:15px}
@@ -409,4 +410,44 @@
   .publicSite .modernFinalCta{width:calc(100% - 16px);margin-bottom:60px;padding:30px 20px;border-radius:20px;display:grid}
   .publicSite .pageHeroActions{display:grid;grid-template-columns:1fr}
   .publicSite .pageEvidenceMockFacts{grid-template-columns:1fr}
+}
+
+
+/* Proposal evaluation fixtures and standards context */
+.publicSite .heroStandardsText{display:flex;align-items:center;gap:8px;margin-top:13px;color:#60748e;font-size:11px;font-weight:750}
+.publicSite .heroStandardsText svg{width:15px;height:15px;flex:none;color:#2b67f6}
+.publicSite .demoTargetsSection{padding-top:42px}
+.publicSite .demoTargetsHeader{max-width:760px;margin-bottom:22px}
+.publicSite .demoTargetsHeader h2{margin:12px 0;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.045em}
+.publicSite .demoTargetsHeader p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.publicSite .demoTargetsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.publicSite .demoTargetCard{min-width:0;padding:22px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 12px 34px rgba(14,32,58,.05)}
+.publicSite .demoTargetCard h3{margin:13px 0 7px;font-size:19px;letter-spacing:-.025em}
+.publicSite .demoTargetCard p{min-height:44px;margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.publicSite .demoTargetStatus{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:900;letter-spacing:.09em}
+.publicSite .demoTargetStatus svg{width:14px;height:14px}
+.publicSite .demoTargetSecure .demoTargetStatus{color:#14845d}
+.publicSite .demoTargetInsecure .demoTargetStatus{color:#a86b13}
+.publicSite .demoTargetCard code{display:block;margin-top:14px;padding:9px 10px;border-radius:8px;background:#f3f6fa;color:#334761;font-size:11px}
+.publicSite .demoTargetCard>a{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:#245fe8;font-size:12px;font-weight:850}
+.publicSite .demoTargetCard>a svg{width:14px;height:14px}
+.publicSite .demoTargetsNote{margin:14px 0 0;color:#7a899d;font-size:11px;line-height:1.6}
+@media(max-width:1020px){.publicSite .pageHero.pageHeroVisual{width:100%;margin:0;border-radius:0}}
+@media(max-width:720px){
+  .publicSite .demoTargetsSection{padding:46px 16px 60px}
+  .publicSite .demoTargetsGrid{grid-template-columns:1fr}
+  .publicSite .demoTargetCard{padding:18px}
+  .publicSite .demoTargetCard p{min-height:0}
+  .publicSite .heroStandardsText{font-size:10px;line-height:1.45}
+}
+
+
+/* Keep public page shells and the responsive product preview constrained to the viewport. */
+.publicSite #main-content{display:block;width:100%;max-width:100%;min-width:0;margin:0!important;padding:0!important;overflow-x:clip}
+.publicSite #main-content>main{display:block;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;overflow-x:clip}
+@media(max-width:720px){
+  .publicSite .pageHero.pageHeroVisual>.pageVisual{display:block!important;width:100%!important;max-width:100%!important;min-width:220px!important}
+  .publicSite .pageVisualWindow{display:block!important;width:100%!important;max-width:100%!important;min-width:220px!important}
+  .publicSite .pageVisualApp{display:block!important;width:100%!important;max-width:100%!important;min-width:220px!important}
+  .publicSite .pageVisualMain{display:block!important;width:100%!important;max-width:100%!important;min-width:220px!important}
 }

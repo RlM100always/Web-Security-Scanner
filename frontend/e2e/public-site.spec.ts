@@ -4,7 +4,10 @@ test('public product site explains platform and routes to signup',async({page})=
   await page.goto('/');
   await expect(page).toHaveTitle(/SentinelScope — Web Security Assessment Platform/);
   await expect(page.getByRole('heading',{name:/See what matters/i})).toBeVisible();
-  await expect(page.getByText('OWASP WSTG')).toBeVisible();
+  await expect(page.getByText(/Standards basis: OWASP WSTG/)).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Test the scanner against known outcomes.'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Open secure target'})).toHaveAttribute('href','/lab-demo/secure');
+  await expect(page.getByRole('link',{name:'Open insecure target'})).toHaveAttribute('href','/lab-demo/insecure');
   await expect(page.locator('.redesignedHero .heroCtas').getByRole('link',{name:/Start workspace/i})).toBeVisible();
   await expect(page.locator('.redesignedHero .heroVisual')).toBeVisible();
   await expect(page.getByRole('heading',{name:/A security assessment becomes useful/i})).toBeVisible();
@@ -17,7 +20,7 @@ test('public product site explains platform and routes to signup',async({page})=
 
   await page.goto('/security');
   await expect(page.getByRole('heading',{name:/Safe-by-default behaviour/i})).toBeVisible();
-  await expect(page.getByText(/SSRF and scope controls/i)).toBeVisible();
+  await expect(page.getByRole('heading',{name:/SSRF and scope controls/i}).first()).toBeVisible();
 
   await page.goto('/standards');
   await expect(page.getByRole('heading',{name:/Evidence is mapped to controls/i})).toBeVisible();
@@ -27,7 +30,7 @@ test('public product site explains platform and routes to signup',async({page})=
 
   await page.goto('/enterprise');
   await expect(page.getByRole('heading',{name:/Govern security work/i})).toBeVisible();
-  await expect(page.getByText(/Governed issue operations/i)).toBeVisible();
+  await expect(page.getByRole('heading',{name:/Governed issue operations/i}).first()).toBeVisible();
 
   await page.goto('/workflow');
   await expect(page.getByRole('heading',{name:/authorised scope to verified remediation/i})).toBeVisible();
@@ -128,6 +131,7 @@ test('public site mobile layout keeps header, detail hero and footer aligned to 
     await page.setViewportSize({width,height:900});
     for(const path of ['/product','/developers','/enterprise']){
       await page.goto(path);
+      await expect(page.locator('.publicNav')).toBeVisible();
       const layout=await page.evaluate(()=>({
         viewport:document.documentElement.clientWidth,
         document:document.documentElement.scrollWidth,
@@ -214,6 +218,7 @@ test('public shell never inherits the workspace sidebar offset on phones',async(
     await page.setViewportSize({width,height:900});
     for(const path of ['/','/product','/features']){
       await page.goto(path);
+      await expect(page.locator('.publicNav')).toBeVisible();
       const box=await page.evaluate(()=> {
         const main=document.querySelector('#main-content>main')?.getBoundingClientRect();
         const nav=document.querySelector('.publicNav')?.getBoundingClientRect();
@@ -308,6 +313,8 @@ test('mobile product preview stays readable and public actions remain reachable'
   for(const width of [320,360,390,430,680]){
     await page.setViewportSize({width,height:900});
     await page.goto('/product');
+    await expect(page.locator('.pageVisualMain')).toBeVisible();
+    await expect(page.locator('.publicMobileActions')).toBeVisible();
     const metrics=await page.evaluate(()=>{
       const win=document.querySelector('.pageVisualWindow') as HTMLElement|null;
       const main=document.querySelector('.pageVisualMain') as HTMLElement|null;

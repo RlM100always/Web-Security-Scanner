@@ -53,3 +53,21 @@ def same_origin(a: str,b: str)->bool:
         )
     except (ValueError,UnicodeError):
         return False
+
+
+def is_builtin_demo_target(target_url: str, public_app_url: str | None) -> bool:
+    """Return true only for the two exact demo paths served by this deployment."""
+    if not public_app_url:
+        return False
+    try:
+        target = urlsplit(target_url)
+        if target.username or target.password or target.query or target.fragment:
+            return False
+        if not same_origin(target_url, public_app_url):
+            return False
+        return (target.path or "/").rstrip("/") in {
+            "/lab-demo/secure",
+            "/lab-demo/insecure",
+        }
+    except (TypeError,ValueError,UnicodeError):
+        return False

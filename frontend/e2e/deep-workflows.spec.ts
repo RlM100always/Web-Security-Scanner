@@ -1,13 +1,18 @@
 import {test,expect} from '@playwright/test';
 
 async function openNav(page:any,name:string){
-  const menu=page.locator('button.menu');
-  if(await menu.isVisible()){
-    await menu.click();
-    await page.locator('aside.side').getByRole('button',{name,exact:true}).click();
-  }else{
-    await page.locator('aside.side').getByRole('button',{name,exact:true}).click();
+  const dock=page.locator('.mobileDock');
+  if(await dock.isVisible()){
+    const dockItem=dock.getByRole('button',{name,exact:true});
+    if(await dockItem.count()){
+      await dockItem.click();
+      return;
+    }
+    await page.getByRole('button',{name:'Open navigation'}).click();
+    await page.locator('#workspace-nav').getByRole('button',{name,exact:true}).click();
+    return;
   }
+  await page.locator('aside.side').getByRole('button',{name,exact:true}).click();
 }
 
 test('deep scan policy and API key workflow works',async({page},testInfo)=>{

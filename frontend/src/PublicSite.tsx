@@ -68,6 +68,7 @@ function Home(){
         <div className="heroKicker"><span></span> AUTHORISED WEB SECURITY · FROM EVIDENCE TO CLOSURE</div>
         <h1>See what matters. Move the fix. <em>Prove the outcome.</em></h1>
         <p>SentinelScope gives AppSec, engineering and platform teams one place to define approved scope, run bounded assessments, turn findings into owned work and verify remediation with fresh evidence.</p>
+        <div className="heroStandardsText"><ShieldCheck/><span>Standards basis: OWASP WSTG · ASVS · NCSC guidance</span></div>
         <div className="heroCtas"><a className="publicPrimary large" href="/signup">Start workspace <ArrowRight/></a><a className="publicSecondary" href="/product"><MessageSquare/> See product tour</a></div>
         <div className="heroHighlights" aria-label="Core workflow">
           <article><span><Globe2/></span><div><b>Define approved scope</b><small>Targets, context and policy stay explicit</small></div></article>
@@ -87,13 +88,21 @@ function Home(){
         <ProductPreview/>
         <div className="heroFloatingCard floatingSla"><span className="floatIcon success"><CheckCircle2/></span><div><small>REMEDIATION SLA</small><b>92<small>%</small></b><em>Met last 30 days</em></div><div className="sparkline sparkGreen"><i/><i/><i/><i/><i/><i/><i/></div></div>
         <div className="heroFloatingCard floatingVerification"><span className="floatIcon violet"><Activity/></span><div><small>VERIFICATION RATE</small><b>87<small>%</small></b><em>Fixes re-checked</em></div></div>
-        <div className="heroStandards"><ShieldCheck/><span><b>Standards aligned</b><small>OWASP · NIST · ISO 27001</small></span><ChevronRight/></div>
+        <div className="heroStandards"><ShieldCheck/><span><b>Standards aligned</b><small>OWASP WSTG · ASVS · NCSC</small></span><ChevronRight/></div>
       </div>
     </section>
     <section className="logoStrip"><span>OPERATING PRINCIPLES</span><b>Explicit authorisation</b><b>Bounded assessment</b><b>Evidence before claims</b><b>Owned remediation</b><b>Verification before closure</b></section>
+    <section className="publicSection demoTargetsSection" aria-labelledby="demo-targets-title">
+      <div className="demoTargetsHeader"><span className="pageHeroEyebrow">CONTROLLED EVALUATION</span><h2 id="demo-targets-title">Test the scanner against known outcomes.</h2><p>Use the built-in targets to compare expected security controls with planted, harmless weaknesses before assessing a system you own.</p></div>
+      <div className="demoTargetsGrid">
+        <article className="demoTargetCard demoTargetSecure"><span className="demoTargetStatus"><CheckCircle2/> SECURE FIXTURE</span><h3>Secure demonstration site</h3><p>Expected to pass the configured header, cookie, form, input-handling and file-exposure checks.</p><code>/lab-demo/secure</code><a href="/lab-demo/secure" target="_blank" rel="noreferrer">Open secure target <ArrowRight/></a></article>
+        <article className="demoTargetCard demoTargetInsecure"><span className="demoTargetStatus"><TriangleAlert/> INTENTIONALLY INSECURE</span><h3>Insecure demonstration site</h3><p>Contains harmless planted weaknesses for the Lab profile. Never enter real credentials or personal information.</p><code>/lab-demo/insecure</code><a href="/lab-demo/insecure" target="_blank" rel="noreferrer">Open insecure target <ArrowRight/></a></article>
+      </div>
+      <p className="demoTargetsNote">Add either exact URL to a project and select Lab. Active probes are restricted to these two built-in targets; the reflected marker is non-executable and dotfile checks use HEAD only.</p>
+    </section>
     <RealWorldStory page="home"/>
     <section className="publicSection homeWhatSection">
-      <div className="homeWhatHeader"><SectionHead eyebrow="WHAT SENTINELSCOPE DOES" title="One operating model from approved scope to verified remediation." text="Instead of treating scans, tickets and evidence as separate artifacts, SentinelScope keeps the technical observation, the accountable owner and the verification result connected."/><div className="homeWhatCallout"><span><ShieldCheck/></span><div><b>Built around authorised assessment</b><p>Only assess systems you own or have explicit permission to test. The visual data below is illustrative, not live customer telemetry.</p></div></div></div>
+      <div className="homeWhatHeader"><SectionHead eyebrow="WHAT SENTINELSCOPE DOES" title="A security assessment becomes useful when evidence leads to verified remediation." text="Instead of treating scans, tickets and evidence as separate artifacts, SentinelScope keeps the technical observation, the accountable owner and the verification result connected."/><div className="homeWhatCallout"><span><ShieldCheck/></span><div><b>Built around authorised assessment</b><p>Only assess systems you own or have explicit permission to test. The visual data below is illustrative, not live customer telemetry.</p></div></div></div>
       <div className="homeModuleGrid">
         <article className="homeModuleCard"><div className="homeModuleCopy"><span className="homeModuleIndex">01 / SCOPE</span><div className="homeModuleIcon"><Globe2/></div><h3>Know what is in scope.</h3><p>Group approved targets into projects, attach environment and criticality, and keep discovered same-origin assets linked to the assessment that found them.</p><a href="/asset-inventory">Explore asset inventory <ArrowRight/></a></div><HomeModulePreview kind="scope"/></article>
         <article className="homeModuleCard"><div className="homeModuleCopy"><span className="homeModuleIndex">02 / PRIORITISE</span><div className="homeModuleIcon"><TriangleAlert/></div><h3>Turn signals into owned issues.</h3><p>Keep evidence, confidence, remediation guidance, severity, owner, due date and decision history together as repeat scans update the same finding record.</p><a href="/vulnerability-management">Explore issue management <ArrowRight/></a></div><HomeModulePreview kind="findings"/></article>
