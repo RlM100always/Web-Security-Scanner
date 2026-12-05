@@ -1,28 +1,39 @@
 from html import escape
 import re
-from flask import Blueprint, abort, make_response, request
+from flask import Blueprint, abort, jsonify, make_response, request
 
 
 def create_demo_blueprint():
     bp = Blueprint("lab_demo", __name__)
 
     def response_for(mode, content):
+        # Use fixed route labels and hrefs rather than interpolating the route parameter.
+        if mode == "secure":
+            site_label = "Secure"
+            home_href = "/lab-demo/secure"
+            search_href = "/lab-demo/secure/search?q=example"
+            product_href = "/lab-demo/secure/product?id=1"
+        else:
+            site_label = "Intentionally Insecure"
+            home_href = "/lab-demo/insecure"
+            search_href = "/lab-demo/insecure/search?q=example"
+            product_href = "/lab-demo/insecure/product?id=1"
         page = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{'Secure' if mode == 'secure' else 'Intentionally Insecure'} Demo Site</title>
+  <title>{site_label} Demo Site</title>
 </head>
 <body>
   <main>
-    <h1>{'Secure' if mode == 'secure' else 'Intentionally Insecure'} demonstration site</h1>
+    <h1>{site_label} demonstration site</h1>
     <p>This is an isolated educational fixture. Do not enter real credentials or personal data.</p>
     {content}
     <nav>
-      <a href="/lab-demo/{mode}">Home</a>
-      <a href="/lab-demo/{mode}/search?q=example">Search example</a>
-      <a href="/lab-demo/{mode}/product?id=1">Product example</a>
+      <a href="{home_href}">Home</a>
+      <a href="{search_href}">Search example</a>
+      <a href="{product_href}">Product example</a>
     </nav>
   </main>
 </body>
@@ -100,9 +111,8 @@ def create_demo_blueprint():
             query = request.args.get("q", "")[:200]
             harmless_marker = bool(re.fullmatch(r"<sscope-probe-[A-Za-z0-9-]+>", query))
             if mode == "insecure" and harmless_marker:
-                # Reflect only the harmless marker in plain text; it is never parsed as HTML.
-                response = make_response(f"Search term: {query}", 200)
-                response.headers["Content-Type"] = "text/plain; charset=utf-8"
+                # Reflect only the harmless marker as JSON string data, never as HTML.
+                response = jsonify({"search_term": query})
                 response.headers["Cache-Control"] = "no-store"
                 response.headers["X-Powered-By"] = "PHP/7.4 (intentionally vulnerable demo)"
                 return response
