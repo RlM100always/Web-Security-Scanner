@@ -63,7 +63,7 @@ jobs:
             printf '{"error":"The scanner evaluation did not produce JSON output."}\n' > demo-evaluation.json
           fi
 
-      - name: Run OWASP ZAP Baseline against both fixtures
+      - name: Run targeted OWASP ZAP passive scans against both fixtures
         shell: bash
         run: |
           for mode in secure insecure; do
@@ -110,7 +110,7 @@ jobs:
             exit 1
           fi
           if [ "$secure_zap_status" -gt 2 ] || [ "$insecure_zap_status" -gt 2 ]; then
-            echo "OWASP ZAP Baseline did not complete successfully."
+            echo "OWASP ZAP passive scan did not complete successfully."
             exit 1
           fi
-          echo "Scanner thresholds met; ZAP Baseline reports retained for review."
+          echo "Scanner thresholds met; targeted ZAP passive reports retained for review."
