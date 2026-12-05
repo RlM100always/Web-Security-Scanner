@@ -82,10 +82,25 @@ def run_page_checks(url,resp):
     creds=h.get('Access-Control-Allow-Credentials','').lower()=='true'
     cors_bad=acao=='*' and creds
     fs.append(mk('cors.policy','CORS Policy Review','CORS','FAIL' if cors_bad else ('WARNING' if acao=='*' else 'PASS'),'HIGH' if cors_bad else ('LOW' if acao=='*' else 'INFO'),'HIGH',url,f"Access-Control-Allow-Origin: {acao or 'not present'}; credentials={creds}",'Reviews coarse CORS policy signals without exploitation.','Overly permissive cross-origin policy may expose browser-accessible data.','Restrict allowed origins and avoid credentialed wildcard-style configurations.',['OWASP WSTG-CONF']))
-    for raw in resp.headers.get('Set-Cookie','').split(',') if resp.headers.get('Set-Cookie') else []:
-        low=raw.lower(); name=raw.split('=',1)[0].strip() or 'cookie'
+    raw_cookie_headers = getattr(getattr(resp, 'raw', None), 'headers', None)
+    get_cookie_headers = getattr(raw_cookie_headers, 'getlist', None)
+    if callable(get_cookie_headers):
+        cookie_headers = get_cookie_headers('Set-Cookie')
+    else:
+        single_cookie_header = h.get('Set-Cookie')
+        cookie_headers = [single_cookie_header] if single_cookie_header else []
+    for raw in cookie_headers:
+        cookie_parts = [part.strip() for part in raw.split(';')]
+        name = cookie_parts[0].split('=',1)[0].strip() or 'cookie'
+        # Parse attributes after the first semicolon. Do not search the cookie
+        # name/value, where words such as "insecure" can contain "secure".
+        cookie_attributes = {
+            part.split('=',1)[0].strip().lower()
+            for part in cookie_parts[1:]
+            if part
+        }
         for attr,cid,sev in [('secure','cookie.secure','MEDIUM'),('httponly','cookie.httponly','MEDIUM'),('samesite','cookie.samesite','LOW')]:
-            ok=attr in low
+            ok=attr in cookie_attributes
             fs.append(mk(cid,f'{name}: {attr.title()} Attribute','Cookies','PASS' if ok else 'FAIL',sev if not ok else 'INFO','HIGH',url,raw[:300],f'Checks whether the {name} cookie includes {attr}.','Weak cookie attributes can increase session exposure.','Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.',['OWASP WSTG-SESS-02','OWASP ASVS V3']))
     if text:
         soup=BeautifulSoup(text,'html.parser')
