@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-target_url="\${1:?Usage: bash tools/run_zap_baseline.sh <target-url> [report-file]}"
-report_file="\${2:-zap-baseline.json}"
+target_url="${1:?Usage: bash tools/run_zap_baseline.sh <target-url> [report-file]}"
+report_file="${2:-zap-baseline.json}"
 
 case "$target_url" in
   http://*|https://*) ;;
@@ -18,6 +18,7 @@ cleanup() { rm -rf "$work_dir"; }
 trap cleanup EXIT
 chmod 0777 "$work_dir"
 
+# Restrict the passive scan to the supplied demo path and its descendants.
 target_regex="$(python3 - "$target_url" <<'PY'
 import re
 import sys
@@ -28,7 +29,7 @@ parsed = urlsplit(sys.argv[1])
 if parsed.scheme not in {"http", "https"} or not parsed.hostname:
     raise SystemExit("Invalid HTTP(S) target URL")
 base = urlunsplit((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", ""))
-print(escape("^" + re.escape(base) + r"(?:/.*)?(?:\?.*)?$"))
+print(escape("^" + re.escape(base) + r"(?:/.*)?(?:[?].*)?$"))
 PY
 )"
 
@@ -80,6 +81,7 @@ if [ -s "$work_dir/$report_file" ]; then
   cp "$work_dir/$report_file" "$report_file"
 else
   echo "OWASP ZAP did not create the requested JSON report: $report_file" >&2
+  # A missing report is an incomplete run and must fail the evaluation gate.
   if [ "$status" -le 2 ]; then status=3; fi
 fi
 

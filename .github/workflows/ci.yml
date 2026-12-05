@@ -23,6 +23,15 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt pytest
       - run: pip check
+      - name: Validate OWASP ZAP wrapper arguments and shell syntax
+        run: |
+          bash -n tools/run_zap_baseline.sh
+          set +e
+          output="$(bash tools/run_zap_baseline.sh 2>&1)"
+          status=$?
+          set -e
+          test "$status" -ne 0
+          grep -q "Usage: bash tools/run_zap_baseline.sh" <<< "$output"
       - run: python -m compileall -q backend
       - run: pytest backend/tests -q
 
