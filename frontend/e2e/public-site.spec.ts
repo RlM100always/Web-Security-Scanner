@@ -313,6 +313,8 @@ test('mobile product preview stays readable and public actions remain reachable'
   for(const width of [320,360,390,430,680]){
     await page.setViewportSize({width,height:900});
     await page.goto('/product');
+    await expect(page.locator('.pageVisualMain')).toBeVisible();
+    await expect(page.locator('.publicMobileActions')).toBeVisible();
     const metrics=await page.evaluate(()=>{
       const win=document.querySelector('.pageVisualWindow') as HTMLElement|null;
       const main=document.querySelector('.pageVisualMain') as HTMLElement|null;
