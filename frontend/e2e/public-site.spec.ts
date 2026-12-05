@@ -20,7 +20,7 @@ test('public product site explains platform and routes to signup',async({page})=
 
   await page.goto('/security');
   await expect(page.getByRole('heading',{name:/Safe-by-default behaviour/i})).toBeVisible();
-  await expect(page.getByText(/SSRF and scope controls/i)).toBeVisible();
+  await expect(page.getByRole('heading',{name:/SSRF and scope controls/i}).first()).toBeVisible();
 
   await page.goto('/standards');
   await expect(page.getByRole('heading',{name:/Evidence is mapped to controls/i})).toBeVisible();
@@ -131,6 +131,7 @@ test('public site mobile layout keeps header, detail hero and footer aligned to 
     await page.setViewportSize({width,height:900});
     for(const path of ['/product','/developers','/enterprise']){
       await page.goto(path);
+      await expect(page.locator('.publicNav')).toBeVisible();
       const layout=await page.evaluate(()=>({
         viewport:document.documentElement.clientWidth,
         document:document.documentElement.scrollWidth,
@@ -217,6 +218,7 @@ test('public shell never inherits the workspace sidebar offset on phones',async(
     await page.setViewportSize({width,height:900});
     for(const path of ['/','/product','/features']){
       await page.goto(path);
+      await expect(page.locator('.publicNav')).toBeVisible();
       const box=await page.evaluate(()=> {
         const main=document.querySelector('#main-content>main')?.getBoundingClientRect();
         const nav=document.querySelector('.publicNav')?.getBoundingClientRect();
