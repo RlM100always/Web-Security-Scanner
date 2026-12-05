@@ -30,7 +30,7 @@ test('public product site explains platform and routes to signup',async({page})=
 
   await page.goto('/enterprise');
   await expect(page.getByRole('heading',{name:/Govern security work/i})).toBeVisible();
-  await expect(page.getByText(/Governed issue operations/i)).toBeVisible();
+  await expect(page.getByRole('heading',{name:/Governed issue operations/i}).first()).toBeVisible();
 
   await page.goto('/workflow');
   await expect(page.getByRole('heading',{name:/authorised scope to verified remediation/i})).toBeVisible();
