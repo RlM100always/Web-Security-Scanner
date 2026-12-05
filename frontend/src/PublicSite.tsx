@@ -87,7 +87,7 @@ function Home(){
         <ProductPreview/>
         <div className="heroFloatingCard floatingSla"><span className="floatIcon success"><CheckCircle2/></span><div><small>REMEDIATION SLA</small><b>92<small>%</small></b><em>Met last 30 days</em></div><div className="sparkline sparkGreen"><i/><i/><i/><i/><i/><i/><i/></div></div>
         <div className="heroFloatingCard floatingVerification"><span className="floatIcon violet"><Activity/></span><div><small>VERIFICATION RATE</small><b>87<small>%</small></b><em>Fixes re-checked</em></div></div>
-        <div className="heroStandards"><ShieldCheck/><span><b>Standards aligned</b><small>OWASP · NIST · ISO 27001</small></span><ChevronRight/></div>
+        <div className="heroStandards"><ShieldCheck/><span><b>Standards aligned</b><small>OWASP WSTG · ASVS · NCSC</small></span><ChevronRight/></div>
       </div>
     </section>
     <section className="logoStrip"><span>OPERATING PRINCIPLES</span><b>Explicit authorisation</b><b>Bounded assessment</b><b>Evidence before claims</b><b>Owned remediation</b><b>Verification before closure</b></section>

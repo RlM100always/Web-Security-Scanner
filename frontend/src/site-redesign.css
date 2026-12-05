@@ -17,8 +17,8 @@
 .publicSite .skipLink:focus{top:12px}
 
 /* Header */
-.publicSite .publicNav{
-  position:sticky;top:0;z-index:120;height:72px;background:rgba(255,255,255,.94);
+.publicSite header.publicNav{
+  position:sticky;top:0;z-index:120;height:72px;padding:0!important;background:rgba(255,255,255,.94);
   border-bottom:1px solid var(--line-soft);backdrop-filter:blur(16px) saturate(150%);
 }
 .publicSite .publicNavInner{width:min(1380px,100%);height:100%;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px}
@@ -365,7 +365,7 @@
   .publicSite .pageVisualFloat,.publicSite .pageVisualGlow{display:none}
   .publicSite .pageVisualWindow{width:100%;border-radius:14px;box-shadow:0 12px 28px rgba(17,39,78,.12)}
   .publicSite .pageVisualChrome{height:32px;padding:0 8px}.publicSite .pageVisualChrome>b{font-size:8px}.publicSite .pageVisualChrome>em{font-size:7px}
-  .publicSite .pageVisualApp{grid-template-columns:1fr;min-height:0}.publicSite .pageVisualSide{display:none}.publicSite .pageVisualMain{width:100%;padding:10px}
+  .publicSite .pageVisualApp{display:block!important;width:100%!important;min-width:0!important;min-height:0!important}.publicSite .pageVisualSide{display:none!important}.publicSite .pageVisualMain{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:10px!important}
   .publicSite .pageVisualMainHead{margin-bottom:8px}.publicSite .pageVisualMainHead b{font-size:14px}.publicSite .pageVisualMainHead>span{display:none}
   .publicSite .pageVisualScore{padding:12px}.publicSite .pageVisualScore b{font-size:28px}.publicSite .pageVisualScore small{font-size:9px}.publicSite .pageVisualBars{height:36px}.publicSite .pageVisualBars i{width:5px}
   .publicSite .pageVisualStats{gap:5px}.publicSite .pageVisualStats>div{padding:8px 6px}.publicSite .pageVisualStats small{font-size:8px;line-height:1.3}.publicSite .pageVisualStats b{font-size:15px}
