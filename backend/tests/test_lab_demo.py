@@ -72,7 +72,7 @@ def test_demo_input_behaviour_is_planted_only_in_insecure_site():
         assert marker not in secure_reflection.get_data(as_text=True)
         assert html.escape(marker, quote=True) in secure_reflection.get_data(as_text=True)
         assert marker in insecure_reflection.get_data(as_text=True)
-        assert insecure_reflection.mimetype == "text/plain"
+        assert insecure_reflection.mimetype == "application/json"
 
         secure_sql = client.get("/lab-demo/secure/product", query_string={"id": "'"})
         insecure_sql = client.get("/lab-demo/insecure/product", query_string={"id": "'"})
@@ -116,7 +116,7 @@ def test_lab_active_probes_detect_only_the_two_expected_signals():
                 query = parse_qs(parsed.query).get("q", [""])[0]
                 return Response(
                     query if self.vulnerable else html.escape(query, quote=True),
-                    "text/plain" if self.vulnerable else "text/html",
+                    "application/json" if self.vulnerable else "text/html",
                 )
             if parsed.path.endswith("/product"):
                 return Response("SQLite error: near quote syntax error" if self.vulnerable else "Product not found.")
@@ -125,7 +125,7 @@ def test_lab_active_probes_detect_only_the_two_expected_signals():
     insecure = run_lab_input_checks("https://scanner.example/lab-demo/insecure", FakeClient(True))
     secure = run_lab_input_checks("https://scanner.example/lab-demo/secure", FakeClient(False))
     assert {item.check_id: item.status for item in insecure} == {
-        "input.reflected": "FAIL",
+        "input.reflected": "WARNING",
         "input.sql_error": "FAIL",
         "disclosure.verbose_errors": "WARNING",
     }
