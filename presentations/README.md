@@ -1,14 +1,14 @@
 # Thesis progress presentation
 
-The folder contains the CPS6001 video-presentation deliverables, based on the supplied assessment template:
+This folder contains the CPS6001 video-presentation deliverables, built on the supplied assessment template:
 
 - `CPS6001_Thesis_Progress_Presentation.pptx` — editable 18-slide presentation in the template's 4:3 format.
 - `CPS6001_Thesis_Progress_Presentation.pdf` — matching 18-page export.
-- `CPS6001_Thesis_Progress_Speech.docx` — slide-by-slide English script, timed for approximately 12 minutes.
-- `assets/` — authentic local application screenshots used as product evidence on slides 13 and 14.
+- `CPS6001_Thesis_Progress_Speech.docx` — slide-by-slide English script timed for approximately 12 minutes.
+- `assets/` — authentic screenshots from the locally running SentinelScope app, including the issue inbox, completed scan, export ledger and mobile navigation crop.
 
-The visual style uses an editorial paper-and-ink palette, varied research layouts, typography, tables and process diagrams instead of repeated rounded card grids. The product screenshots come from the running local application; no illustrative product mockups are presented as real output.
+The deck uses a paper-and-ink editorial style, varied page layouts, code from the repository, real application captures and data diagrams. It uses no generated product artwork or stock screenshots. The visual evidence spans the feature inventory, scanner workflow, issue lifecycle, report export, mobile navigation and preliminary evaluation.
 
-The presentation separates the implemented SentinelScope platform from its controlled evaluation sites. The secure and intentionally insecure routes provide known, repeatable ground truth for research checks. They are not the product itself. Quick and Standard profiles support other explicitly authorised targets; Lab-only input probes are restricted to the exact built-in fixture paths.
+The built-in secure and intentionally insecure routes are controlled research fixtures. They supply repeatable expected results for testing; they are not the SentinelScope platform. Normal Quick and Standard profiles accept other explicitly authorised targets, while Lab-only input probes are restricted to the exact built-in fixture paths. The screenshots show the authenticated application populated by local fixture data and are labeled accordingly.
 
-Evaluation results are labeled as preliminary and fixture-specific. The early 20/20 and zero-false-positive result is one local fixture pair, not a general performance or detection claim. The proposal left the student name, registration number and supervisor blank, so slide 1 keeps editable placeholders for those details.
+The early 20/20 detection and zero-false-positive result is one fixture pair only. The 397 ms and 488 ms timings are specific to that pair; the separate 289 ms application screenshot is a different scan. These preliminary observations do not establish typical-site performance or final thesis findings. Repeated evaluation, reviewed OWASP ZAP evidence, analysis and dissertation writing remain. The proposal left the student's name, registration number and supervisor blank, so slide 1 has editable placeholders.
