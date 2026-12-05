@@ -74,7 +74,7 @@ jobs:
             set -e
             printf '%s\n' "$status" > "zap-${mode}.exit"
             if [ ! -s "$report" ]; then
-              printf '{"site":[]}\n' > "$report"
+              printf '{"error":"OWASP ZAP did not generate a JSON report."}\n' > "$report"
             fi
           done
 
