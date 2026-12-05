@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-target_url="${1:?Usage: bash tools/run_zap_baseline.sh <target-url> [report-file]}"
-report_file="${2:-zap-baseline.json}"
+target_url="\${1:?Usage: bash tools/run_zap_baseline.sh <target-url> [report-file]}"
+report_file="\${2:-zap-baseline.json}"
 
 case "$target_url" in
   http://*|https://*) ;;
@@ -13,18 +13,43 @@ case "$report_file" in
   ""|*/*|*..*) echo "Use a simple report filename in the current directory." >&2; exit 2 ;;
 esac
 
-# ZAP runs as an unprivileged container user. Give it a dedicated writable
-# temporary mount, then copy the JSON report back to the caller's workspace.
 work_dir="$(mktemp -d)"
 cleanup() { rm -rf "$work_dir"; }
 trap cleanup EXIT
 chmod 0777 "$work_dir"
 
+target_regex="$(python3 - "$target_url" <<'PY'
+import re
+import sys
+from urllib.parse import urlsplit, urlunsplit
+from xml.sax.saxutils import escape
+
+parsed = urlsplit(sys.argv[1])
+if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+    raise SystemExit("Invalid HTTP(S) target URL")
+base = urlunsplit((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", ""))
+print(escape("^" + re.escape(base) + r"(?:/.*)?(?:\?.*)?$"))
+PY
+)"
+
+cat > "$work_dir/zap.context" <<EOF
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<configuration>
+  <context>
+    <name>SentinelScope Demo</name>
+    <desc>Restricts passive ZAP evaluation to the requested built-in demo path.</desc>
+    <inscope>true</inscope>
+    <incregexes>$target_regex</incregexes>
+    <excregexes/>
+  </context>
+</configuration>
+EOF
+
 set +e
 docker run --rm -t \
   -v "$work_dir:/zap/wrk/:rw" \
   ghcr.io/zaproxy/zaproxy:stable \
-  zap-baseline.py -t "$target_url" -J "$report_file"
+  zap-baseline.py -t "$target_url" -n /zap/wrk/zap.context -J "$report_file"
 status=$?
 set -e
 
@@ -32,7 +57,6 @@ if [ -s "$work_dir/$report_file" ]; then
   cp "$work_dir/$report_file" "$report_file"
 else
   echo "OWASP ZAP did not create the requested JSON report: $report_file" >&2
-  # Exit 3 is reserved for a failed or incomplete ZAP run by the baseline tool.
   if [ "$status" -le 2 ]; then status=3; fi
 fi
 
