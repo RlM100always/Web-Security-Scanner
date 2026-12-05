@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from app import create_app
 from app.config import Config
-from app.scanner.checks import run_lab_input_checks
+from app.scanner.checks import run_lab_input_checks, run_lab_disclosure_checks
 from app.security.targets import is_builtin_demo_target
 
 
@@ -78,6 +78,16 @@ def test_demo_input_behaviour_is_planted_only_in_insecure_site():
         assert "SQLite error" not in secure_sql.get_data(as_text=True)
         assert "SQLite error" in insecure_sql.get_data(as_text=True)
 
+        script_input = "<script>alert(1)</script>"
+        unsafe_reflection = client.get("/lab-demo/insecure/search", query_string={"q": script_input})
+        assert script_input not in unsafe_reflection.get_data(as_text=True)
+        assert html.escape(script_input, quote=True) in unsafe_reflection.get_data(as_text=True)
+
+        assert client.head("/lab-demo/insecure/.env").status_code == 200
+        assert client.head("/lab-demo/insecure/.git/HEAD").status_code == 200
+        assert client.head("/lab-demo/secure/.env").status_code == 404
+        assert client.head("/lab-demo/secure/.git/HEAD").status_code == 404
+
 
 def test_builtin_demo_target_requires_exact_deployment_origin_and_path():
     base = "https://scanner.example"
@@ -117,6 +127,47 @@ def test_lab_active_probes_detect_only_the_two_expected_signals():
         "input.reflected": "PASS",
         "input.sql_error": "PASS",
     }
+
+
+def test_lab_disclosure_checks_use_head_and_detect_only_the_planted_files():
+    class Response:
+        def __init__(self, status_code):
+            self.status_code = status_code
+            self.headers = {"Content-Type": "text/plain", "Content-Length": "32"}
+
+    class FakeClient:
+        def __init__(self, exposed):
+            self.exposed = exposed
+            self.methods = []
+
+        def head(self, url):
+            self.methods.append(("HEAD", url))
+            return Response(200 if self.exposed else 404)
+
+    insecure_client = FakeClient(True)
+    secure_client = FakeClient(False)
+    insecure = run_lab_disclosure_checks("https://scanner.example/lab-demo/insecure", insecure_client)
+    secure = run_lab_disclosure_checks("https://scanner.example/lab-demo/secure", secure_client)
+    assert [x.status for x in insecure] == ["FAIL", "FAIL"]
+    assert [x.status for x in secure] == ["PASS", "PASS"]
+    assert len(insecure_client.methods) == 2
+    assert all(method == "HEAD" for method, _ in insecure_client.methods)
+    assert all(x.metadata["body_read"] is False for x in insecure)
+
+
+def test_verbose_error_signature_is_reported_without_copying_trace_contents():
+    from types import SimpleNamespace
+    from app.scanner.checks import run_page_checks
+
+    response = SimpleNamespace(
+        headers={"Content-Type": "text/html; charset=utf-8"},
+        text="<html><body><pre>SQLite error: near quote syntax error</pre></body></html>",
+    )
+    findings = run_page_checks("https://scanner.example/lab-demo/insecure/product", response)
+    verbose = next(x for x in findings if x.check_id == "disclosure.verbose_errors")
+    assert verbose.status == "WARNING"
+    assert "SQLite" not in verbose.evidence
+    assert "verbose error signature" in verbose.evidence
 
 
 def test_builtin_demo_target_is_auto_verified_but_other_targets_are_not(monkeypatch):
@@ -164,19 +215,24 @@ def test_engine_runs_active_probes_only_for_lab_profile_and_builtin_target(monke
             pass
 
     calls = []
+    disclosure_calls = []
     monkeypatch.setattr(engine, "validate_target", lambda value, allow_private: value)
     monkeypatch.setattr(engine, "SafeHttpClient", lambda allow_private=False: DummyClient())
     monkeypatch.setattr(engine, "run_transport_checks", lambda *args: [])
     monkeypatch.setattr(engine, "run_origin_checks", lambda *args: [])
     monkeypatch.setattr(engine, "crawl", lambda *args: ([], [], {}))
     monkeypatch.setattr(engine, "run_lab_input_checks", lambda url, client: calls.append(url) or [])
+    monkeypatch.setattr(engine, "run_lab_disclosure_checks", lambda url, client: disclosure_calls.append(url) or [])
 
     base = "https://scanner.example"
     engine.run_scan(base + "/lab-demo/insecure", profile="standard", lab_demo_base_url=base)
     assert calls == []
+    assert disclosure_calls == []
 
     engine.run_scan(base + "/lab-demo/insecure", profile="lab", lab_demo_base_url=base)
     assert calls == [base + "/lab-demo/insecure"]
+    assert disclosure_calls == [base + "/lab-demo/insecure"]
 
     engine.run_scan("https://other.example/lab-demo/insecure", profile="lab", lab_demo_base_url=base)
     assert calls == [base + "/lab-demo/insecure"]
+    assert disclosure_calls == [base + "/lab-demo/insecure"]

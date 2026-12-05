@@ -1,4 +1,5 @@
 from html import escape
+import re
 from flask import Blueprint, abort, make_response, request
 
 
@@ -69,13 +70,36 @@ def create_demo_blueprint():
         comment = "" if secure else "<!-- TODO remove demo comment -->"
         return response_for(mode, comment + comment_form + login_form)
 
+    @bp.route("/lab-demo/<mode>/.env", methods=["HEAD"])
+    def demo_env_file(mode):
+        if mode not in {"secure", "insecure"}:
+            abort(404)
+        if mode == "secure":
+            abort(404)
+        response = make_response("APP_ENV=demo\\nAPI_KEY=NOT_A_REAL_SECRET\\n", 200)
+        response.headers["Content-Type"] = "text/plain; charset=utf-8"
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    @bp.route("/lab-demo/<mode>/.git/HEAD", methods=["HEAD"])
+    def demo_git_head(mode):
+        if mode not in {"secure", "insecure"}:
+            abort(404)
+        if mode == "secure":
+            abort(404)
+        response = make_response("ref: refs/heads/demo\\n", 200)
+        response.headers["Content-Type"] = "text/plain; charset=utf-8"
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
     @bp.get("/lab-demo/<mode>/<action>")
     def demo_action(mode, action):
         if mode not in {"secure", "insecure"}:
             abort(404)
         if action == "search":
             query = request.args.get("q", "")[:200]
-            rendered = escape(query, quote=True) if mode == "secure" else query
+            harmless_marker = bool(re.fullmatch(r"<sscope-probe-[A-Za-z0-9-]+>", query))
+            rendered = query if mode == "insecure" and harmless_marker else escape(query, quote=True)
             return response_for(mode, f"<h2>Search results</h2><p>Search term: {rendered}</p>")
         if action == "product":
             product_id = request.args.get("id", "")[:100]

@@ -7,6 +7,19 @@ from bs4 import BeautifulSoup
 from .models import Finding
 
 SEV_WEIGHT={"INFO":0,"LOW":2,"MEDIUM":5,"HIGH":10,"CRITICAL":20}
+VERBOSE_ERROR_PATTERNS=(
+    r"Traceback \(most recent call last\)",
+    r"SQLite(?:3)?(?:\.\w+)?\s+(?:error|exception)",
+    r"SQLSTATE\[[0-9A-Z]+\]",
+    r"ORA-\d{5}",
+    r"Fatal error:.*? on line \d+",
+    r"Warning:.*? on line \d+",
+    r"Exception in thread",
+    r"Stack trace:",
+)
+
+def verbose_error_signature(body):
+    return next((pattern for pattern in VERBOSE_ERROR_PATTERNS if re.search(pattern,body or "",re.I|re.S)),None)
 
 def mk(check_id,title,category,status,severity,confidence,url,evidence,description,impact,remediation,standards,metadata=None):
     raw=f"{check_id}|{urlsplit(url).hostname}|{urlsplit(url).path}|{title}"
@@ -129,6 +142,14 @@ def run_page_checks(url,resp):
               ['OWASP ASVS V8']))
         comments=' '.join(str(c) for c in soup.find_all(string=lambda t:isinstance(t,str) and ('todo' in t.lower() or 'fixme' in t.lower())))
         fs.append(mk('disclosure.comments','Potential Developer Comment Disclosure','Information Disclosure','WARNING' if comments else 'PASS','LOW' if comments else 'INFO','LOW',url,(comments[:300] if comments else 'No obvious TODO/FIXME disclosure observed'),'Looks for obvious development markers in rendered HTML.','Developer comments can reveal implementation details.','Remove sensitive development comments from production output.',['OWASP WSTG-INFO']))
+        error_pattern=verbose_error_signature(text)
+        if error_pattern:
+            fs.append(mk('disclosure.verbose_errors','Verbose Error Disclosure','Information Disclosure','WARNING','LOW','MEDIUM',url,
+              f'Response matched verbose error signature: {error_pattern}',
+              'Looks for common database, runtime and stack-trace error signatures in returned page content.',
+              'Detailed errors can disclose framework, database and implementation details.',
+              'Return generic client-facing errors and keep diagnostics in protected server logs.',
+              ['OWASP WSTG-ERRH-01','OWASP WSTG-INFO-02']))
     return fs
 
 def run_transport_checks(url,client):
@@ -288,6 +309,7 @@ def run_lab_input_checks(url, client):
             r"ODBC.{0,40}error",
         )
         matched = next((pattern for pattern in patterns if re.search(pattern, body, re.I)), None)
+        verbose_pattern = verbose_error_signature(body)
         status = "FAIL" if matched else "PASS"
         severity = "HIGH" if matched else "INFO"
         evidence = f"Database error signature observed: {matched}" if matched else "No common database error signature was returned."
@@ -300,6 +322,17 @@ def run_lab_input_checks(url, client):
             ["OWASP WSTG-INPV-05", "OWASP ASVS V5"],
             {"active_test": True, "probe": "single quote only; no data modification", "scope": "built-in demo site"}
         ))
+        if verbose_pattern:
+            findings.append(mk(
+                "disclosure.verbose_errors", "Verbose Error Disclosure", "Information Disclosure",
+                "WARNING", "LOW", "MEDIUM", sql_url,
+                f"Response matched verbose error signature: {verbose_pattern}",
+                "Checks whether the demo product endpoint exposes database or runtime diagnostics.",
+                "Detailed errors can disclose framework, database and implementation details.",
+                "Return generic client-facing errors and keep diagnostics in protected server logs.",
+                ["OWASP WSTG-ERRH-01", "OWASP WSTG-INFO-02"],
+                {"active_test": True, "scope": "built-in demo site"}
+            ))
     except Exception as exc:
         findings.append(mk(
             "input.sql_error", "Database Error Disclosure", "Forms and Input",
@@ -310,4 +343,53 @@ def run_lab_input_checks(url, client):
             ["OWASP WSTG-INPV-05"],
             {"active_test": True, "scope": "built-in demo site"}
         ))
+    return findings
+
+
+
+def run_lab_disclosure_checks(url, client):
+    """Check two planted demo-only file exposures using HEAD requests, without reading content."""
+    parsed = urlsplit(url)
+    base_path = (parsed.path or "").rstrip("/")
+    base = urlunsplit((parsed.scheme, parsed.netloc, base_path, "", ""))
+    probes = (
+        ("/.env", "disclosure.env_file", "Environment File Exposure"),
+        ("/.git/HEAD", "disclosure.git_metadata", "Git Metadata Exposure"),
+    )
+    findings = []
+    for suffix, check_id, title in probes:
+        probe_url = base + suffix
+        try:
+            response = client.head(probe_url)
+            code = int(response.status_code)
+            evidence = (
+                f"HTTP {code}; Content-Type={response.headers.get('Content-Type', 'not supplied')}; "
+                f"Content-Length={response.headers.get('Content-Length', 'not supplied')}"
+            )
+            if code in {200, 206}:
+                status, severity, confidence = "FAIL", "HIGH", "HIGH"
+            elif code in {401, 403, 404, 410}:
+                status, severity, confidence = "PASS", "INFO", "HIGH"
+            else:
+                status, severity, confidence = "WARNING", "LOW", "LOW"
+                evidence += "; HEAD response was inconclusive"
+            findings.append(mk(
+                check_id, title, "Information Disclosure", status, severity, confidence,
+                probe_url, evidence,
+                "Uses a HEAD request to check whether a common sensitive configuration or repository metadata path is publicly reachable.",
+                "Exposed environment or version-control files can reveal deployment details and may contain secrets.",
+                "Deny access to dotfiles and repository metadata at the web server; rotate any credentials if exposure is confirmed.",
+                ["OWASP WSTG-CONF-04", "OWASP WSTG-INFO-02"],
+                {"active_test": True, "method": "HEAD", "body_read": False, "scope": "built-in demo site"}
+            ))
+        except Exception as exc:
+            findings.append(mk(
+                check_id, title, "Information Disclosure", "ERROR", "LOW", "LOW",
+                probe_url, str(exc)[:240],
+                "Attempts a HEAD-only exposure check against a built-in demonstration path.",
+                "The scanner could not determine whether the path is publicly reachable.",
+                "Review dotfile and repository-metadata access rules if this path is used by the application.",
+                ["OWASP WSTG-CONF-04"],
+                {"active_test": True, "method": "HEAD", "body_read": False, "scope": "built-in demo site"}
+            ))
     return findings
