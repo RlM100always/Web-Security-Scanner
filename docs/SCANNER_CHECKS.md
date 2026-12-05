@@ -95,3 +95,14 @@ These checks are not run against arbitrary verified websites. Built-in demo targ
 - Git metadata exposure: issues a HEAD request to the built-in demo `/.git/HEAD` path and records only status and response metadata.
 
 The two dotfile probes are hard-limited to the exact built-in demo paths and the Lab profile. They use HEAD and never read or retain the file body. NCSC secure-configuration advice is treated as supporting guidance alongside WSTG and ASVS references; the scanner does not claim NCSC or OWASP compliance.
+
+
+## NCSC guidance used as supporting context
+
+The scanner's transport, HTTP-to-HTTPS, security-header, cookie, CORS and security.txt checks are consistent with categories described by the NCSC Web Check guidance. The broader scope and safe-use boundaries are informed by NCSC guidance on vulnerability scanning and securing online services:
+
+- NCSC, [Web Check](https://www.ncsc.gov.uk/sites/default/files/pdfs/publication/web-check.pdf)
+- NCSC, [Vulnerability scanning tools and services](https://www.ncsc.gov.uk/guidance/vulnerability-scanning-tools-and-services)
+- NCSC, [Building and operating a secure online service](https://www.ncsc.gov.uk/guidance/building-operating-secure-online-service)
+
+These are supporting references. SentinelScope does not claim formal NCSC certification or control-by-control compliance.

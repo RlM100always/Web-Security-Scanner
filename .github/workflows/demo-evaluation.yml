@@ -1,0 +1,116 @@
+name: Controlled Demo Evaluation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "backend/app/scanner/**"
+      - "backend/app/demo_sites.py"
+      - "tools/evaluate_demo.py"
+      - "tools/run_zap_baseline.sh"
+      - "tools/compare_zap.py"
+      - "render.yaml"
+      - "docs/EVALUATION.md"
+      - ".github/workflows/demo-evaluation.yml"
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PUBLIC_APP_URL: https://sentinelscope-web-security-scanner.onrender.com
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install backend requirements
+        run: python -m pip install -r requirements.txt
+
+      - name: Wait for the Render demo deployment
+        shell: bash
+        run: |
+          for attempt in $(seq 1 90); do
+            if curl -fsS "$PUBLIC_APP_URL/lab-demo/secure" | grep -q "Secure demonstration site"; then
+              echo "The new secure demo route is responding."
+              exit 0
+            fi
+            echo "Waiting for the Render deployment ($attempt/90)..."
+            sleep 10
+          done
+          echo "The demo route did not become available within 15 minutes."
+          exit 1
+
+      - name: Evaluate SentinelScope against the demo fixtures
+        shell: bash
+        run: |
+          set +e
+          PYTHONPATH=backend python tools/evaluate_demo.py > demo-evaluation.json
+          status=$?
+          set -e
+          printf '%s\n' "$status" > demo-evaluation.exit
+          if [ ! -s demo-evaluation.json ]; then
+            printf '{"error":"The scanner evaluation did not produce JSON output."}\n' > demo-evaluation.json
+          fi
+
+      - name: Run OWASP ZAP Baseline against both fixtures
+        shell: bash
+        run: |
+          for mode in secure insecure; do
+            report="zap-${mode}.json"
+            set +e
+            bash tools/run_zap_baseline.sh "$PUBLIC_APP_URL/lab-demo/$mode" "$report"
+            status=$?
+            set -e
+            printf '%s\n' "$status" > "zap-${mode}.exit"
+            if [ ! -s "$report" ]; then
+              printf '{"site":[]}\n' > "$report"
+            fi
+          done
+
+      - name: Compare ZAP and SentinelScope results
+        if: always()
+        run: |
+          python tools/compare_zap.py demo-evaluation.json zap-secure.json zap-insecure.json > zap-comparison.json
+
+      - name: Upload evaluation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinelscope-demo-evaluation-${{ github.run_id }}
+          if-no-files-found: warn
+          path: |
+            demo-evaluation.json
+            demo-evaluation.exit
+            zap-secure.json
+            zap-secure.exit
+            zap-insecure.json
+            zap-insecure.exit
+            zap-comparison.json
+
+      - name: Enforce evaluation thresholds
+        if: always()
+        shell: bash
+        run: |
+          evaluation_status="$(cat demo-evaluation.exit 2>/dev/null || echo 1)"
+          secure_zap_status="$(cat zap-secure.exit 2>/dev/null || echo 99)"
+          insecure_zap_status="$(cat zap-insecure.exit 2>/dev/null || echo 99)"
+          if [ "$evaluation_status" -ne 0 ]; then
+            echo "Scanner evaluation missed at least one proposal threshold."
+            exit 1
+          fi
+          if [ "$secure_zap_status" -gt 2 ] || [ "$insecure_zap_status" -gt 2 ]; then
+            echo "OWASP ZAP Baseline did not complete successfully."
+            exit 1
+          fi
+          echo "Scanner thresholds met; ZAP Baseline reports retained for review."

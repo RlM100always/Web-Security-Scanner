@@ -76,3 +76,19 @@ Import the resulting JSON into the matching completed SentinelScope scan using t
 - The SQL check detects common database error strings after a single-quote probe; it does not attempt data extraction, query manipulation or exploitation.
 - Authenticated crawling and complex multi-step user journeys are outside this prototype's reliable coverage.
 - Detection results depend on page coverage, target responses, network conditions and the selected scan policy.
+
+
+## 7. Automated evidence run
+
+After the scanner changes are merged to `main`, the GitHub Actions workflow **Controlled Demo Evaluation** waits for the two Render demo routes to become available, then:
+
+1. Runs the SentinelScope Lab profile against both fixtures.
+2. Records the 20 planted check IDs, true positives, false negatives, false positives, false-positive rate, precision, detection rate, page coverage, duration, remediation and standards references.
+3. Runs OWASP ZAP Baseline against both fixtures.
+4. Produces a title-mapped comparison JSON and uploads all JSON evidence as a workflow artifact.
+
+The workflow fails its evaluation gate if detection is below 90%, if the secure fixture has more than one false positive, if either demo scan exceeds 60 seconds, or if the ZAP runner itself fails. ZAP alert exit codes for expected findings are retained as evidence and do not by themselves fail the gate.
+
+The 60-second measurement is for these small, controlled demo fixtures. It must not be presented as a benchmark for larger sites or authenticated workflows. Use the artifact's actual measured values in the dissertation rather than copying the proposal targets as achieved results.
+
+The comparison script maps a limited set of ZAP alert titles to SentinelScope check IDs. This is a review aid, not proof that the two scanners have identical coverage. ZAP Baseline is passive; the Lab-only reflected-input, single-quote and HEAD-only dotfile checks are not equivalent to ZAP active scanning.
