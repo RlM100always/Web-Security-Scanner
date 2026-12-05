@@ -41,7 +41,7 @@ def test_secure_and_insecure_demo_routes_are_distinct():
         assert secure.headers.get("Cross-Origin-Resource-Policy") == "same-origin"
         assert "max-age=31536000" in secure.headers.get("Strict-Transport-Security", "")
         secure_cookie = secure.headers.get("Set-Cookie", "").lower()
-        assert "secure" in secure_cookie and "httponly" in secure_cookie and "samesite=lax" in secure_cookie
+        assert "; secure" in secure_cookie and "; httponly" in secure_cookie and "; samesite=lax" in secure_cookie
 
         insecure = client.get("/lab-demo/insecure", base_url="https://scanner.example")
         assert insecure.status_code == 200
@@ -51,6 +51,15 @@ def test_secure_and_insecure_demo_routes_are_distinct():
         assert "X-Powered-By" in insecure.headers
         insecure_cookie = insecure.headers.get("Set-Cookie", "").lower()
         assert "; secure" not in insecure_cookie and "; httponly" not in insecure_cookie and "; samesite" not in insecure_cookie
+
+        rejected = client.post("/lab-demo/secure", data={}, base_url="https://scanner.example")
+        accepted = client.post("/lab-demo/secure", data={"csrf_token": "demo-static-token"},
+                               base_url="https://scanner.example")
+        insecure_submit = client.post("/lab-demo/insecure", data={}, base_url="https://scanner.example")
+        assert rejected.status_code == 403
+        assert accepted.status_code == 200
+        assert insecure_submit.status_code == 200
+        assert "No data is stored" in accepted.get_data(as_text=True)
 
 
 def test_demo_input_behaviour_is_planted_only_in_insecure_site():
