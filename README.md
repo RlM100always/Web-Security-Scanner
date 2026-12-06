@@ -425,3 +425,15 @@ See docs/DEMO_SITES.md and docs/EVALUATION.md for the expected behavior, evaluat
 ### Controlled evaluation evidence
 
 The **Controlled Demo Evaluation** GitHub Actions workflow runs the scanner against the built-in secure and intentionally insecure fixtures, then runs OWASP ZAP Baseline against both. It uploads the detection/false-positive metrics, scan durations, remediation evidence and ZAP comparison JSON as an artifact. The workflow enforces the proposal's 90% detection, one-or-fewer secure-site false positives and 60-second demo-scan targets; results must be read from the artifact and not assumed in advance.
+
+## Thesis presentation package
+
+The editable 18-slide CPS6001 thesis progress presentation and its supporting evidence are stored in [presentations/](presentations/).
+
+- [PowerPoint deck](presentations/CPS6001_Thesis_Progress_Presentation.pptx)
+- [PDF deck](presentations/CPS6001_Thesis_Progress_Presentation.pdf)
+- [All-slide preview](presentations/presentation_overview.png)
+- [Live Render evidence and test limits](presentations/EVIDENCE_README.md)
+- [Presentation files and build instructions](presentations/README.md)
+
+The deck uses Times New Roman and a 24 pt minimum for authored text. Its application screenshots come from a controlled test of the built-in demo target; see the evidence notes before treating the measured results as general performance claims.
