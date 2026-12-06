@@ -3,6 +3,9 @@ name: Live Presentation Evidence Capture
 on:
   push:
     branches: [presentation-evidence-capture-20261206]
+    paths-ignore:
+      - 'presentation-evidence/**'
+      - 'presentations/**'
   workflow_dispatch:
 
 permissions:
@@ -103,6 +106,22 @@ jobs:
             --config=playwright.presentation.config.ts \
             --project=chromium-live \
             --reporter=line
+
+      - name: Download relevant CC0 technology and security icons
+        run: |
+          mkdir -p presentation-evidence/logos
+          for icon in python react flask sqlite owasp githubactions render; do
+            curl -fsSL "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/${icon}.svg" \
+              -o "presentation-evidence/logos/${icon}.svg"
+          done
+          curl -fsSL "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/LICENSE.md" \
+            -o presentation-evidence/logos/SIMPLE-ICONS-LICENSE.md
+          cat > presentation-evidence/logos/README.md <<'EOF'
+          Technology and security-reference marks downloaded from Simple Icons.
+          Simple Icons artwork is released under CC0 1.0 Universal. Product names and marks remain the property of their respective owners.
+          The OWASP icon is used only to identify reference mappings; it does not imply OWASP certification or endorsement.
+          Source: https://github.com/simple-icons/simple-icons
+          EOF
 
       - name: Save live UI test outcome
         if: always()

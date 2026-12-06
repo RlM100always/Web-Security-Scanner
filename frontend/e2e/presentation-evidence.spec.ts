@@ -217,7 +217,11 @@ test('capture verified live Render scanner evidence for the thesis presentation'
     // Real application screenshots: scan summary and one expanded finding with evidence/remediation.
     await page.goto(`${BASE_URL}/#/findings/${scanId}`, { waitUntil: 'domcontentloaded' });
     await page.locator('.scanTop').waitFor({ state: 'visible', timeout: 40_000 });
-    await page.waitForTimeout(1_000);
+    await expect(page.getByText('SCAN RESULT', { exact: true })).toBeVisible();
+    await expect(page.getByText(target.url, { exact: false })).toBeVisible();
+    await expect(page.getByText('COMPLETED', { exact: true })).toBeVisible();
+    await page.waitForTimeout(800);
+    await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.content')?.scrollTo(0, 0); });
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '01-live-scan-summary.png') });
 
     const firstFinding = page.locator('.findings details').first();
@@ -229,6 +233,7 @@ test('capture verified live Render scanner evidence for the thesis presentation'
     // Issue triage, discovered asset inventory and report centre are all populated by this scan.
     await page.goto(`${BASE_URL}/#/issues`, { waitUntil: 'domcontentloaded' });
     await page.locator('.issueTable .tableRow').first().waitFor({ state: 'visible', timeout: 30_000 });
+    await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.content')?.scrollTo(0, 0); });
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '03-live-issue-inbox.png') });
 
     await page.goto(`${BASE_URL}/#/assets`, { waitUntil: 'domcontentloaded' });
@@ -255,21 +260,6 @@ test('capture verified live Render scanner evidence for the thesis presentation'
     await expect(page.getByRole('heading', { name: 'Intentionally Insecure demonstration site' })).toBeVisible();
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '08-insecure-demo-fixture.png') });
 
-    // Responsive evidence from the same disposable workspace session.
-    const storageState = await context.storageState();
-    const mobileContext = await browser.newContext({
-      storageState,
-      viewport: { width: 430, height: 932 },
-      deviceScaleFactor: 1,
-      isMobile: true,
-      hasTouch: true,
-    });
-    const mobilePage = await mobileContext.newPage();
-    await mobilePage.goto(`${BASE_URL}/#/issues`, { waitUntil: 'domcontentloaded' });
-    await mobilePage.locator('.mobileDock').waitFor({ state: 'visible', timeout: 30_000 });
-    await mobilePage.screenshot({ path: path.join(EVIDENCE_DIR, '09-live-mobile-issue-view.png'), fullPage: true });
-    await mobileContext.close();
-
     evidence = {
       ...evidence,
       screenshot_files: [
@@ -281,7 +271,6 @@ test('capture verified live Render scanner evidence for the thesis presentation'
         '06-live-report-centre.png',
         '07-secure-demo-fixture.png',
         '08-insecure-demo-fixture.png',
-        '09-live-mobile-issue-view.png',
       ],
     };
   } finally {
