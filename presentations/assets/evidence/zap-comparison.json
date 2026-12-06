@@ -1,0 +1,519 @@
+{
+  "method": "heuristic comparison by ZAP alert title",
+  "review_required": true,
+  "limitations": [
+    "ZAP Baseline is a passive scan and does not perform the Lab-only active input probes.",
+    "Alert-title mapping is approximate; review each alert, URL, evidence and confidence manually.",
+    "A missing ZAP alert does not prove a SentinelScope finding is incorrect, and a match does not prove equivalent test coverage."
+  ],
+  "secure": {
+    "target": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/secure",
+    "zap_scope": "Exact fixture path and child paths only; other pages and static assets on the same host are excluded.",
+    "scanner_positive_check_ids": [],
+    "zap_alerts": [
+      {
+        "name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+        "risk": "Low (Medium)",
+        "plugin_id": "90004",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/secure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Non-Storable Content",
+        "risk": "Informational (Medium)",
+        "plugin_id": "10049",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/secure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Re-examine Cache-control Directives",
+        "risk": "Informational (Low)",
+        "plugin_id": "10015",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/secure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Session Management Response Identified",
+        "risk": "Informational (Medium)",
+        "plugin_id": "10112",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/secure"
+        ],
+        "mapped_check_id": null
+      }
+    ],
+    "matched_alerts": [],
+    "zap_only_alerts": [
+      {
+        "name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+        "risk": "Low (Medium)",
+        "plugin_id": "90004",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/secure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Non-Storable Content",
+        "risk": "Informational (Medium)",
+        "plugin_id": "10049",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/secure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Re-examine Cache-control Directives",
+        "risk": "Informational (Low)",
+        "plugin_id": "10015",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/secure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Session Management Response Identified",
+        "risk": "Informational (Medium)",
+        "plugin_id": "10112",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/secure"
+        ],
+        "mapped_check_id": null
+      }
+    ],
+    "scanner_only_check_ids": [],
+    "summary": {
+      "scanner_positive_checks": 0,
+      "zap_alerts": 4,
+      "matched_alerts": 0,
+      "zap_only_alerts": 4,
+      "scanner_only_checks": 0
+    }
+  },
+  "insecure": {
+    "target": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure",
+    "zap_scope": "Exact fixture path and child paths only; other pages and static assets on the same host are excluded.",
+    "scanner_positive_check_ids": [
+      "cookie.httponly",
+      "cookie.samesite",
+      "cookie.secure",
+      "disclosure.comments",
+      "disclosure.env_file",
+      "disclosure.git_metadata",
+      "disclosure.server",
+      "disclosure.verbose_errors",
+      "forms.csrf",
+      "forms.password_autocomplete",
+      "header.content-security-policy",
+      "header.cross-origin-opener-policy",
+      "header.cross-origin-resource-policy",
+      "header.frame",
+      "header.permissions-policy",
+      "header.referrer-policy",
+      "header.strict-transport-security",
+      "header.x-content-type-options",
+      "input.reflected",
+      "input.sql_error"
+    ],
+    "zap_alerts": [
+      {
+        "name": "Absence of Anti-CSRF Tokens",
+        "risk": "Medium (Low)",
+        "plugin_id": "10202",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Content Security Policy (CSP) Header Not Set",
+        "risk": "Medium (High)",
+        "plugin_id": "10038",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "header.content-security-policy"
+      },
+      {
+        "name": "Missing Anti-clickjacking Header",
+        "risk": "Medium (Medium)",
+        "plugin_id": "10020",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "header.frame"
+      },
+      {
+        "name": "Cookie No HttpOnly Flag",
+        "risk": "Low (Medium)",
+        "plugin_id": "10010",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "cookie.httponly"
+      },
+      {
+        "name": "Cookie Without Secure Flag",
+        "risk": "Low (Medium)",
+        "plugin_id": "10011",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "cookie.secure"
+      },
+      {
+        "name": "Cookie without SameSite Attribute",
+        "risk": "Low (Medium)",
+        "plugin_id": "10054",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "cookie.samesite"
+      },
+      {
+        "name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+        "risk": "Low (Medium)",
+        "plugin_id": "90004",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+        "risk": "Low (Medium)",
+        "plugin_id": "90004",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+        "risk": "Low (Medium)",
+        "plugin_id": "90004",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "PHP Version with Possible Known Vulnerabilities",
+        "risk": "Low (Low)",
+        "plugin_id": "20020",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Permissions Policy Header Not Set",
+        "risk": "Low (Medium)",
+        "plugin_id": "10063",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+        "risk": "Low (Medium)",
+        "plugin_id": "10037",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "disclosure.server"
+      },
+      {
+        "name": "Strict-Transport-Security Header Not Set",
+        "risk": "Low (High)",
+        "plugin_id": "10035",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "header.strict-transport-security"
+      },
+      {
+        "name": "X-Content-Type-Options Header Missing",
+        "risk": "Low (Medium)",
+        "plugin_id": "10021",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "header.x-content-type-options"
+      },
+      {
+        "name": "Information Disclosure - Suspicious Comments",
+        "risk": "Informational (Medium)",
+        "plugin_id": "10027",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "disclosure.comments"
+      },
+      {
+        "name": "Non-Storable Content",
+        "risk": "Informational (Medium)",
+        "plugin_id": "10049",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Re-examine Cache-control Directives",
+        "risk": "Informational (Low)",
+        "plugin_id": "10015",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Session Management Response Identified",
+        "risk": "Informational (Medium)",
+        "plugin_id": "10112",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      }
+    ],
+    "matched_alerts": [
+      {
+        "name": "Content Security Policy (CSP) Header Not Set",
+        "risk": "Medium (High)",
+        "plugin_id": "10038",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "header.content-security-policy"
+      },
+      {
+        "name": "Missing Anti-clickjacking Header",
+        "risk": "Medium (Medium)",
+        "plugin_id": "10020",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "header.frame"
+      },
+      {
+        "name": "Cookie No HttpOnly Flag",
+        "risk": "Low (Medium)",
+        "plugin_id": "10010",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "cookie.httponly"
+      },
+      {
+        "name": "Cookie Without Secure Flag",
+        "risk": "Low (Medium)",
+        "plugin_id": "10011",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "cookie.secure"
+      },
+      {
+        "name": "Cookie without SameSite Attribute",
+        "risk": "Low (Medium)",
+        "plugin_id": "10054",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "cookie.samesite"
+      },
+      {
+        "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+        "risk": "Low (Medium)",
+        "plugin_id": "10037",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "disclosure.server"
+      },
+      {
+        "name": "Strict-Transport-Security Header Not Set",
+        "risk": "Low (High)",
+        "plugin_id": "10035",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "header.strict-transport-security"
+      },
+      {
+        "name": "X-Content-Type-Options Header Missing",
+        "risk": "Low (Medium)",
+        "plugin_id": "10021",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "header.x-content-type-options"
+      },
+      {
+        "name": "Information Disclosure - Suspicious Comments",
+        "risk": "Informational (Medium)",
+        "plugin_id": "10027",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": "disclosure.comments"
+      }
+    ],
+    "zap_only_alerts": [
+      {
+        "name": "Absence of Anti-CSRF Tokens",
+        "risk": "Medium (Low)",
+        "plugin_id": "10202",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+        "risk": "Low (Medium)",
+        "plugin_id": "90004",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+        "risk": "Low (Medium)",
+        "plugin_id": "90004",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+        "risk": "Low (Medium)",
+        "plugin_id": "90004",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "PHP Version with Possible Known Vulnerabilities",
+        "risk": "Low (Low)",
+        "plugin_id": "20020",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Permissions Policy Header Not Set",
+        "risk": "Low (Medium)",
+        "plugin_id": "10063",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Non-Storable Content",
+        "risk": "Informational (Medium)",
+        "plugin_id": "10049",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Re-examine Cache-control Directives",
+        "risk": "Informational (Low)",
+        "plugin_id": "10015",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      },
+      {
+        "name": "Session Management Response Identified",
+        "risk": "Informational (Medium)",
+        "plugin_id": "10112",
+        "instance_count": 1,
+        "url_examples": [
+          "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure"
+        ],
+        "mapped_check_id": null
+      }
+    ],
+    "scanner_only_check_ids": [
+      "disclosure.env_file",
+      "disclosure.git_metadata",
+      "disclosure.verbose_errors",
+      "forms.csrf",
+      "forms.password_autocomplete",
+      "header.cross-origin-opener-policy",
+      "header.cross-origin-resource-policy",
+      "header.permissions-policy",
+      "header.referrer-policy",
+      "input.reflected",
+      "input.sql_error"
+    ],
+    "summary": {
+      "scanner_positive_checks": 20,
+      "zap_alerts": 18,
+      "matched_alerts": 9,
+      "zap_only_alerts": 9,
+      "scanner_only_checks": 11
+    }
+  }
+}
