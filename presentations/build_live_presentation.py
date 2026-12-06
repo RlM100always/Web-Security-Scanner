@@ -144,10 +144,23 @@ def add_logo_card(slide, x, y, w, h, label, logo, fill):
     add_text(slide, x+0.08, y+1.20, w-0.16, 0.68, label, 24, TEXT, True, PP_ALIGN.CENTER)
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(
+        description="Legacy builder for the internal built-in demo-fixture draft only."
+    )
     ap.add_argument('--evidence-dir', required=True)
     ap.add_argument('--out-dir', required=True)
+    ap.add_argument(
+        '--allow-demo-fixture-draft',
+        action='store_true',
+        help='Explicitly allow a legacy deck built from internal demo fixtures. Never use as real-site evidence.',
+    )
     args = ap.parse_args()
+    if not args.allow_demo_fixture_draft:
+        raise SystemExit(
+            "This legacy builder uses built-in demo-fixture screenshots and hard-coded fixture metrics. "
+            "It is disabled for final thesis evidence. Use the authorised real-site workflow and a "
+            "real-evidence presentation builder instead."
+        )
     evdir = Path(args.evidence_dir).resolve()
     outdir = Path(args.out_dir).resolve(); outdir.mkdir(parents=True, exist_ok=True)
     evidence = json.loads((evdir/'live-ui-evidence.json').read_text())

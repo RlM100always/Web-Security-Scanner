@@ -1,9 +1,14 @@
 {
   "slides": 18,
-  "width_in": 10.0,
+  "width_in": 10,
   "height_in": 7.5,
   "font": "Times New Roman",
   "minimum_font_pt": 24,
   "text_runs": 197,
-  "picture_shapes": 13
+  "picture_shapes": 13,
+  "structure_status": "passed",
+  "content_status": "not_verified_for_real_site",
+  "real_external_target_scan": "not_performed",
+  "validation_scope": "structure_only",
+  "warning": "This report validates slide count, page size, font and minimum font size. It does not validate evidence provenance, screenshot clarity, factual claims or real-world scan accuracy."
 }
