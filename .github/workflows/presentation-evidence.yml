@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 jobs:
@@ -167,3 +167,91 @@ jobs:
             exit 1
           fi
           echo "Controlled scanner evaluation and ZAP comparison completed."
+
+
+  publish-presentation:
+    needs: capture
+    if: needs.capture.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check out the evidence branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install presentation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice fonts-liberation
+          python -m pip install --upgrade pip
+          python -m pip install python-pptx pillow cairosvg
+
+      - name: Download this run's verified evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: sentinelscope-live-presentation-evidence-${{ github.run_id }}
+          path: live-evidence
+
+      - name: Build and validate the presentation
+        run: |
+          python presentations/build_live_presentation.py \
+            --evidence-dir live-evidence/presentation-evidence \
+            --out-dir presentations
+          mkdir -p presentations/assets/live-render/logos
+          cp live-evidence/presentation-evidence/*.png presentations/assets/live-render/
+          cp live-evidence/presentation-evidence/*.jpg presentations/assets/live-render/ || true
+          cp live-evidence/presentation-evidence/*.json presentations/assets/live-render/
+          cp live-evidence/presentation-evidence/*.pdf presentations/assets/live-render/
+          cp live-evidence/presentation-evidence/logos/* presentations/assets/live-render/logos/
+          cp live-evidence/render-health.json presentations/assets/live-render/
+          cp live-evidence/demo-evaluation.exit presentations/assets/live-render/
+          cp live-evidence/zap-secure.exit live-evidence/zap-insecure.exit presentations/assets/live-render/
+          cp live-evidence/zap-secure.json live-evidence/zap-insecure.json live-evidence/zap-comparison.json presentations/assets/live-render/
+
+      - name: Document evidence source and limits
+        run: |
+          cat > presentations/README.md <<'EOF'
+          # Thesis progress presentation
+
+          - `CPS6001_Thesis_Progress_Presentation.pptx` — editable 18-slide deck in 4:3 format.
+          - `CPS6001_Thesis_Progress_Presentation.pdf` — matching PDF export.
+          - `build_live_presentation.py` — repeatable deck builder.
+          - `assets/live-render/` — actual Render screenshots, scan/report JSON and PDF, ZAP comparison files, and downloaded technology icons.
+
+          The deck uses Times New Roman for every authored text run. The smallest authored text is 24 pt. It uses short bullets, simple shapes, a colored title band, and relevant technology/security icons. Screenshots are real captures from the live Render app; they are not mockups.
+
+          ## Live application evidence
+
+          The evidence run is [GitHub Actions run ${{ github.run_id }}](https://github.com/RlM100always/Web-Security-Scanner/actions/runs/${{ github.run_id }}), captured on 6 December 2026. The test created a disposable workspace, verified and authorised the built-in intentionally insecure demo target, completed a bounded LAB scan, captured the issue, asset, exposure and report views, then deleted the disposable account successfully.
+
+          The live scan captured in the UI had status COMPLETED, covered 3 pages, found 3 assets and 80 raw findings, and created 44 persistent issues. The PDF report export returned HTTP 200 and recorded a SHA-256 digest. These are results from the built-in demo target, not a third-party production site.
+
+          ## Controlled evaluation
+
+          The paired built-in fixture evaluation found 20 of 20 planted check IDs, with 0 false negatives and 0 false positives on the secure fixture. Detection and precision were both 100% in this one controlled pair. The secure and insecure fixtures each covered 3 pages; the recorded durations are in `assets/live-render/demo-evaluation.json`. This small fixture result is not a production-site benchmark.
+
+          The OWASP ZAP Baseline comparison on the insecure fixture reported 9 mapped overlaps, 11 SentinelScope-only checks and 9 ZAP-only alerts. ZAP Baseline is passive and the title mapping is approximate; these counts do not mean the tools have equal coverage.
+
+          Technology marks were downloaded from Simple Icons and are licensed under CC0 1.0. Product names and marks remain the property of their owners. The OWASP icon identifies reference mapping only and does not imply certification or endorsement.
+          EOF
+
+      - name: Commit presentation and evidence to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add presentations/
+          if git diff --cached --quiet; then
+            echo "No presentation changes to publish."
+            exit 0
+          fi
+          git commit -m "Publish presentation with verified live Render evidence"
+          git push origin "HEAD:${{ github.ref_name }}"

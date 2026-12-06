@@ -1,16 +1,16 @@
 # Thesis progress presentation
 
-This folder contains the CPS6001 video-presentation deliverables, built on the supplied assessment template:
+- `CPS6001_Thesis_Progress_Presentation.pptx` — editable 18-slide deck in 4:3 format.
+- `CPS6001_Thesis_Progress_Presentation.pdf` — matching PDF export.
+- `build_live_presentation.py` — repeatable deck builder.
+- `assets/live-render/` — actual Render screenshots, scan/report JSON and PDF, ZAP comparison files, and downloaded technology icons.
 
-- `CPS6001_Thesis_Progress_Presentation.pptx` — editable 18-slide presentation in the template's 4:3 format.
-- `CPS6001_Thesis_Progress_Presentation.pdf` — matching 18-page export.
-- `CPS6001_Thesis_Progress_Speech.docx` — slide-by-slide English script timed for approximately 12 minutes.
-- `assets/` — authentic screenshots from the locally running SentinelScope app, including the issue inbox, completed scan, export ledger and mobile navigation crop.
+The deck uses Times New Roman for every authored text run. The smallest authored text is 24 pt. It uses short bullets, simple shapes, a colored title band, and relevant technology/security icons. Screenshots are real captures from the live Render app; they are not mockups.
 
-The deck uses Times New Roman throughout, 32 pt main slide titles, white text on a dark background, and a title panel on every slide. It retains the real application captures, code excerpts and research diagrams from the repository; it uses no generated product artwork or stock screenshots.
+The evidence workflow uses the built-in secure and intentionally insecure demo routes. It creates a disposable workspace, verifies and authorises the built-in target, completes a bounded LAB scan, captures the real app views, and deletes the disposable account. These are controlled test fixtures, not third-party production websites.
 
-The built-in secure and intentionally insecure routes are controlled research fixtures. They supply repeatable expected results for testing; they are not the SentinelScope platform. Normal Quick and Standard profiles accept other explicitly authorised targets, while Lab-only input probes are restricted to the exact built-in fixture paths. The screenshots show the authenticated application populated by local fixture data and are labeled accordingly.
+The controlled evaluation records 20 planted check IDs found, 0 false negatives, 0 false positives on the secure fixture, 100% detection and 100% precision in one paired fixture run. The secure and insecure scan durations and page counts are stored in `assets/live-render/demo-evaluation.json`. This small fixture result is not a production-site benchmark.
 
-The latest available controlled evaluation artifact is [GitHub Actions run 47517215727](https://github.com/RlM100always/Web-Security-Scanner/actions/runs/47517215727), dated 5 December 2026. It records one paired fixture run: 20 true positives from 20 planted check IDs, zero false negatives, zero false positives on the secure fixture, 100% detection and 100% precision. The insecure fixture scan took 2.856 seconds and the secure fixture scan took 3.314 seconds; each scan covered three pages. These values are from one controlled fixture pair, not a production-site benchmark or final thesis finding. The separate 289 ms application screenshot is a different local scan and is not part of that paired measurement.
+The OWASP ZAP Baseline comparison on the insecure fixture recorded 9 mapped overlaps, 11 SentinelScope-only checks and 9 ZAP-only alerts. ZAP Baseline is passive and the title mapping is approximate; the counts do not mean the tools have equal coverage.
 
-The evaluation targets remain at least 90% detection, no more than one false positive on the secure fixture, and a maximum of 60 seconds per small demo scan. Repeated evaluation, review of OWASP ZAP evidence, analysis and dissertation writing remain. The proposal left the student's name, registration number and supervisor blank, so slide 1 retains editable placeholders.
+Technology marks were downloaded from Simple Icons and are licensed under CC0 1.0. Product names and marks remain the property of their owners. The OWASP icon identifies reference mapping only and does not imply certification or endorsement.

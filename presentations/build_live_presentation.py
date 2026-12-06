@@ -141,7 +141,7 @@ def add_logo_card(slide, x, y, w, h, label, logo, fill):
     if logo and Path(logo).exists():
         slide.shapes.add_picture(str(logo), Inches(x+w/2-0.48), Inches(y+0.18),
                                  width=Inches(0.96), height=Inches(0.96))
-    add_text(slide, x+0.08, y+1.25, w-0.16, 0.48, label, 24, TEXT, True, PP_ALIGN.CENTER)
+    add_text(slide, x+0.08, y+1.20, w-0.16, 0.68, label, 24, TEXT, True, PP_ALIGN.CENTER)
 
 def main():
     ap = argparse.ArgumentParser()
