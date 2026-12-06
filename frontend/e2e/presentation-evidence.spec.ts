@@ -272,7 +272,7 @@ test('capture verified live Render scanner evidence for the thesis presentation'
     await page.locator('.reportCard').first().waitFor({ state: 'visible', timeout: 30_000 });
     await page.locator('.exportLedgerRow').first().waitFor({ state: 'visible', timeout: 30_000 });
     await reportsHeading.scrollIntoViewIfNeeded();
-    await page.screenshot({ path: path.join(EVIDENCE_DIR, '06-live-report-centre.png'));
+    await page.screenshot({ path: path.join(EVIDENCE_DIR, '06-live-report-centre.png') });
 
     // Capture the two isolated demo fixtures as context for the evaluation slides.
     await page.goto(`${BASE_URL}/lab-demo/secure`, { waitUntil: 'domcontentloaded' });
