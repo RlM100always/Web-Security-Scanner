@@ -30,8 +30,8 @@ test('capture authorised real-site scanner evidence for the thesis presentation'
   const appOrigin = new URL(BASE_URL).origin;
   if (targetUrl.protocol !== 'https:') throw new Error('Only HTTPS targets are accepted for presentation evidence.');
   if (targetUrl.origin === appOrigin) throw new Error('The scanner application itself cannot be used as the external target.');
-  if (/\\/lab-demo(?:\\/|$)/i.test(targetUrl.pathname)) throw new Error('Built-in demo fixture paths are not accepted.');
-  if (/^(example\\.(com|org|net)|localhost)$/i.test(targetUrl.hostname)) throw new Error('Placeholder and localhost targets are not accepted.');
+  if (targetUrl.pathname.toLowerCase().includes('/lab-demo')) throw new Error('Built-in demo fixture paths are not accepted.');
+  if (['example.com', 'example.org', 'example.net', 'localhost'].includes(targetUrl.hostname.toLowerCase())) throw new Error('Placeholder and localhost targets are not accepted.');
   if (targetUrl.username || targetUrl.password) throw new Error('Credentials must not be embedded in the target URL.');
   const targetName = process.env.EVIDENCE_TARGET_NAME || targetUrl.hostname;
   const normalizedTargetUrl = targetUrl.href;
@@ -255,6 +255,8 @@ test('capture authorised real-site scanner evidence for the thesis presentation'
     await expect(page.getByRole('heading', { name: 'Scans', exact: true })).toBeVisible();
     const scanRow = page.locator('.scanOpsTable .tableRow').filter({ hasText: scanId.slice(0, 12) });
     await scanRow.waitFor({ state: 'visible', timeout: 30_000 });
+    const scanTableDisplay = await page.locator('.scanOpsTable .tableHeader').evaluate((el) => getComputedStyle(el).display);
+    expect(scanTableDisplay, 'The Scans table must use its readable grid layout').toBe('grid');
     await capture('01-live-scan-summary.png');
 
     await scanRow.getByRole('button', { name: 'Open' }).click();
@@ -284,6 +286,11 @@ test('capture authorised real-site scanner evidence for the thesis presentation'
 
     await page.goto(`${BASE_URL}/#/exposure`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: 'Exposure map', exact: true })).toBeVisible();
+    const exposureRows = page.locator('.exposureRow');
+    if (await exposureRows.count()) {
+      const exposureDisplay = await exposureRows.first().evaluate((el) => getComputedStyle(el).display);
+      expect(exposureDisplay, 'Exposure relationships must use a readable grid layout').toBe('grid');
+    }
     await capture('06-live-exposure-map.png');
 
     await page.goto(`${BASE_URL}/#/reports`, { waitUntil: 'domcontentloaded' });

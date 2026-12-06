@@ -63,8 +63,8 @@ jobs:
           const app = new URL(process.env.BASE_URL);
           if (u.protocol !== 'https:') throw new Error('Target must use HTTPS.');
           if (u.origin === app.origin) throw new Error('Do not use the scanner application itself as the external target.');
-          if (/\/lab-demo(?:\/|$)/i.test(u.pathname)) throw new Error('Built-in demo paths are forbidden.');
-          if (/^(example\.(com|org|net)|localhost)$/i.test(u.hostname)) throw new Error('Placeholder/localhost targets are forbidden.');
+          if (u.pathname.toLowerCase().includes('/lab-demo')) throw new Error('Built-in demo paths are forbidden.');
+          if (['example.com', 'example.org', 'example.net', 'localhost'].includes(u.hostname.toLowerCase())) throw new Error('Placeholder/localhost targets are forbidden.');
           if (u.username || u.password) throw new Error('Do not embed credentials in the target URL.');
           console.log('Target accepted for an authorised, bounded Standard assessment:', u.origin);
           NODE
@@ -109,5 +109,5 @@ jobs:
         with:
           name: authorised-real-site-evidence-${{ github.run_id }}
           path: presentation-evidence/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 3

@@ -19,6 +19,7 @@ See [VERIFICATION_AUDIT.md](VERIFICATION_AUDIT.md) for the exact audit and [EVID
 ## Validation tools
 
 - `validate_presentation.py` — checks slide count, 4:3 layout, Times New Roman, minimum font size and PDF page count.
+- `build_live_presentation.py` — legacy demo-fixture builder; disabled by default and requires `--allow-demo-fixture-draft`. Do not use it for final evidence.
 - `presentation-validation.json` — structural validation metadata only.
 - `assets/logos/` — technology/security icons and licence notes.
 
@@ -29,3 +30,10 @@ The manual workflow `.github/workflows/authorized-real-site-evidence.yml` accept
 The capture uses a 1920 × 1200 CSS viewport at DPR 2 (3840 × 2400 image output). It does not use the built-in secure/insecure fixtures.
 
 A final presentation must be rebuilt after a successful authorised real-site run. The existing draft is not promoted to final by structural validation alone.
+
+
+## UI and capture corrections in review
+
+A pending branch adds explicit grid/flex layouts for the Scans table, finding risk-context labels and Exposure Map, and a manual real-site workflow. The workflow rejects built-in demo paths, uses the Standard profile with a 10-page limit and 500 ms request delay, and captures at 3840 × 2400 pixels (DPR 2).
+
+The workflow is manual. It requires explicit confirmation of target ownership or written permission, plus approval to publish the target and evidence because this repository is public.

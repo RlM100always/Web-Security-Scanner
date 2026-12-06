@@ -11,5 +11,6 @@ Files:
 - VERIFICATION_AUDIT.md — verified audit findings and outstanding requirements.
 - EVIDENCE_README.md — historical fixture evidence, explicitly marked not real-site proof.
 - validate_presentation.py — structural formatting validator.
+- build_live_presentation.py — legacy fixture-only builder; disabled by default.
 
 The next final deck must use an explicitly authorised real external target, a Standard-profile scan, the exported report hash, and high-resolution screenshots captured at DPR 2. The manual workflow requires the user to confirm scan permission and public publication approval.
