@@ -1,5 +1,9 @@
 name: Live Presentation Evidence Capture
 
+concurrency:
+  group: live-presentation-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [presentation-evidence-capture-20261206]
@@ -210,27 +214,16 @@ jobs:
       - name: Build and validate the presentation
         run: |
           pdftoppm -f 1 -singlefile -png -r 120 live-evidence/presentation-evidence/live-scan-report.pdf live-evidence/presentation-evidence/09-live-pdf-report
-          python presentations/build_live_presentation.py \
-            --evidence-dir live-evidence/presentation-evidence \
-            --out-dir presentations
-          mkdir -p presentations/assets/live-render/logos
-          cp live-evidence/presentation-evidence/*.png presentations/assets/live-render/
-          cp live-evidence/presentation-evidence/*.jpg presentations/assets/live-render/ || true
-          cp live-evidence/presentation-evidence/*.json presentations/assets/live-render/
-          cp live-evidence/presentation-evidence/*.pdf presentations/assets/live-render/
-          cp live-evidence/presentation-evidence/logos/* presentations/assets/live-render/logos/
-          cp live-evidence/render-health.json presentations/assets/live-render/
-          cp live-evidence/demo-evaluation.exit presentations/assets/live-render/
-          cp live-evidence/zap-secure.exit live-evidence/zap-insecure.exit presentations/assets/live-render/
-          cp live-evidence/zap-secure.json live-evidence/zap-insecure.json live-evidence/zap-comparison.json presentations/assets/live-render/
-
-          rm -rf /tmp/presentation-preview
-          mkdir -p /tmp/presentation-preview
-          pdftoppm -png -r 40 presentations/CPS6001_Thesis_Progress_Presentation.pdf /tmp/presentation-preview/slide
+          python presentations/build_presentation.py --evidence-dir live-evidence/presentation-evidence --out-dir presentations
+          rm -f presentations/CPS6001_Thesis_Progress_Presentation.pdf
+          libreoffice --headless --convert-to pdf --outdir presentations presentations/CPS6001_Thesis_Progress_Presentation.pptx
+          rm -rf presentations/preview
+          mkdir -p presentations/preview
+          pdftoppm -png -r 40 presentations/CPS6001_Thesis_Progress_Presentation.pdf presentations/preview/slide
           python - <<'PY'
           from pathlib import Path
           from PIL import Image, ImageDraw
-          files = sorted(Path("/tmp/presentation-preview").glob("slide-*.png"))
+          files = sorted(Path("presentations/preview").glob("slide-*.png"))
           thumbs = []
           for file in files:
               image = Image.open(file).convert("RGB")
@@ -246,6 +239,16 @@ jobs:
               overview.paste(tile, ((index % columns)*500, (index // columns)*300))
           overview.save("presentations/presentation_overview.png")
           PY
+          mkdir -p presentations/assets/evidence presentations/assets/logos
+          cp -f live-evidence/presentation-evidence/*.png presentations/assets/evidence/
+          cp -f live-evidence/presentation-evidence/*.json presentations/assets/evidence/
+          cp -f live-evidence/presentation-evidence/*.pdf presentations/assets/evidence/
+          cp -f live-evidence/presentation-evidence/logos/*.svg presentations/assets/logos/
+          cp -f live-evidence/presentation-evidence/logos/*.md presentations/assets/logos/ || true
+          cp -f live-evidence/render-health.json presentations/assets/evidence/
+          cp -f live-evidence/demo-evaluation.exit presentations/assets/evidence/
+          cp -f live-evidence/zap-secure.exit live-evidence/zap-insecure.exit presentations/assets/evidence/
+          cp -f live-evidence/zap-secure.json live-evidence/zap-insecure.json live-evidence/zap-comparison.json presentations/assets/evidence/
 
           python - <<'PY'
           import json
@@ -261,12 +264,12 @@ jobs:
           run_id = status.get("run_id", "")
           lines = [
               "# Live Render Evidence", "",
-              f"- GitHub Actions run: #{run_id} — https://github.com/RlM100always/Web-Security-Scanner/actions/runs/{run_id}",
+              f"- GitHub Actions capture run: #{run_id} — https://github.com/RlM100always/Web-Security-Scanner/actions/runs/{run_id}",
               f"- Captured at (UTC): {ui['captured_at_utc']}",
               f"- Target: {ui['target_url']}",
               f"- Target authorised: {ui['target_authorized']} | verified: {ui['target_verified']}",
               f"- Live scan: {ui['scan_status']} | profile: {ui['scan_profile']} | pages: {ui['pages_scanned']} | duration: {ui['duration_ms']} ms",
-              f"- Scan score: {ui['score']}/100 | assets: {ui['assets_found_in_scan']} | findings: {ui['findings_in_scan']} | active issues: {ui['persistent_issue_count']}",
+              f"- Scan score: {ui['score']}/100 | assets: {ui['assets_found_in_scan']} | stored findings: {ui['findings_in_scan']} | active issues: {ui['persistent_issue_count']}",
               f"- PDF export: HTTP {ui['pdf_export_status']} | {ui['pdf_export_bytes']} bytes | SHA-256: {ui['pdf_sha256']}",
               f"- Temporary test-account cleanup: {ui['disposable_account_cleanup']}", "",
               "## Controlled secure/insecure fixture evaluation", "",
@@ -276,15 +279,15 @@ jobs:
               f"- Secure fixture: {secure['pages_scanned']} pages | {secure['duration_ms']} ms | score {secure['score']}/100",
               f"- Insecure fixture: {insecure['pages_scanned']} pages | {insecure['duration_ms']} ms | score {insecure['score']}/100", "",
               "## OWASP ZAP Baseline cross-check", "",
-              f"- Insecure fixture: {zi['zap_alerts']} alerts | {zi['matched_alerts']} mapped overlaps | {zi['zap_only_alerts']} ZAP-only alerts | {zi['scanner_only_checks']} SentinelScope-only checks",
-              f"- Secure fixture: {zs['zap_alerts']} alerts | {zs['zap_only_alerts']} ZAP-only alerts",
+              f"- Insecure fixture: {zi['zap_alerts']} path-filtered alerts | {zi['matched_alerts']} mapped overlaps | {zi['zap_only_alerts']} ZAP-only alerts | {zi['scanner_only_checks']} SentinelScope-only checks",
+              f"- Secure fixture: {zs['zap_alerts']} path-filtered alerts | {zs['zap_only_alerts']} ZAP-only alerts",
               "- ZAP is passive; title mapping is approximate and differences need manual review.", "",
               "## Screenshot evidence", "",
               "- 01-live-scan-summary.png — completed scan list and run status",
-              "- 02-live-finding-evidence.png — finding proof, remediation and workflow",
+              "- 02-live-finding-evidence.png — finding evidence, remediation and workflow",
               "- 03-live-issue-inbox.png — issue rows, severity, state and owner fields",
-              "- 04-live-asset-inventory.png — discovered assets, status and crawl data",
-              "- 05-live-exposure-map.png — target, asset and issue summary",
+              "- 04-live-asset-inventory.png — discovered HTML assets, status and crawl data",
+              "- 05-live-exposure-map.png — target, asset and issue relationships",
               "- 06-live-report-centre.png — report history and export ledger",
               "- 09-live-pdf-report.png — first page of the generated PDF report", "",
               "## Limits", "",
@@ -296,44 +299,47 @@ jobs:
           ]
           Path("presentations/EVIDENCE_README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
-
           cat > presentations/ASSET_SOURCES.md <<'EOF'
           # Asset Sources
 
           - Technology and security-reference icons were downloaded from Simple Icons: https://github.com/simple-icons/simple-icons
           - Simple Icons artwork is released under CC0 1.0 Universal: https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
-          - Product names and trademarks remain the property of their owners.
+          - Product names and trademarks remain the property of their respective owners.
           - The OWASP icon identifies standards references only. It does not imply certification or endorsement.
-          - Application screenshots were captured from the live Render deployment using Playwright on 6 December 2026.
-          - Architecture, process flows and diagrams are native PowerPoint shapes created for this presentation.
+          - Application screenshots were captured from the live Render deployment using the repository Playwright evidence workflow on 6 December 2026.
+          - Architecture, process flows, metric cards and diagrams are native PowerPoint shapes created for this presentation.
           EOF
-
-      - name: Document evidence source and limits
-        run: |
           cat > presentations/README.md <<'EOF'
-          # Thesis progress presentation
+          # CPS6001 Thesis Progress Presentation
 
-          - `CPS6001_Thesis_Progress_Presentation.pptx` — editable 18-slide deck in 4:3 format.
-          - `CPS6001_Thesis_Progress_Presentation.pdf` — matching PDF export.
-          - `build_live_presentation.py` — repeatable deck builder.
-          - `assets/live-render/` — actual Render screenshots, scan/report JSON and PDF, ZAP comparison files, and downloaded technology icons.
+          - CPS6001_Thesis_Progress_Presentation.pptx — editable 18-slide widescreen presentation.
+          - CPS6001_Thesis_Progress_Presentation.pdf — matching PDF export.
+          - presentation_overview.png — preview of all slides.
+          - CPS6001_Thesis_Progress_Speech.docx — existing speaking script.
+          - EVIDENCE_README.md — source, run details, measured results and limitations.
+          - ASSET_SOURCES.md — icon and screenshot sources.
+          - assets/evidence/ — live UI screenshots, scan reports and evaluation JSON.
+          - assets/logos/ — downloaded technology and security-reference icons.
 
-          The deck uses Times New Roman for every authored text run. The smallest authored text is 24 pt. It uses short bullets, simple shapes, a colored title band, and relevant technology/security icons. Screenshots are real captures from the live Render app; they are not mockups.
+          The deck uses Times New Roman throughout, 32 pt main slide titles, 24 pt minimum authored body text, white text on dark backgrounds, coloured title panels and a mix of rounded cards, circles, chevrons and diagrams. Text is short and uses simple language.
 
-          ## Live application evidence
-
-          The evidence run is [GitHub Actions run ${{ github.run_id }}](https://github.com/RlM100always/Web-Security-Scanner/actions/runs/${{ github.run_id }}), captured on 6 December 2026. The test created a disposable workspace, verified and authorised the built-in intentionally insecure demo target, completed a bounded LAB scan, captured the issue, asset, exposure and report views, then deleted the disposable account successfully.
-
-          The live scan captured in the UI had status COMPLETED, covered 3 pages, found 3 assets and 80 raw findings, and created 44 persistent issues. The PDF report export returned HTTP 200 and recorded a SHA-256 digest. These are results from the built-in demo target, not a third-party production site.
-
-          ## Controlled evaluation
-
-          The paired built-in fixture evaluation found 20 of 20 planted check IDs, with 0 false negatives and 0 false positives on the secure fixture. Detection and precision were both 100% in this one controlled pair. The secure and insecure fixtures each covered 3 pages; the recorded durations are in `assets/live-render/demo-evaluation.json`. This small fixture result is not a production-site benchmark.
-
-          The OWASP ZAP Baseline comparison on the insecure fixture reported 9 mapped overlaps, 11 SentinelScope-only checks and 9 ZAP-only alerts. ZAP Baseline is passive and the title mapping is approximate; these counts do not mean the tools have equal coverage.
-
-          Technology marks were downloaded from Simple Icons and are licensed under CC0 1.0. Product names and marks remain the property of their owners. The OWASP icon identifies reference mapping only and does not imply certification or endorsement.
+          The application screenshots and measured values come from a live Render test using the built-in, isolated intentionally insecure demo target. The temporary test account was deleted after capture. No third-party website was scanned. The paired secure/insecure evaluation is a controlled fixture test, not a general accuracy benchmark.
           EOF
+
+      - name: Upload final presentation and evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinelscope-final-presentation-${{ github.run_id }}
+          if-no-files-found: warn
+          path: |
+            presentations/CPS6001_Thesis_Progress_Presentation.pptx
+            presentations/CPS6001_Thesis_Progress_Presentation.pdf
+            presentations/presentation_overview.png
+            presentations/README.md
+            presentations/EVIDENCE_README.md
+            presentations/ASSET_SOURCES.md
+            presentations/assets/evidence/**
+            presentations/assets/logos/**
 
       - name: Commit presentation and evidence to this branch
         run: |
@@ -345,4 +351,6 @@ jobs:
             exit 0
           fi
           git commit -m "Publish presentation with verified live Render evidence"
+          git fetch origin "${{ github.ref_name }}"
+          git rebase "origin/${{ github.ref_name }}"
           git push origin "HEAD:${{ github.ref_name }}"
