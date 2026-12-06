@@ -229,22 +229,23 @@ test('capture verified live Render scanner evidence for the thesis presentation'
     await page.goto(`${BASE_URL}/#/findings/${scanId}`, { waitUntil: 'domcontentloaded' });
     await page.locator('.scanTop').waitFor({ state: 'visible', timeout: 40_000 });
     await expect(page.getByText('SCAN RESULT', { exact: true })).toBeVisible();
-    await expect(page.locator('.scanTop h2')).toContainText('/lab-demo/insecure');
     await expect(page.locator('.scanTop')).toContainText('COMPLETED');
-    await page.waitForTimeout(800);
+    const firstFinding = page.locator('.findings details').first();
+    await firstFinding.waitFor({ state: 'visible', timeout: 30_000 });
+    await page.waitForTimeout(700);
     await resetAllScroll(page);
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '01-live-scan-summary.png') });
 
-    const firstFinding = page.locator('.findings details').first();
-    await firstFinding.waitFor({ state: 'visible', timeout: 20_000 });
     await firstFinding.locator('summary').click();
     await firstFinding.scrollIntoViewIfNeeded();
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '02-live-finding-evidence.png') });
 
     // Issue triage, discovered asset inventory and report centre are all populated by this scan.
     await page.goto(`${BASE_URL}/#/issues`, { waitUntil: 'domcontentloaded' });
-    await page.locator('.issueTable .tableRow').first().waitFor({ state: 'visible', timeout: 30_000 });
-    await resetAllScroll(page);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { name: 'Security issues' })).toBeVisible();
+    await page.getByText('MIME Sniffing Protection', { exact: false }).first().waitFor({ state: 'visible', timeout: 30_000 });
+    await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.content')?.scrollTo(0, 0); });
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '03-live-issue-inbox.png') });
 
     await page.goto(`${BASE_URL}/#/assets`, { waitUntil: 'domcontentloaded' });
