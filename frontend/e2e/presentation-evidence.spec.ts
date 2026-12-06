@@ -11,6 +11,7 @@ async function writeJson(name: string, value: unknown) {
 }
 
 test('capture verified live Render scanner evidence for the thesis presentation', async ({ browser }) => {
+  test.skip(process.env.CAPTURE_LIVE_EVIDENCE !== '1', 'Runs only in the dedicated live-evidence workflow.');
   test.setTimeout(240_000);
   fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
 
@@ -58,8 +59,15 @@ test('capture verified live Render scanner evidence for the thesis presentation'
     accountCreated = true;
     await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
 
+    const meResponse = await page.request.get(`${BASE_URL}/api/v1/auth/me`);
+    expect(meResponse.ok(), 'Authenticated session should be available to the browser').toBeTruthy();
+    const me = await meResponse.json();
+    csrf = me.csrf_token;
+    expect(csrf).toBeTruthy();
+
     // Verify the disposable account when the deployment exposes its development verification link.
     const verificationRequest = await page.request.post(`${BASE_URL}/api/v1/auth/email-verification/request`, {
+      headers: { 'X-CSRF-Token': csrf },
       data: {},
     });
     if (verificationRequest.ok()) {
@@ -76,12 +84,10 @@ test('capture verified live Render scanner evidence for the thesis presentation'
       }
     }
 
-    const meResponse = await page.request.get(`${BASE_URL}/api/v1/auth/me`);
-    expect(meResponse.ok(), 'Authenticated session should be available to the browser').toBeTruthy();
-    const me = await meResponse.json();
-    csrf = me.csrf_token;
-    expect(csrf).toBeTruthy();
-
+    const refreshedMeResponse = await page.request.get(`${BASE_URL}/api/v1/auth/me`);
+    expect(refreshedMeResponse.ok()).toBeTruthy();
+    const refreshedMe = await refreshedMeResponse.json();
+    csrf = refreshedMe.csrf_token || csrf;
     const headers = { 'X-CSRF-Token': csrf };
 
     // Create a real project and an explicitly authorised built-in lab target.
@@ -179,6 +185,10 @@ test('capture verified live Render scanner evidence for the thesis presentation'
     expect(jsonReportResponse.ok(), 'JSON report export should succeed').toBeTruthy();
     const jsonReport = await jsonReportResponse.json();
     writeJson('live-scan-report.json', jsonReport);
+
+    // Refresh the workspace after the API-created scan so portfolio views load its persisted records.
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
 
     evidence = {
       ...evidence,

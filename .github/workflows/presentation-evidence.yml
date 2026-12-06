@@ -94,9 +94,9 @@ jobs:
 
       - name: Capture actual Render UI evidence
         id: live-ui
-        continue-on-error: true
         env:
           BASE_URL: ${{ env.PUBLIC_APP_URL }}
+          CAPTURE_LIVE_EVIDENCE: "1"
         run: |
           cd frontend
           npx playwright test e2e/presentation-evidence.spec.ts \

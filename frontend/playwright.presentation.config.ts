@@ -18,7 +18,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium-live',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1600, height: 1050 } },
     },
   ],
 });
