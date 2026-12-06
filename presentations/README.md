@@ -1,20 +1,22 @@
-# CPS6001 Thesis Progress Presentation
+# Thesis progress presentation
 
-## Files
+- `CPS6001_Thesis_Progress_Presentation.pptx` — editable 18-slide deck in 4:3 format.
+- `CPS6001_Thesis_Progress_Presentation.pdf` — matching PDF export.
+- `build_live_presentation.py` — repeatable deck builder.
+- `assets/live-render/` — actual Render screenshots, scan/report JSON and PDF, ZAP comparison files, and downloaded technology icons.
 
-- CPS6001_Thesis_Progress_Presentation.pptx — editable 18-slide widescreen presentation.
-- CPS6001_Thesis_Progress_Presentation.pdf — matching PDF export.
-- presentation_overview.png — preview of all slides.
-- CPS6001_Thesis_Progress_Speech.docx — existing slide-by-slide speaking script.
-- EVIDENCE_README.md — source, run details, measured results and limitations.
-- ASSET_SOURCES.md — icon and screenshot sources.
-- assets/evidence/ — live UI screenshots, scan reports and evaluation JSON.
-- assets/logos/ — downloaded technology and security-reference icons.
+The deck uses Times New Roman for every authored text run. The smallest authored text is 24 pt. It uses short bullets, simple shapes, a colored title band, and relevant technology/security icons. Screenshots are real captures from the live Render app; they are not mockups.
 
-## Presentation format
+## Live application evidence
 
-The deck uses Times New Roman throughout, 32 pt main slide titles, 24 pt minimum authored body text, white text on dark backgrounds, coloured title panels and a mix of rounded cards, circles, chevrons and diagrams. Text has been shortened and written in simple language.
+The evidence run is [GitHub Actions run 47677058532](https://github.com/RlM100always/Web-Security-Scanner/actions/runs/47677058532), captured on 6 December 2026. The test created a disposable workspace, verified and authorised the built-in intentionally insecure demo target, completed a bounded LAB scan, captured the issue, asset, exposure and report views, then deleted the disposable account successfully.
 
-## Evidence basis
+The live scan captured in the UI had status COMPLETED, covered 3 pages, found 3 assets and 80 raw findings, and created 44 persistent issues. The PDF report export returned HTTP 200 and recorded a SHA-256 digest. These are results from the built-in demo target, not a third-party production site.
 
-Application screenshots and measured values come from a live Render test using the built-in, isolated intentionally insecure demo target. The test account was temporary and deleted after capture. No third-party website was scanned. The paired secure/insecure evaluation is a controlled fixture test, not a general accuracy benchmark. See EVIDENCE_README.md for the exact values and caveats.
+## Controlled evaluation
+
+The paired built-in fixture evaluation found 20 of 20 planted check IDs, with 0 false negatives and 0 false positives on the secure fixture. Detection and precision were both 100% in this one controlled pair. The secure and insecure fixtures each covered 3 pages; the recorded durations are in `assets/live-render/demo-evaluation.json`. This small fixture result is not a production-site benchmark.
+
+The OWASP ZAP Baseline comparison on the insecure fixture reported 9 mapped overlaps, 11 SentinelScope-only checks and 9 ZAP-only alerts. ZAP Baseline is passive and the title mapping is approximate; these counts do not mean the tools have equal coverage.
+
+Technology marks were downloaded from Simple Icons and are licensed under CC0 1.0. Product names and marks remain the property of their owners. The OWASP icon identifies reference mapping only and does not imply certification or endorsement.
