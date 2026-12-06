@@ -214,7 +214,7 @@ jobs:
       - name: Build and validate the presentation
         run: |
           pdftoppm -f 1 -singlefile -png -r 120 live-evidence/presentation-evidence/live-scan-report.pdf live-evidence/presentation-evidence/09-live-pdf-report
-          python presentations/build_presentation.py --evidence-dir live-evidence/presentation-evidence --out-dir presentations
+          python presentations/build_live_presentation.py --evidence-dir live-evidence/presentation-evidence --out-dir presentations
           rm -f presentations/CPS6001_Thesis_Progress_Presentation.pdf
           libreoffice --headless --convert-to pdf --outdir presentations presentations/CPS6001_Thesis_Progress_Presentation.pptx
           rm -rf presentations/preview
@@ -312,16 +312,16 @@ jobs:
           cat > presentations/README.md <<'EOF'
           # CPS6001 Thesis Progress Presentation
 
-          - CPS6001_Thesis_Progress_Presentation.pptx — editable 18-slide widescreen presentation.
+          - CPS6001_Thesis_Progress_Presentation.pptx — editable 18-slide 4:3 presentation.
           - CPS6001_Thesis_Progress_Presentation.pdf — matching PDF export.
           - presentation_overview.png — preview of all slides.
           - CPS6001_Thesis_Progress_Speech.docx — existing speaking script.
           - EVIDENCE_README.md — source, run details, measured results and limitations.
           - ASSET_SOURCES.md — icon and screenshot sources.
-          - assets/evidence/ — live UI screenshots, scan reports and evaluation JSON.
+          - assets/evidence/ — live Render screenshots, scan reports and evaluation JSON.
           - assets/logos/ — downloaded technology and security-reference icons.
 
-          The deck uses Times New Roman throughout, 32 pt main slide titles, 24 pt minimum authored body text, white text on dark backgrounds, coloured title panels and a mix of rounded cards, circles, chevrons and diagrams. Text is short and uses simple language.
+          The deck uses Times New Roman for every authored text run, 28 pt slide titles and a 24 pt minimum for all authored text. It uses short bullets, simple language, a light background, coloured title bands, rounded cards, circles, chevrons and diagrams.
 
           The application screenshots and measured values come from a live Render test using the built-in, isolated intentionally insecure demo target. The temporary test account was deleted after capture. No third-party website was scanned. The paired secure/insecure evaluation is a controlled fixture test, not a general accuracy benchmark.
           EOF
