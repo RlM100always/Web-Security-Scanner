@@ -10,6 +10,17 @@ async function writeJson(name: string, value: unknown) {
   fs.writeFileSync(path.join(EVIDENCE_DIR, name), JSON.stringify(value, null, 2));
 }
 
+async function resetAllScroll(page: any) {
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    document.querySelectorAll('*').forEach((node) => {
+      const element = node as HTMLElement;
+      element.scrollTop = 0;
+      element.scrollLeft = 0;
+    });
+  });
+}
+
 test('capture verified live Render scanner evidence for the thesis presentation', async ({ browser }) => {
   test.skip(process.env.CAPTURE_LIVE_EVIDENCE !== '1', 'Runs only in the dedicated live-evidence workflow.');
   test.setTimeout(240_000);
@@ -218,10 +229,10 @@ test('capture verified live Render scanner evidence for the thesis presentation'
     await page.goto(`${BASE_URL}/#/findings/${scanId}`, { waitUntil: 'domcontentloaded' });
     await page.locator('.scanTop').waitFor({ state: 'visible', timeout: 40_000 });
     await expect(page.getByText('SCAN RESULT', { exact: true })).toBeVisible();
-    await expect(page.getByText(target.url, { exact: false })).toBeVisible();
-    await expect(page.getByText('COMPLETED', { exact: true })).toBeVisible();
+    await expect(page.locator('.scanTop h2')).toContainText('/lab-demo/insecure');
+    await expect(page.locator('.scanTop')).toContainText('COMPLETED');
     await page.waitForTimeout(800);
-    await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.content')?.scrollTo(0, 0); });
+    await resetAllScroll(page);
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '01-live-scan-summary.png') });
 
     const firstFinding = page.locator('.findings details').first();
@@ -233,22 +244,25 @@ test('capture verified live Render scanner evidence for the thesis presentation'
     // Issue triage, discovered asset inventory and report centre are all populated by this scan.
     await page.goto(`${BASE_URL}/#/issues`, { waitUntil: 'domcontentloaded' });
     await page.locator('.issueTable .tableRow').first().waitFor({ state: 'visible', timeout: 30_000 });
-    await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.content')?.scrollTo(0, 0); });
+    await resetAllScroll(page);
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '03-live-issue-inbox.png') });
 
     await page.goto(`${BASE_URL}/#/assets`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: 'Asset inventory' })).toBeVisible();
     await page.locator('.assetTable .tableRow').first().waitFor({ state: 'visible', timeout: 30_000 });
+    await resetAllScroll(page);
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '04-live-asset-inventory.png') });
 
     await page.goto(`${BASE_URL}/#/exposure`, { waitUntil: 'domcontentloaded' });
     await page.locator('.exposureRow').first().waitFor({ state: 'visible', timeout: 30_000 });
+    await resetAllScroll(page);
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '05-live-exposure-map.png') });
 
     await page.goto(`${BASE_URL}/#/reports`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: 'Report center' })).toBeVisible();
     await page.locator('.reportCard').first().waitFor({ state: 'visible', timeout: 30_000 });
     await page.locator('.exportLedgerRow').first().waitFor({ state: 'visible', timeout: 30_000 });
+    await resetAllScroll(page);
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '06-live-report-centre.png') });
 
     // Capture the two isolated demo fixtures as context for the evaluation slides.

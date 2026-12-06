@@ -108,6 +108,7 @@ jobs:
             --reporter=line
 
       - name: Download relevant CC0 technology and security icons
+        if: always()
         run: |
           mkdir -p presentation-evidence/logos
           for icon in python react flask sqlite owasp githubactions render; do
