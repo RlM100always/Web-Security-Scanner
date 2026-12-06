@@ -248,8 +248,10 @@ test('capture verified live Render scanner evidence for the thesis presentation'
     // Issue triage, assets, exposure and exports are loaded from this same completed scan.
     await page.goto(`${BASE_URL}/#/issues`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: 'Security issues', exact: true })).toBeVisible();
-    await page.locator('.issueTable .tableRow').first().waitFor({ state: 'visible', timeout: 30_000 });
-    await page.getByRole('heading', { name: 'Security issues', exact: true }).scrollIntoViewIfNeeded();
+    const firstIssue = page.locator('.issueTable .tableRow').first();
+    await firstIssue.waitFor({ state: 'visible', timeout: 30_000 });
+    await firstIssue.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '03-live-issue-inbox.png') });
 
     await page.goto(`${BASE_URL}/#/assets`, { waitUntil: 'domcontentloaded' });
