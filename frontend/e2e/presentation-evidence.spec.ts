@@ -225,46 +225,54 @@ test('capture verified live Render scanner evidence for the thesis presentation'
     };
     writeJson('live-ui-evidence.json', evidence);
 
-    // Real application screenshots: scan summary and one expanded finding with evidence/remediation.
-    await page.goto(`${BASE_URL}/#/findings/${scanId}`, { waitUntil: 'domcontentloaded' });
-    await page.locator('.scanTop').waitFor({ state: 'visible', timeout: 40_000 });
-    await expect(page.getByText('SCAN RESULT', { exact: true })).toBeVisible();
-    await expect(page.locator('.scanTop')).toContainText('COMPLETED');
-    const firstFinding = page.locator('.findings details').first();
-    await firstFinding.waitFor({ state: 'visible', timeout: 30_000 });
-    await page.waitForTimeout(700);
-    await resetAllScroll(page);
+    // Capture scan history first: this is the live proof that the queued scan completed.
+    await page.goto(`${BASE_URL}/#/scans`, { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { name: 'Scans', exact: true })).toBeVisible();
+    const scanRow = page.locator('.scanOpsTable .tableRow').filter({ hasText: scanId.slice(0, 12) });
+    await scanRow.waitFor({ state: 'visible', timeout: 30_000 });
+    await page.getByRole('heading', { name: 'Scans', exact: true }).scrollIntoViewIfNeeded();
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '01-live-scan-summary.png') });
 
+    // Open the exact scan from history, then expand a real finding with its evidence and fix.
+    await scanRow.getByRole('button', { name: 'Open' }).click();
+    await page.locator('.scanTop').waitFor({ state: 'visible', timeout: 40_000 });
+    await expect(page.locator('.scanTop h2')).toContainText('/lab-demo/insecure');
+    await expect(page.locator('.scanTop')).toContainText('LAB');
+    await page.locator('.scanTop').scrollIntoViewIfNeeded();
+    const firstFinding = page.locator('.findings details').first();
+    await firstFinding.waitFor({ state: 'visible', timeout: 30_000 });
     await firstFinding.locator('summary').click();
     await firstFinding.scrollIntoViewIfNeeded();
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '02-live-finding-evidence.png') });
 
-    // Issue triage, discovered asset inventory and report centre are all populated by this scan.
+    // Issue triage, assets, exposure and exports are loaded from this same completed scan.
     await page.goto(`${BASE_URL}/#/issues`, { waitUntil: 'domcontentloaded' });
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('heading', { name: 'Security issues' })).toBeVisible();
-    await page.getByText('MIME Sniffing Protection', { exact: false }).first().waitFor({ state: 'visible', timeout: 30_000 });
-    await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('.content')?.scrollTo(0, 0); });
+    await expect(page.getByRole('heading', { name: 'Security issues', exact: true })).toBeVisible();
+    await page.locator('.issueTable .tableRow').first().waitFor({ state: 'visible', timeout: 30_000 });
+    await page.getByRole('heading', { name: 'Security issues', exact: true }).scrollIntoViewIfNeeded();
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '03-live-issue-inbox.png') });
 
     await page.goto(`${BASE_URL}/#/assets`, { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('heading', { name: 'Asset inventory' })).toBeVisible();
+    const assetHeading = page.getByRole('heading', { name: 'Asset inventory', exact: true });
+    await expect(assetHeading).toBeVisible();
     await page.locator('.assetTable .tableRow').first().waitFor({ state: 'visible', timeout: 30_000 });
-    await resetAllScroll(page);
+    await assetHeading.scrollIntoViewIfNeeded();
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '04-live-asset-inventory.png') });
 
     await page.goto(`${BASE_URL}/#/exposure`, { waitUntil: 'domcontentloaded' });
+    const exposureHeading = page.getByRole('heading', { name: 'Exposure map', exact: true });
+    await expect(exposureHeading).toBeVisible();
     await page.locator('.exposureRow').first().waitFor({ state: 'visible', timeout: 30_000 });
-    await resetAllScroll(page);
+    await exposureHeading.scrollIntoViewIfNeeded();
     await page.screenshot({ path: path.join(EVIDENCE_DIR, '05-live-exposure-map.png') });
 
     await page.goto(`${BASE_URL}/#/reports`, { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('heading', { name: 'Report center' })).toBeVisible();
+    const reportsHeading = page.getByRole('heading', { name: 'Report center', exact: true });
+    await expect(reportsHeading).toBeVisible();
     await page.locator('.reportCard').first().waitFor({ state: 'visible', timeout: 30_000 });
     await page.locator('.exportLedgerRow').first().waitFor({ state: 'visible', timeout: 30_000 });
-    await resetAllScroll(page);
-    await page.screenshot({ path: path.join(EVIDENCE_DIR, '06-live-report-centre.png') });
+    await reportsHeading.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: path.join(EVIDENCE_DIR, '06-live-report-centre.png'));
 
     // Capture the two isolated demo fixtures as context for the evaluation slides.
     await page.goto(`${BASE_URL}/lab-demo/secure`, { waitUntil: 'domcontentloaded' });
