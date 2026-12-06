@@ -1,0 +1,62 @@
+name: Format Thesis Progress Presentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "presentations/format_presentation.py"
+      - ".github/workflows/format-presentation.yml"
+      - "presentations/CPS6001_Thesis_Progress_Presentation.pptx"
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install presentation tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install python-pptx lxml
+          sudo apt-get update
+          sudo apt-get install -y libreoffice
+
+      - name: Apply typography, title panels and verified evaluation values
+        run: python presentations/format_presentation.py
+
+      - name: Export matching PDF
+        run: |
+          rm -f presentations/CPS6001_Thesis_Progress_Presentation.pdf
+          libreoffice --headless --convert-to pdf --outdir presentations presentations/CPS6001_Thesis_Progress_Presentation.pptx
+          test -s presentations/CPS6001_Thesis_Progress_Presentation.pdf
+
+      - name: Commit formatted presentation and PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add presentations/CPS6001_Thesis_Progress_Presentation.pptx presentations/CPS6001_Thesis_Progress_Presentation.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply Times New Roman thesis presentation design"
+            git push origin HEAD:main
+          else
+            echo "Presentation files already match the requested style."
+          fi
+
+      - name: Upload formatted deck, PDF and validation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinelscope-formatted-thesis-presentation
+          path: |
+            presentations/CPS6001_Thesis_Progress_Presentation.pptx
+            presentations/CPS6001_Thesis_Progress_Presentation.pdf
+            presentations/format-validation.json
