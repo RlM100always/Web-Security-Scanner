@@ -1,0 +1,1797 @@
+{
+  "method": "controlled built-in demo evaluation",
+  "ground_truth_check_ids": [
+    "cookie.httponly",
+    "cookie.samesite",
+    "cookie.secure",
+    "disclosure.comments",
+    "disclosure.env_file",
+    "disclosure.git_metadata",
+    "disclosure.server",
+    "disclosure.verbose_errors",
+    "forms.csrf",
+    "forms.password_autocomplete",
+    "header.content-security-policy",
+    "header.cross-origin-opener-policy",
+    "header.cross-origin-resource-policy",
+    "header.frame",
+    "header.permissions-policy",
+    "header.referrer-policy",
+    "header.strict-transport-security",
+    "header.x-content-type-options",
+    "input.reflected",
+    "input.sql_error"
+  ],
+  "planted_check_count": 20,
+  "true_positives": 20,
+  "detected_check_ids": [
+    "cookie.httponly",
+    "cookie.samesite",
+    "cookie.secure",
+    "disclosure.comments",
+    "disclosure.env_file",
+    "disclosure.git_metadata",
+    "disclosure.server",
+    "disclosure.verbose_errors",
+    "forms.csrf",
+    "forms.password_autocomplete",
+    "header.content-security-policy",
+    "header.cross-origin-opener-policy",
+    "header.cross-origin-resource-policy",
+    "header.frame",
+    "header.permissions-policy",
+    "header.referrer-policy",
+    "header.strict-transport-security",
+    "header.x-content-type-options",
+    "input.reflected",
+    "input.sql_error"
+  ],
+  "false_negatives": 0,
+  "false_negative_check_ids": [],
+  "false_positives": 0,
+  "false_positive_check_ids": [],
+  "false_positive_rate_percent": 0.0,
+  "detection_rate_percent": 100.0,
+  "precision_percent": 100.0,
+  "scan_duration_target_seconds": 60,
+  "scan_duration_target_met": true,
+  "proposal_targets": {
+    "detection_rate_at_least_90_percent": true,
+    "secure_site_false_positives_at_most_1": true,
+    "each_demo_scan_within_60_seconds": true
+  },
+  "interpretation": "Duration is measured on the small built-in fixtures. It does not establish performance for larger sites or authenticated user journeys.",
+  "scans": {
+    "secure": {
+      "target": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/secure",
+      "duration_ms": 3375,
+      "pages_scanned": 3,
+      "score": 100,
+      "findings": [
+        {
+          "check_id": "transport.https",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Target uses HTTPS",
+          "remediation": "Keep HTTPS enabled and redirect HTTP traffic to HTTPS.",
+          "standards": [
+            "OWASP WSTG-CRYP-01"
+          ]
+        },
+        {
+          "check_id": "tls.certificate",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "TLS=TLSv1.3; expires=Feb 17 22:53:10 2027 GMT",
+          "remediation": "Use a trusted, hostname-valid, non-expired certificate.",
+          "standards": [
+            "OWASP WSTG-CRYP-01"
+          ]
+        },
+        {
+          "check_id": "tls.expiry",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Certificate expires Feb 17 22:53:10 2027 GMT; days remaining=73",
+          "remediation": "Automate certificate renewal and alert well before expiry.",
+          "standards": [
+            "OWASP WSTG-CRYP-01"
+          ]
+        },
+        {
+          "check_id": "tls.cipher",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Protocol=TLSv1.3; cipher=('TLS_AES_256_GCM_SHA384', 'TLSv1.3', 256)",
+          "remediation": "Maintain modern server-side TLS configuration and periodically review supported cipher suites.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "tls.version",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Negotiated protocol: TLSv1.3",
+          "remediation": "Disable TLS 1.0/1.1 and prefer modern TLS.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "cors.origin_reflection",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Sent Origin=https://sentinelscope.invalid; ACAO=not present; credentials=False",
+          "remediation": "Use an explicit allow-list and validate Origin values server-side; never reflect arbitrary origins for credentialed responses.",
+          "standards": [
+            "OWASP WSTG-CONF",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "http.methods",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Advertised methods: GET, HEAD, OPTIONS, POST; risky: none",
+          "remediation": "Disable unnecessary HTTP methods at the application and reverse-proxy layers.",
+          "standards": [
+            "OWASP WSTG-CONF-06"
+          ]
+        },
+        {
+          "check_id": "wellknown.security_txt",
+          "status": "INFO",
+          "severity": "INFO",
+          "evidence": "HTTP 404; Contact=False; Expires=False",
+          "remediation": "Publish an RFC 9116-style security.txt with Contact and appropriate Expires metadata if the organization supports external reporting.",
+          "standards": [
+            "RFC 9116"
+          ]
+        },
+        {
+          "check_id": "header.content-security-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+          "remediation": "Define and test a restrictive Content-Security-Policy appropriate for the application.",
+          "standards": [
+            "OWASP WSTG-CLNT",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.x-content-type-options",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "X-Content-Type-Options: nosniff",
+          "remediation": "Set X-Content-Type-Options: nosniff.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.referrer-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Referrer-Policy: strict-origin-when-cross-origin",
+          "remediation": "Set a privacy-preserving Referrer-Policy such as strict-origin-when-cross-origin.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.permissions-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Permissions-Policy: camera=(), microphone=(), geolocation=()",
+          "remediation": "Define a Permissions-Policy limiting unnecessary browser capabilities.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-opener-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Cross-Origin-Opener-Policy: same-origin",
+          "remediation": "Consider Cross-Origin-Opener-Policy where cross-origin isolation is appropriate.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-resource-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Cross-Origin-Resource-Policy: same-origin",
+          "remediation": "Consider Cross-Origin-Resource-Policy for sensitive resources.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.strict-transport-security",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+          "remediation": "Set Strict-Transport-Security after validating HTTPS coverage.",
+          "standards": [
+            "OWASP WSTG-CRYP",
+            "OWASP ASVS V9"
+          ]
+        },
+        {
+          "check_id": "header.frame",
+          "status": "PASS",
+          "severity": "MEDIUM",
+          "evidence": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' DENY",
+          "remediation": "Use CSP frame-ancestors; retain X-Frame-Options where legacy support is needed.",
+          "standards": [
+            "OWASP WSTG-CLNT-09",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "csp.quality",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Risky tokens: none; missing baseline directives: none",
+          "remediation": "Remove unsafe-eval where possible, minimize unsafe-inline, avoid broad wildcards, and define baseline directives appropriate to the application.",
+          "standards": [
+            "OWASP ASVS V14",
+            "OWASP WSTG-CLNT"
+          ]
+        },
+        {
+          "check_id": "hsts.quality",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "max-age=31536000; includeSubDomains; parsed max-age=31536000",
+          "remediation": "After validating HTTPS coverage, use an appropriately long max-age and evaluate includeSubDomains/preload deliberately.",
+          "standards": [
+            "OWASP ASVS V9",
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "disclosure.server",
+          "status": "PASS",
+          "severity": "LOW",
+          "evidence": "Server: cloudflare; X-Powered-By: not present",
+          "remediation": "Remove unnecessary product and version details from Server and X-Powered-By response headers.",
+          "standards": [
+            "OWASP WSTG-INFO-02"
+          ]
+        },
+        {
+          "check_id": "cors.policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Access-Control-Allow-Origin: not present; credentials=False",
+          "remediation": "Restrict allowed origins and avoid credentialed wildcard-style configurations.",
+          "standards": [
+            "OWASP WSTG-CONF"
+          ]
+        },
+        {
+          "check_id": "cookie.secure",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "demo_session=secure-demo; Secure; HttpOnly; Path=/; SameSite=Lax",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.httponly",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "demo_session=secure-demo; Secure; HttpOnly; Path=/; SameSite=Lax",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.samesite",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "demo_session=secure-demo; Secure; HttpOnly; Path=/; SameSite=Lax",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "browser.mixed",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious HTTP subresources observed",
+          "remediation": "Serve all subresources over HTTPS.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.transport",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No insecure form actions observed",
+          "remediation": "Submit sensitive forms only to HTTPS endpoints.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.csrf",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious missing token indicators",
+          "remediation": "Use framework-supported anti-CSRF protections and verify server-side.",
+          "standards": [
+            "OWASP WSTG-SESS-05"
+          ]
+        },
+        {
+          "check_id": "forms.password_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No password GET forms observed",
+          "remediation": "Submit credentials with POST over HTTPS.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "browser.sri",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No external scripts without integrity observed",
+          "remediation": "Use trusted dependencies and consider integrity metadata for static third-party scripts.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "forms.password_autocomplete",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Password autocomplete semantics look explicit or no password fields exist",
+          "remediation": "Use autocomplete=current-password or new-password as appropriate.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "forms.cross_origin",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking forms submit cross-origin",
+          "remediation": "Review cross-origin form destinations and keep sensitive authentication/payment submission within explicitly trusted origins.",
+          "standards": [
+            "OWASP ASVS V2",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "forms.sensitive_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking GET forms observed",
+          "remediation": "Use POST over HTTPS for sensitive form submissions and avoid secrets in URLs.",
+          "standards": [
+            "OWASP ASVS V8",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "cache.sensitive_page",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Cache-Control: no-store, no-store",
+          "remediation": "For genuinely sensitive responses, evaluate Cache-Control: no-store and related caching controls.",
+          "standards": [
+            "OWASP ASVS V8"
+          ]
+        },
+        {
+          "check_id": "disclosure.comments",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious TODO/FIXME disclosure observed",
+          "remediation": "Remove sensitive development comments from production output.",
+          "standards": [
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "header.content-security-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+          "remediation": "Define and test a restrictive Content-Security-Policy appropriate for the application.",
+          "standards": [
+            "OWASP WSTG-CLNT",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.x-content-type-options",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "X-Content-Type-Options: nosniff",
+          "remediation": "Set X-Content-Type-Options: nosniff.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.referrer-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Referrer-Policy: strict-origin-when-cross-origin",
+          "remediation": "Set a privacy-preserving Referrer-Policy such as strict-origin-when-cross-origin.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.permissions-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Permissions-Policy: camera=(), microphone=(), geolocation=()",
+          "remediation": "Define a Permissions-Policy limiting unnecessary browser capabilities.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-opener-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Cross-Origin-Opener-Policy: same-origin",
+          "remediation": "Consider Cross-Origin-Opener-Policy where cross-origin isolation is appropriate.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-resource-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Cross-Origin-Resource-Policy: same-origin",
+          "remediation": "Consider Cross-Origin-Resource-Policy for sensitive resources.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.strict-transport-security",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+          "remediation": "Set Strict-Transport-Security after validating HTTPS coverage.",
+          "standards": [
+            "OWASP WSTG-CRYP",
+            "OWASP ASVS V9"
+          ]
+        },
+        {
+          "check_id": "header.frame",
+          "status": "PASS",
+          "severity": "MEDIUM",
+          "evidence": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' DENY",
+          "remediation": "Use CSP frame-ancestors; retain X-Frame-Options where legacy support is needed.",
+          "standards": [
+            "OWASP WSTG-CLNT-09",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "csp.quality",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Risky tokens: none; missing baseline directives: none",
+          "remediation": "Remove unsafe-eval where possible, minimize unsafe-inline, avoid broad wildcards, and define baseline directives appropriate to the application.",
+          "standards": [
+            "OWASP ASVS V14",
+            "OWASP WSTG-CLNT"
+          ]
+        },
+        {
+          "check_id": "hsts.quality",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "max-age=31536000; includeSubDomains; parsed max-age=31536000",
+          "remediation": "After validating HTTPS coverage, use an appropriately long max-age and evaluate includeSubDomains/preload deliberately.",
+          "standards": [
+            "OWASP ASVS V9",
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "disclosure.server",
+          "status": "PASS",
+          "severity": "LOW",
+          "evidence": "Server: cloudflare; X-Powered-By: not present",
+          "remediation": "Remove unnecessary product and version details from Server and X-Powered-By response headers.",
+          "standards": [
+            "OWASP WSTG-INFO-02"
+          ]
+        },
+        {
+          "check_id": "cors.policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Access-Control-Allow-Origin: not present; credentials=False",
+          "remediation": "Restrict allowed origins and avoid credentialed wildcard-style configurations.",
+          "standards": [
+            "OWASP WSTG-CONF"
+          ]
+        },
+        {
+          "check_id": "cookie.secure",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "demo_session=secure-demo; Secure; HttpOnly; Path=/; SameSite=Lax",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.httponly",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "demo_session=secure-demo; Secure; HttpOnly; Path=/; SameSite=Lax",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.samesite",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "demo_session=secure-demo; Secure; HttpOnly; Path=/; SameSite=Lax",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "browser.mixed",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious HTTP subresources observed",
+          "remediation": "Serve all subresources over HTTPS.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.transport",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No insecure form actions observed",
+          "remediation": "Submit sensitive forms only to HTTPS endpoints.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.csrf",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious missing token indicators",
+          "remediation": "Use framework-supported anti-CSRF protections and verify server-side.",
+          "standards": [
+            "OWASP WSTG-SESS-05"
+          ]
+        },
+        {
+          "check_id": "forms.password_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No password GET forms observed",
+          "remediation": "Submit credentials with POST over HTTPS.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "browser.sri",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No external scripts without integrity observed",
+          "remediation": "Use trusted dependencies and consider integrity metadata for static third-party scripts.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "forms.password_autocomplete",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Password autocomplete semantics look explicit or no password fields exist",
+          "remediation": "Use autocomplete=current-password or new-password as appropriate.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "forms.cross_origin",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking forms submit cross-origin",
+          "remediation": "Review cross-origin form destinations and keep sensitive authentication/payment submission within explicitly trusted origins.",
+          "standards": [
+            "OWASP ASVS V2",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "forms.sensitive_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking GET forms observed",
+          "remediation": "Use POST over HTTPS for sensitive form submissions and avoid secrets in URLs.",
+          "standards": [
+            "OWASP ASVS V8",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "disclosure.comments",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious TODO/FIXME disclosure observed",
+          "remediation": "Remove sensitive development comments from production output.",
+          "standards": [
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "header.content-security-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+          "remediation": "Define and test a restrictive Content-Security-Policy appropriate for the application.",
+          "standards": [
+            "OWASP WSTG-CLNT",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.x-content-type-options",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "X-Content-Type-Options: nosniff",
+          "remediation": "Set X-Content-Type-Options: nosniff.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.referrer-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Referrer-Policy: strict-origin-when-cross-origin",
+          "remediation": "Set a privacy-preserving Referrer-Policy such as strict-origin-when-cross-origin.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.permissions-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Permissions-Policy: camera=(), microphone=(), geolocation=()",
+          "remediation": "Define a Permissions-Policy limiting unnecessary browser capabilities.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-opener-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Cross-Origin-Opener-Policy: same-origin",
+          "remediation": "Consider Cross-Origin-Opener-Policy where cross-origin isolation is appropriate.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-resource-policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Cross-Origin-Resource-Policy: same-origin",
+          "remediation": "Consider Cross-Origin-Resource-Policy for sensitive resources.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.strict-transport-security",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+          "remediation": "Set Strict-Transport-Security after validating HTTPS coverage.",
+          "standards": [
+            "OWASP WSTG-CRYP",
+            "OWASP ASVS V9"
+          ]
+        },
+        {
+          "check_id": "header.frame",
+          "status": "PASS",
+          "severity": "MEDIUM",
+          "evidence": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' DENY",
+          "remediation": "Use CSP frame-ancestors; retain X-Frame-Options where legacy support is needed.",
+          "standards": [
+            "OWASP WSTG-CLNT-09",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "csp.quality",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Risky tokens: none; missing baseline directives: none",
+          "remediation": "Remove unsafe-eval where possible, minimize unsafe-inline, avoid broad wildcards, and define baseline directives appropriate to the application.",
+          "standards": [
+            "OWASP ASVS V14",
+            "OWASP WSTG-CLNT"
+          ]
+        },
+        {
+          "check_id": "hsts.quality",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "max-age=31536000; includeSubDomains; parsed max-age=31536000",
+          "remediation": "After validating HTTPS coverage, use an appropriately long max-age and evaluate includeSubDomains/preload deliberately.",
+          "standards": [
+            "OWASP ASVS V9",
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "disclosure.server",
+          "status": "PASS",
+          "severity": "LOW",
+          "evidence": "Server: cloudflare; X-Powered-By: not present",
+          "remediation": "Remove unnecessary product and version details from Server and X-Powered-By response headers.",
+          "standards": [
+            "OWASP WSTG-INFO-02"
+          ]
+        },
+        {
+          "check_id": "cors.policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Access-Control-Allow-Origin: not present; credentials=False",
+          "remediation": "Restrict allowed origins and avoid credentialed wildcard-style configurations.",
+          "standards": [
+            "OWASP WSTG-CONF"
+          ]
+        },
+        {
+          "check_id": "cookie.secure",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "demo_session=secure-demo; Secure; HttpOnly; Path=/; SameSite=Lax",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.httponly",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "demo_session=secure-demo; Secure; HttpOnly; Path=/; SameSite=Lax",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.samesite",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "demo_session=secure-demo; Secure; HttpOnly; Path=/; SameSite=Lax",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "browser.mixed",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious HTTP subresources observed",
+          "remediation": "Serve all subresources over HTTPS.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.transport",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No insecure form actions observed",
+          "remediation": "Submit sensitive forms only to HTTPS endpoints.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.csrf",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious missing token indicators",
+          "remediation": "Use framework-supported anti-CSRF protections and verify server-side.",
+          "standards": [
+            "OWASP WSTG-SESS-05"
+          ]
+        },
+        {
+          "check_id": "forms.password_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No password GET forms observed",
+          "remediation": "Submit credentials with POST over HTTPS.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "browser.sri",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No external scripts without integrity observed",
+          "remediation": "Use trusted dependencies and consider integrity metadata for static third-party scripts.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "forms.password_autocomplete",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Password autocomplete semantics look explicit or no password fields exist",
+          "remediation": "Use autocomplete=current-password or new-password as appropriate.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "forms.cross_origin",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking forms submit cross-origin",
+          "remediation": "Review cross-origin form destinations and keep sensitive authentication/payment submission within explicitly trusted origins.",
+          "standards": [
+            "OWASP ASVS V2",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "forms.sensitive_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking GET forms observed",
+          "remediation": "Use POST over HTTPS for sensitive form submissions and avoid secrets in URLs.",
+          "standards": [
+            "OWASP ASVS V8",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "disclosure.comments",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious TODO/FIXME disclosure observed",
+          "remediation": "Remove sensitive development comments from production output.",
+          "standards": [
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "input.reflected",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "The unique marker was returned with HTML entity encoding.",
+          "remediation": "Apply context-aware output encoding whenever untrusted input is rendered into HTML or another active content context.",
+          "standards": [
+            "OWASP WSTG-INPV-01",
+            "OWASP ASVS V5"
+          ]
+        },
+        {
+          "check_id": "input.sql_error",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No common database error signature was returned.",
+          "remediation": "Use parameterized queries and return generic client-facing errors; keep database diagnostics in protected server logs.",
+          "standards": [
+            "OWASP WSTG-INPV-05",
+            "OWASP ASVS V5"
+          ]
+        },
+        {
+          "check_id": "disclosure.env_file",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "HTTP 404; Content-Type=text/html; charset=utf-8; Content-Length=not supplied",
+          "remediation": "Deny access to dotfiles and repository metadata at the web server; rotate any credentials if exposure is confirmed.",
+          "standards": [
+            "OWASP WSTG-CONF-04",
+            "OWASP WSTG-INFO-02"
+          ]
+        },
+        {
+          "check_id": "disclosure.git_metadata",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "HTTP 404; Content-Type=text/html; charset=utf-8; Content-Length=not supplied",
+          "remediation": "Deny access to dotfiles and repository metadata at the web server; rotate any credentials if exposure is confirmed.",
+          "standards": [
+            "OWASP WSTG-CONF-04",
+            "OWASP WSTG-INFO-02"
+          ]
+        }
+      ]
+    },
+    "insecure": {
+      "target": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure",
+      "duration_ms": 3352,
+      "pages_scanned": 3,
+      "score": 0,
+      "findings": [
+        {
+          "check_id": "transport.https",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Target uses HTTPS",
+          "remediation": "Keep HTTPS enabled and redirect HTTP traffic to HTTPS.",
+          "standards": [
+            "OWASP WSTG-CRYP-01"
+          ]
+        },
+        {
+          "check_id": "tls.certificate",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "TLS=TLSv1.3; expires=Feb 17 22:53:10 2027 GMT",
+          "remediation": "Use a trusted, hostname-valid, non-expired certificate.",
+          "standards": [
+            "OWASP WSTG-CRYP-01"
+          ]
+        },
+        {
+          "check_id": "tls.expiry",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Certificate expires Feb 17 22:53:10 2027 GMT; days remaining=73",
+          "remediation": "Automate certificate renewal and alert well before expiry.",
+          "standards": [
+            "OWASP WSTG-CRYP-01"
+          ]
+        },
+        {
+          "check_id": "tls.cipher",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Protocol=TLSv1.3; cipher=('TLS_AES_256_GCM_SHA384', 'TLSv1.3', 256)",
+          "remediation": "Maintain modern server-side TLS configuration and periodically review supported cipher suites.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "tls.version",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Negotiated protocol: TLSv1.3",
+          "remediation": "Disable TLS 1.0/1.1 and prefer modern TLS.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "cors.origin_reflection",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Sent Origin=https://sentinelscope.invalid; ACAO=not present; credentials=False",
+          "remediation": "Use an explicit allow-list and validate Origin values server-side; never reflect arbitrary origins for credentialed responses.",
+          "standards": [
+            "OWASP WSTG-CONF",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "http.methods",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Advertised methods: GET, HEAD, OPTIONS, POST; risky: none",
+          "remediation": "Disable unnecessary HTTP methods at the application and reverse-proxy layers.",
+          "standards": [
+            "OWASP WSTG-CONF-06"
+          ]
+        },
+        {
+          "check_id": "wellknown.security_txt",
+          "status": "INFO",
+          "severity": "INFO",
+          "evidence": "HTTP 404; Contact=False; Expires=False",
+          "remediation": "Publish an RFC 9116-style security.txt with Contact and appropriate Expires metadata if the organization supports external reporting.",
+          "standards": [
+            "RFC 9116"
+          ]
+        },
+        {
+          "check_id": "header.content-security-policy",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "Content-Security-Policy: not present",
+          "remediation": "Define and test a restrictive Content-Security-Policy appropriate for the application.",
+          "standards": [
+            "OWASP WSTG-CLNT",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.x-content-type-options",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "X-Content-Type-Options: not present",
+          "remediation": "Set X-Content-Type-Options: nosniff.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.referrer-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Referrer-Policy: not present",
+          "remediation": "Set a privacy-preserving Referrer-Policy such as strict-origin-when-cross-origin.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.permissions-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Permissions-Policy: not present",
+          "remediation": "Define a Permissions-Policy limiting unnecessary browser capabilities.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-opener-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Cross-Origin-Opener-Policy: not present",
+          "remediation": "Consider Cross-Origin-Opener-Policy where cross-origin isolation is appropriate.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-resource-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Cross-Origin-Resource-Policy: not present",
+          "remediation": "Consider Cross-Origin-Resource-Policy for sensitive resources.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.strict-transport-security",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "Strict-Transport-Security: not present",
+          "remediation": "Set Strict-Transport-Security after validating HTTPS coverage.",
+          "standards": [
+            "OWASP WSTG-CRYP",
+            "OWASP ASVS V9"
+          ]
+        },
+        {
+          "check_id": "header.frame",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "No frame protection header observed",
+          "remediation": "Use CSP frame-ancestors; retain X-Frame-Options where legacy support is needed.",
+          "standards": [
+            "OWASP WSTG-CLNT-09",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "disclosure.server",
+          "status": "WARNING",
+          "severity": "LOW",
+          "evidence": "Server: cloudflare; X-Powered-By: PHP/7.4 (intentionally vulnerable demo)",
+          "remediation": "Remove unnecessary product and version details from Server and X-Powered-By response headers.",
+          "standards": [
+            "OWASP WSTG-INFO-02"
+          ]
+        },
+        {
+          "check_id": "cors.policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Access-Control-Allow-Origin: not present; credentials=False",
+          "remediation": "Restrict allowed origins and avoid credentialed wildcard-style configurations.",
+          "standards": [
+            "OWASP WSTG-CONF"
+          ]
+        },
+        {
+          "check_id": "cookie.secure",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "demo_session=insecure-demo; Path=/",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.httponly",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "demo_session=insecure-demo; Path=/",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.samesite",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "demo_session=insecure-demo; Path=/",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "browser.mixed",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious HTTP subresources observed",
+          "remediation": "Serve all subresources over HTTPS.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.transport",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No insecure form actions observed",
+          "remediation": "Submit sensitive forms only to HTTPS endpoints.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.csrf",
+          "status": "WARNING",
+          "severity": "MEDIUM",
+          "evidence": "2 POST form(s) without obvious anti-CSRF token",
+          "remediation": "Use framework-supported anti-CSRF protections and verify server-side.",
+          "standards": [
+            "OWASP WSTG-SESS-05"
+          ]
+        },
+        {
+          "check_id": "forms.password_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No password GET forms observed",
+          "remediation": "Submit credentials with POST over HTTPS.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "browser.sri",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No external scripts without integrity observed",
+          "remediation": "Use trusted dependencies and consider integrity metadata for static third-party scripts.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "forms.password_autocomplete",
+          "status": "WARNING",
+          "severity": "LOW",
+          "evidence": "1 password field(s) lack explicit autocomplete semantics",
+          "remediation": "Use autocomplete=current-password or new-password as appropriate.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "forms.cross_origin",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking forms submit cross-origin",
+          "remediation": "Review cross-origin form destinations and keep sensitive authentication/payment submission within explicitly trusted origins.",
+          "standards": [
+            "OWASP ASVS V2",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "forms.sensitive_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking GET forms observed",
+          "remediation": "Use POST over HTTPS for sensitive form submissions and avoid secrets in URLs.",
+          "standards": [
+            "OWASP ASVS V8",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "cache.sensitive_page",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Cache-Control: no-store, no-store",
+          "remediation": "For genuinely sensitive responses, evaluate Cache-Control: no-store and related caching controls.",
+          "standards": [
+            "OWASP ASVS V8"
+          ]
+        },
+        {
+          "check_id": "disclosure.comments",
+          "status": "WARNING",
+          "severity": "LOW",
+          "evidence": " TODO remove demo comment ",
+          "remediation": "Remove sensitive development comments from production output.",
+          "standards": [
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "header.content-security-policy",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "Content-Security-Policy: not present",
+          "remediation": "Define and test a restrictive Content-Security-Policy appropriate for the application.",
+          "standards": [
+            "OWASP WSTG-CLNT",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.x-content-type-options",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "X-Content-Type-Options: not present",
+          "remediation": "Set X-Content-Type-Options: nosniff.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.referrer-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Referrer-Policy: not present",
+          "remediation": "Set a privacy-preserving Referrer-Policy such as strict-origin-when-cross-origin.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.permissions-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Permissions-Policy: not present",
+          "remediation": "Define a Permissions-Policy limiting unnecessary browser capabilities.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-opener-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Cross-Origin-Opener-Policy: not present",
+          "remediation": "Consider Cross-Origin-Opener-Policy where cross-origin isolation is appropriate.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-resource-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Cross-Origin-Resource-Policy: not present",
+          "remediation": "Consider Cross-Origin-Resource-Policy for sensitive resources.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.strict-transport-security",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "Strict-Transport-Security: not present",
+          "remediation": "Set Strict-Transport-Security after validating HTTPS coverage.",
+          "standards": [
+            "OWASP WSTG-CRYP",
+            "OWASP ASVS V9"
+          ]
+        },
+        {
+          "check_id": "header.frame",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "No frame protection header observed",
+          "remediation": "Use CSP frame-ancestors; retain X-Frame-Options where legacy support is needed.",
+          "standards": [
+            "OWASP WSTG-CLNT-09",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "disclosure.server",
+          "status": "WARNING",
+          "severity": "LOW",
+          "evidence": "Server: cloudflare; X-Powered-By: PHP/7.4 (intentionally vulnerable demo)",
+          "remediation": "Remove unnecessary product and version details from Server and X-Powered-By response headers.",
+          "standards": [
+            "OWASP WSTG-INFO-02"
+          ]
+        },
+        {
+          "check_id": "cors.policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Access-Control-Allow-Origin: not present; credentials=False",
+          "remediation": "Restrict allowed origins and avoid credentialed wildcard-style configurations.",
+          "standards": [
+            "OWASP WSTG-CONF"
+          ]
+        },
+        {
+          "check_id": "cookie.secure",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "demo_session=insecure-demo; Path=/",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.httponly",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "demo_session=insecure-demo; Path=/",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.samesite",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "demo_session=insecure-demo; Path=/",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "browser.mixed",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious HTTP subresources observed",
+          "remediation": "Serve all subresources over HTTPS.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.transport",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No insecure form actions observed",
+          "remediation": "Submit sensitive forms only to HTTPS endpoints.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.csrf",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious missing token indicators",
+          "remediation": "Use framework-supported anti-CSRF protections and verify server-side.",
+          "standards": [
+            "OWASP WSTG-SESS-05"
+          ]
+        },
+        {
+          "check_id": "forms.password_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No password GET forms observed",
+          "remediation": "Submit credentials with POST over HTTPS.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "browser.sri",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No external scripts without integrity observed",
+          "remediation": "Use trusted dependencies and consider integrity metadata for static third-party scripts.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "forms.password_autocomplete",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Password autocomplete semantics look explicit or no password fields exist",
+          "remediation": "Use autocomplete=current-password or new-password as appropriate.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "forms.cross_origin",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking forms submit cross-origin",
+          "remediation": "Review cross-origin form destinations and keep sensitive authentication/payment submission within explicitly trusted origins.",
+          "standards": [
+            "OWASP ASVS V2",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "forms.sensitive_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking GET forms observed",
+          "remediation": "Use POST over HTTPS for sensitive form submissions and avoid secrets in URLs.",
+          "standards": [
+            "OWASP ASVS V8",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "disclosure.comments",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious TODO/FIXME disclosure observed",
+          "remediation": "Remove sensitive development comments from production output.",
+          "standards": [
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "header.content-security-policy",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "Content-Security-Policy: not present",
+          "remediation": "Define and test a restrictive Content-Security-Policy appropriate for the application.",
+          "standards": [
+            "OWASP WSTG-CLNT",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.x-content-type-options",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "X-Content-Type-Options: not present",
+          "remediation": "Set X-Content-Type-Options: nosniff.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.referrer-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Referrer-Policy: not present",
+          "remediation": "Set a privacy-preserving Referrer-Policy such as strict-origin-when-cross-origin.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.permissions-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Permissions-Policy: not present",
+          "remediation": "Define a Permissions-Policy limiting unnecessary browser capabilities.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-opener-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Cross-Origin-Opener-Policy: not present",
+          "remediation": "Consider Cross-Origin-Opener-Policy where cross-origin isolation is appropriate.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.cross-origin-resource-policy",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "Cross-Origin-Resource-Policy: not present",
+          "remediation": "Consider Cross-Origin-Resource-Policy for sensitive resources.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "header.strict-transport-security",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "Strict-Transport-Security: not present",
+          "remediation": "Set Strict-Transport-Security after validating HTTPS coverage.",
+          "standards": [
+            "OWASP WSTG-CRYP",
+            "OWASP ASVS V9"
+          ]
+        },
+        {
+          "check_id": "header.frame",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "No frame protection header observed",
+          "remediation": "Use CSP frame-ancestors; retain X-Frame-Options where legacy support is needed.",
+          "standards": [
+            "OWASP WSTG-CLNT-09",
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "disclosure.server",
+          "status": "WARNING",
+          "severity": "LOW",
+          "evidence": "Server: cloudflare; X-Powered-By: PHP/7.4 (intentionally vulnerable demo)",
+          "remediation": "Remove unnecessary product and version details from Server and X-Powered-By response headers.",
+          "standards": [
+            "OWASP WSTG-INFO-02"
+          ]
+        },
+        {
+          "check_id": "cors.policy",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Access-Control-Allow-Origin: not present; credentials=False",
+          "remediation": "Restrict allowed origins and avoid credentialed wildcard-style configurations.",
+          "standards": [
+            "OWASP WSTG-CONF"
+          ]
+        },
+        {
+          "check_id": "cookie.secure",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "demo_session=insecure-demo; Path=/",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.httponly",
+          "status": "FAIL",
+          "severity": "MEDIUM",
+          "evidence": "demo_session=insecure-demo; Path=/",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "cookie.samesite",
+          "status": "FAIL",
+          "severity": "LOW",
+          "evidence": "demo_session=insecure-demo; Path=/",
+          "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
+          "standards": [
+            "OWASP WSTG-SESS-02",
+            "OWASP ASVS V3"
+          ]
+        },
+        {
+          "check_id": "browser.mixed",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious HTTP subresources observed",
+          "remediation": "Serve all subresources over HTTPS.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.transport",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No insecure form actions observed",
+          "remediation": "Submit sensitive forms only to HTTPS endpoints.",
+          "standards": [
+            "OWASP WSTG-CRYP"
+          ]
+        },
+        {
+          "check_id": "forms.csrf",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious missing token indicators",
+          "remediation": "Use framework-supported anti-CSRF protections and verify server-side.",
+          "standards": [
+            "OWASP WSTG-SESS-05"
+          ]
+        },
+        {
+          "check_id": "forms.password_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No password GET forms observed",
+          "remediation": "Submit credentials with POST over HTTPS.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "browser.sri",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No external scripts without integrity observed",
+          "remediation": "Use trusted dependencies and consider integrity metadata for static third-party scripts.",
+          "standards": [
+            "OWASP ASVS V14"
+          ]
+        },
+        {
+          "check_id": "forms.password_autocomplete",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "Password autocomplete semantics look explicit or no password fields exist",
+          "remediation": "Use autocomplete=current-password or new-password as appropriate.",
+          "standards": [
+            "OWASP ASVS V2"
+          ]
+        },
+        {
+          "check_id": "forms.cross_origin",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking forms submit cross-origin",
+          "remediation": "Review cross-origin form destinations and keep sensitive authentication/payment submission within explicitly trusted origins.",
+          "standards": [
+            "OWASP ASVS V2",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "forms.sensitive_get",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No sensitive-looking GET forms observed",
+          "remediation": "Use POST over HTTPS for sensitive form submissions and avoid secrets in URLs.",
+          "standards": [
+            "OWASP ASVS V8",
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "disclosure.comments",
+          "status": "PASS",
+          "severity": "INFO",
+          "evidence": "No obvious TODO/FIXME disclosure observed",
+          "remediation": "Remove sensitive development comments from production output.",
+          "standards": [
+            "OWASP WSTG-INFO"
+          ]
+        },
+        {
+          "check_id": "input.reflected",
+          "status": "WARNING",
+          "severity": "LOW",
+          "evidence": "The marker was reflected without HTML entity encoding, but a plain-text response was not confirmed.",
+          "remediation": "Apply context-aware output encoding whenever untrusted input is rendered into HTML or another active content context.",
+          "standards": [
+            "OWASP WSTG-INPV-01",
+            "OWASP ASVS V5"
+          ]
+        },
+        {
+          "check_id": "input.sql_error",
+          "status": "FAIL",
+          "severity": "HIGH",
+          "evidence": "Database error signature observed: sqlite(?:3)?(?:\\.OperationalError)?",
+          "remediation": "Use parameterized queries and return generic client-facing errors; keep database diagnostics in protected server logs.",
+          "standards": [
+            "OWASP WSTG-INPV-05",
+            "OWASP ASVS V5"
+          ]
+        },
+        {
+          "check_id": "disclosure.verbose_errors",
+          "status": "WARNING",
+          "severity": "LOW",
+          "evidence": "Response matched verbose error signature: SQLite(?:3)?(?:\\.\\w+)?\\s+(?:error|exception)",
+          "remediation": "Return generic client-facing errors and keep diagnostics in protected server logs.",
+          "standards": [
+            "OWASP WSTG-ERRH-01",
+            "OWASP WSTG-INFO-02"
+          ]
+        },
+        {
+          "check_id": "disclosure.env_file",
+          "status": "FAIL",
+          "severity": "HIGH",
+          "evidence": "HTTP 200; Content-Type=text/plain; charset=utf-8; Content-Length=not supplied",
+          "remediation": "Deny access to dotfiles and repository metadata at the web server; rotate any credentials if exposure is confirmed.",
+          "standards": [
+            "OWASP WSTG-CONF-04",
+            "OWASP WSTG-INFO-02"
+          ]
+        },
+        {
+          "check_id": "disclosure.git_metadata",
+          "status": "FAIL",
+          "severity": "HIGH",
+          "evidence": "HTTP 200; Content-Type=text/plain; charset=utf-8; Content-Length=not supplied",
+          "remediation": "Deny access to dotfiles and repository metadata at the web server; rotate any credentials if exposure is confirmed.",
+          "standards": [
+            "OWASP WSTG-CONF-04",
+            "OWASP WSTG-INFO-02"
+          ]
+        }
+      ]
+    }
+  }
+}

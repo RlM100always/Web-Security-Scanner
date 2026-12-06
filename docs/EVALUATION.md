@@ -91,4 +91,4 @@ The workflow fails its evaluation gate if detection is below 90%, if the secure 
 
 The 60-second measurement is for these small, controlled demo fixtures. It must not be presented as a benchmark for larger sites or authenticated workflows. Use the artifact's actual measured values in the dissertation rather than copying the proposal targets as achieved results.
 
-The comparison script maps a limited set of ZAP alert titles to SentinelScope check IDs. This is a review aid, not proof that the two scanners have identical coverage. ZAP Baseline is passive; the Lab-only reflected-input, single-quote and HEAD-only dotfile checks are not equivalent to ZAP active scanning.
+The comparison script first filters ZAP instances to the exact demo fixture path and its child paths, excluding the application home page and unrelated static assets on the same host. It then maps a limited set of ZAP alert titles to SentinelScope check IDs. This is a review aid, not proof that the two scanners have identical coverage. ZAP Baseline is passive; the Lab-only reflected-input, single-quote and HEAD-only dotfile checks are not equivalent to ZAP active scanning.

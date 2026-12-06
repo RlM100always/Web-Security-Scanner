@@ -6,6 +6,7 @@ The title mapping is intentionally conservative and requires human review.
 import json
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 def load_json(path):
@@ -43,9 +44,24 @@ def map_alert(name):
     return None
 
 
-def zap_alerts(path):
+def in_target_scope(uri, target):
+    """Keep only ZAP instances on the exact demo path or its child paths."""
+    if not uri or not target:
+        return False
+    target_parts = urlsplit(target)
+    uri_parts = urlsplit(uri)
+    if not target_parts.scheme or uri_parts.scheme != target_parts.scheme:
+        return False
+    if uri_parts.netloc.lower() != target_parts.netloc.lower():
+        return False
+    prefix = target_parts.path.rstrip("/")
+    path = uri_parts.path.rstrip("/")
+    return path == prefix or path.startswith(prefix + "/")
+
+
+def zap_alerts(path, target):
     document = load_json(path)
-    if not isinstance(document, dict):
+    if not isinstance(document, dict) or not target:
         return []
     alerts = []
     for site in document.get("site", []) or []:
@@ -55,7 +71,13 @@ def zap_alerts(path):
             if not isinstance(alert, dict):
                 continue
             name = str(alert.get("alert") or alert.get("name") or "Unnamed ZAP alert")
-            instances = alert.get("instances") or []
+            instances = [
+                item for item in (alert.get("instances") or [])
+                if isinstance(item, dict)
+                and in_target_scope(str(item.get("uri") or item.get("url") or ""), target)
+            ]
+            if not instances:
+                continue
             alerts.append({
                 "name": name,
                 "risk": alert.get("riskdesc") or alert.get("risk") or "Unknown",
@@ -64,7 +86,6 @@ def zap_alerts(path):
                 "url_examples": [
                     str(item.get("uri") or item.get("url") or "")
                     for item in instances[:3]
-                    if isinstance(item, dict)
                 ],
                 "mapped_check_id": map_alert(name),
             })
@@ -80,7 +101,8 @@ def compare_mode(mode, evaluation, zap_path):
         for item in scanner_findings
         if item.get("check_id") and item.get("status") in {"FAIL", "WARNING"}
     }
-    alerts = zap_alerts(zap_path)
+    target = scan.get("target")
+    alerts = zap_alerts(zap_path, target)
     matched = []
     zap_only = []
     mapped_ids = set()
@@ -96,7 +118,8 @@ def compare_mode(mode, evaluation, zap_path):
 
     scanner_only = sorted(scanner_positive - mapped_ids)
     return {
-        "target": scan.get("target"),
+        "target": target,
+        "zap_scope": "Exact fixture path and child paths only; other pages and static assets on the same host are excluded.",
         "scanner_positive_check_ids": sorted(scanner_positive),
         "zap_alerts": alerts,
         "matched_alerts": matched,
