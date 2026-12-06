@@ -2,14 +2,15 @@ SentinelScope — CPS6001 Thesis Progress Presentation
 
 Files in this folder:
 - CPS6001_Thesis_Progress_Presentation.pptx — editable 18-slide deck.
-- CPS6001_Thesis_Progress_Presentation.pdf — matching PDF.
+- CPS6001_Thesis_Progress_Presentation.pdf — matching 18-page PDF.
 - CPS6001_Thesis_Progress_Speech.docx — speaking script.
 - presentation_overview.png — all-slide preview.
 - preview/ — individual slide images.
 - assets/evidence/ — actual live Render screenshots, scan report, evaluation JSON and ZAP comparison.
 - assets/logos/ — technology/security icons and licence notes.
 - build_live_presentation.py — reproducible presentation builder.
-- presentation-validation.json — font, slide count and layout validation.
+- validate_presentation.py — read-only formatting and PDF validation.
+- presentation-validation.json — builder validation summary.
 - EVIDENCE_README.md — exact test results and limitations.
 - ASSET_SOURCES.md — icon and screenshot sources.
 
