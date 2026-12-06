@@ -64,7 +64,7 @@
   "scans": {
     "secure": {
       "target": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/secure",
-      "duration_ms": 2807,
+      "duration_ms": 3375,
       "pages_scanned": 3,
       "score": 100,
       "findings": [
@@ -957,7 +957,7 @@
     },
     "insecure": {
       "target": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure",
-      "duration_ms": 3461,
+      "duration_ms": 3352,
       "pages_scanned": 3,
       "score": 0,
       "findings": [

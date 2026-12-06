@@ -1,7 +1,7 @@
 {
   "report": {
     "title": "SentinelScope Web Security Assessment",
-    "generated_at": "2026-12-06T17:20:49.330215+00:00",
+    "generated_at": "2026-12-06T17:31:18.563880+00:00",
     "classification": "Authorised, non-destructive automated assessment"
   },
   "executive_summary": {
@@ -19,11 +19,11 @@
     "unchanged_findings": 0,
     "assets_discovered": 3,
     "pages_scanned": 3,
-    "duration_ms": 969
+    "duration_ms": 960
   },
   "scan": {
-    "id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
-    "target_id": "cb71bdd3cd074ea382f6f3d7d746211c",
+    "id": "1599da3e58fd449e9fdfc27aa760db0d",
+    "target_id": "48d3f365fec244c4a35cf401284d5e75",
     "target_url": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure",
     "profile": "lab",
     "status": "COMPLETED",
@@ -31,10 +31,10 @@
     "stage": "COMPLETED",
     "score": 0,
     "pages_scanned": 3,
-    "duration_ms": 969,
-    "created_by": "d7d12483795646da8fa7c965649707b5",
-    "created_at": "2026-12-06T17:20:43.872891+00:00",
-    "completed_at": "2026-12-06T17:20:45.689618+00:00",
+    "duration_ms": 960,
+    "created_by": "8ac3e94aaffc4d6b854cdf2cd39782ec",
+    "created_at": "2026-12-06T17:31:13.466773+00:00",
+    "completed_at": "2026-12-06T17:31:15.595636+00:00",
     "error": null,
     "cancel_requested": 0,
     "policy_json": "{\"max_pages\": 20, \"max_depth\": 2, \"request_delay_ms\": 100, \"include_paths\": [], \"exclude_paths\": [], \"disabled_checks\": []}",
@@ -43,17 +43,17 @@
     "scan_profile_version": null
   },
   "target": {
-    "id": "cb71bdd3cd074ea382f6f3d7d746211c",
-    "project_id": "927730bf0c14431486f73b688925529a",
+    "id": "48d3f365fec244c4a35cf401284d5e75",
+    "project_id": "0f44d50b229a40638d14fec4d11d1ff3",
     "url": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure",
     "name": "Built-in Intentionally Insecure Demo",
     "authorized": true,
     "verified": true,
-    "created_by": "d7d12483795646da8fa7c965649707b5",
-    "created_at": "2026-12-06T17:20:43.489157+00:00",
+    "created_by": "8ac3e94aaffc4d6b854cdf2cd39782ec",
+    "created_at": "2026-12-06T17:31:12.892556+00:00",
     "environment": "test",
     "criticality": "high",
-    "owner_user_id": "d7d12483795646da8fa7c965649707b5",
+    "owner_user_id": "8ac3e94aaffc4d6b854cdf2cd39782ec",
     "notes": "Disposable evidence run. This is the application’s own intentionally insecure educational fixture; no third-party site is scanned.",
     "tags": [
       "built-in-demo",
@@ -92,9 +92,9 @@
   },
   "assets": [
     {
-      "id": "9f72625afdc04f77bcc500f22c726fc9",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
-      "target_id": "cb71bdd3cd074ea382f6f3d7d746211c",
+      "id": "2bcfb924f4ec446ea6ba02e08ff4b964",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
+      "target_id": "48d3f365fec244c4a35cf401284d5e75",
       "url": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure",
       "kind": "html",
       "status_code": 200,
@@ -103,19 +103,19 @@
       "depth": 0,
       "size_bytes": 907,
       "source_url": null,
-      "created_at": "2026-12-06T17:20:45.355169+00:00",
+      "created_at": "2026-12-06T17:31:15.260898+00:00",
       "metadata": {
         "server": "cloudflare",
         "cache_control": "no-store, no-store",
         "redirects": [],
         "truncated": false,
-        "elapsed_ms": 44
+        "elapsed_ms": 38
       }
     },
     {
-      "id": "8b1183cda973416d87369cce9676b4ad",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
-      "target_id": "cb71bdd3cd074ea382f6f3d7d746211c",
+      "id": "9855d8b362a74a9c81eaff7c6c3bbf2b",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
+      "target_id": "48d3f365fec244c4a35cf401284d5e75",
       "url": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure/product?id=1",
       "kind": "html",
       "status_code": 200,
@@ -124,19 +124,19 @@
       "depth": 1,
       "size_bytes": 647,
       "source_url": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure",
-      "created_at": "2026-12-06T17:20:45.355283+00:00",
+      "created_at": "2026-12-06T17:31:15.261090+00:00",
       "metadata": {
         "server": "cloudflare",
         "cache_control": "no-store, no-store",
         "redirects": [],
         "truncated": false,
-        "elapsed_ms": 42
+        "elapsed_ms": 36
       }
     },
     {
-      "id": "f33ea94e7c5340628b4785113e387499",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
-      "target_id": "cb71bdd3cd074ea382f6f3d7d746211c",
+      "id": "09b4447d088c48ec8fe861f023a0e8a3",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
+      "target_id": "48d3f365fec244c4a35cf401284d5e75",
       "url": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure/search?q=example",
       "kind": "html",
       "status_code": 200,
@@ -145,13 +145,13 @@
       "depth": 1,
       "size_bytes": 649,
       "source_url": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure",
-      "created_at": "2026-12-06T17:20:45.355250+00:00",
+      "created_at": "2026-12-06T17:31:15.261038+00:00",
       "metadata": {
         "server": "cloudflare",
         "cache_control": "no-store, no-store",
         "redirects": [],
         "truncated": false,
-        "elapsed_ms": 33
+        "elapsed_ms": 36
       }
     }
   ],
@@ -390,8 +390,8 @@
   ],
   "findings": [
     {
-      "id": "ea5faba63bae428081df2424d74ab7a9",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "92fde44a0dcf41b997dd0e927a468338",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "aba7754978ee6b428f16242d",
       "check_id": "input.sql_error",
       "title": "Database Error Disclosure",
@@ -404,14 +404,14 @@
       "description": "Sends one single-quote value to the built-in demo product endpoint and checks for common database error messages.",
       "impact": "Database error details can disclose implementation information and may indicate unsafe query handling.",
       "remediation": "Use parameterized queries and return generic client-facing errors; keep database diagnostics in protected server logs.",
-      "lifecycle_id": "dd310ff7ab964a64bbae11ebae3dc2aa",
+      "lifecycle_id": "52a05d946f534378b095fd2f489bb233",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2026-12-20",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-INPV-05",
@@ -424,8 +424,8 @@
       }
     },
     {
-      "id": "857f80f239124a9c879b4e84ee9ce3a6",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "0de08a49593f4f73860130b5c0d45980",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "81c487d1888feed7d5ce4887",
       "check_id": "disclosure.env_file",
       "title": "Environment File Exposure",
@@ -438,14 +438,14 @@
       "description": "Uses a HEAD request to check whether a common sensitive configuration or repository metadata path is publicly reachable.",
       "impact": "Exposed environment or version-control files can reveal deployment details and may contain secrets.",
       "remediation": "Deny access to dotfiles and repository metadata at the web server; rotate any credentials if exposure is confirmed.",
-      "lifecycle_id": "edad1add1bbc456b93c7122f2c245cf9",
+      "lifecycle_id": "c72c1a74872940d98e62956fd5ffa8a0",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2026-12-20",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-CONF-04",
@@ -459,8 +459,8 @@
       }
     },
     {
-      "id": "881d86c1ffde4bc8995a417644d470e9",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "02bff940118a4083ab8c443a0b9c9f12",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "d622b3971c9dcdde7f4ab143",
       "check_id": "disclosure.git_metadata",
       "title": "Git Metadata Exposure",
@@ -473,14 +473,14 @@
       "description": "Uses a HEAD request to check whether a common sensitive configuration or repository metadata path is publicly reachable.",
       "impact": "Exposed environment or version-control files can reveal deployment details and may contain secrets.",
       "remediation": "Deny access to dotfiles and repository metadata at the web server; rotate any credentials if exposure is confirmed.",
-      "lifecycle_id": "933f813e30d34fb38841944e2a54b840",
+      "lifecycle_id": "9add39549f984bc0b46052b05d3f52b7",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2026-12-20",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-CONF-04",
@@ -494,8 +494,8 @@
       }
     },
     {
-      "id": "cf2924c28a1a4fe38a1a48d4cd341854",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "3c5e0c07d380462c922b023d959c59a1",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "cd794abaac4bb5589cceb77f",
       "check_id": "forms.csrf",
       "title": "CSRF Token Heuristic",
@@ -508,14 +508,14 @@
       "description": "Heuristic only: looks for anti-CSRF token-like fields in POST forms.",
       "impact": "State-changing forms without CSRF protection may be vulnerable.",
       "remediation": "Use framework-supported anti-CSRF protections and verify server-side.",
-      "lifecycle_id": "fdb3c5b229b140bb8031a70a1bc5a2cd",
+      "lifecycle_id": "828812e8de04411ca17235df6a5c2549",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-SESS-05"
@@ -523,8 +523,8 @@
       "metadata": {}
     },
     {
-      "id": "bacc89ad9fe54b26b6b55ca2cc4d7597",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "e992658b158041cb8c1de7f4386a0f3d",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "15fd907f16331c106e184122",
       "check_id": "header.content-security-policy",
       "title": "Content Security Policy",
@@ -537,14 +537,14 @@
       "description": "Checks whether the Content-Security-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Define and test a restrictive Content-Security-Policy appropriate for the application.",
-      "lifecycle_id": "d954a66181a1475e9cc289fc4b240362",
+      "lifecycle_id": "e2e49024bc724e48bd3233bb1faeaa1e",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-CLNT",
@@ -553,8 +553,8 @@
       "metadata": {}
     },
     {
-      "id": "00dabe10f08949fd9f5875588e5a65df",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "e9919e5d6731421fa01bb74ac7d72bc2",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "c04043fe928108100a557ce4",
       "check_id": "header.content-security-policy",
       "title": "Content Security Policy",
@@ -567,14 +567,14 @@
       "description": "Checks whether the Content-Security-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Define and test a restrictive Content-Security-Policy appropriate for the application.",
-      "lifecycle_id": "62c2583b61af4d188b33445e071be750",
+      "lifecycle_id": "da772a31c6b84e6db2e58e1d5d03784f",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-CLNT",
@@ -583,8 +583,8 @@
       "metadata": {}
     },
     {
-      "id": "66a79631b446487292037417b07b0a34",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "8867ced0327b4b82839ad0bf7f8ac616",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "ef61183a674c711270d99f66",
       "check_id": "header.content-security-policy",
       "title": "Content Security Policy",
@@ -597,14 +597,14 @@
       "description": "Checks whether the Content-Security-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Define and test a restrictive Content-Security-Policy appropriate for the application.",
-      "lifecycle_id": "04169a39ff6a4cfbbe274e8e5ec7c3ec",
+      "lifecycle_id": "0e3e98ab658e45948246daaf3801c842",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-CLNT",
@@ -613,8 +613,8 @@
       "metadata": {}
     },
     {
-      "id": "39a7f65865324d258edb6a7612ad9772",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "c6e65aec0e4c4ec89fd046433ef29158",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "ad525046adbc184944585b45",
       "check_id": "header.frame",
       "title": "Frame Embedding Protection",
@@ -627,14 +627,14 @@
       "description": "Checks anti-framing protections.",
       "impact": "Missing protection can increase clickjacking exposure.",
       "remediation": "Use CSP frame-ancestors; retain X-Frame-Options where legacy support is needed.",
-      "lifecycle_id": "cb2c7dad45444bf0a398ac2225873420",
+      "lifecycle_id": "2898ee3f622e46f9a7fffa3bd934d92a",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-CLNT-09",
@@ -643,8 +643,8 @@
       "metadata": {}
     },
     {
-      "id": "e924697158a7411ab715b85a19fc0d7c",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "bc51415d1e634ae5a2f890dc803e8864",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "a74ae576b25b615099b0b0ee",
       "check_id": "header.frame",
       "title": "Frame Embedding Protection",
@@ -657,14 +657,14 @@
       "description": "Checks anti-framing protections.",
       "impact": "Missing protection can increase clickjacking exposure.",
       "remediation": "Use CSP frame-ancestors; retain X-Frame-Options where legacy support is needed.",
-      "lifecycle_id": "b9445fce41b1417aa1955b4ea59686e5",
+      "lifecycle_id": "1f695b20aad946c09479ac0cfccc1c23",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-CLNT-09",
@@ -673,8 +673,8 @@
       "metadata": {}
     },
     {
-      "id": "ff3aff6adb184ac6bc13eb834bf41a6f",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "f0cbab44ebe9434aa5bfffa1a0f177e5",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "4dbcebaca9884d84f40146b3",
       "check_id": "header.frame",
       "title": "Frame Embedding Protection",
@@ -687,14 +687,14 @@
       "description": "Checks anti-framing protections.",
       "impact": "Missing protection can increase clickjacking exposure.",
       "remediation": "Use CSP frame-ancestors; retain X-Frame-Options where legacy support is needed.",
-      "lifecycle_id": "a0099c35d9db493dbc60240f9932b128",
+      "lifecycle_id": "00c4ce98f9c9431aa4ab7d74fb6b5850",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-CLNT-09",
@@ -703,8 +703,8 @@
       "metadata": {}
     },
     {
-      "id": "c8d046a1923a476f8a2d7e979a112a3f",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "4487c7ba130c4b9a9f234be13afab17d",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "20cf9f0ee2a92752dd09eab2",
       "check_id": "header.strict-transport-security",
       "title": "HTTP Strict Transport Security",
@@ -717,14 +717,14 @@
       "description": "Checks whether the Strict-Transport-Security response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Set Strict-Transport-Security after validating HTTPS coverage.",
-      "lifecycle_id": "9aa4b683dc4844979caf8e1eba97720f",
+      "lifecycle_id": "dec733ff6d9644a89933d7d9bfdadd79",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-CRYP",
@@ -733,8 +733,8 @@
       "metadata": {}
     },
     {
-      "id": "f9b0e61eca894a21a1a0e77bb8487330",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "e140c715e66b48c89d88595bdd197d5c",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "3717c3f80535eab911978fbe",
       "check_id": "header.strict-transport-security",
       "title": "HTTP Strict Transport Security",
@@ -747,14 +747,14 @@
       "description": "Checks whether the Strict-Transport-Security response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Set Strict-Transport-Security after validating HTTPS coverage.",
-      "lifecycle_id": "c2905ddd872941d6bf367266ca48eee9",
+      "lifecycle_id": "52abdb5529be4399aa34eeef17dc6644",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-CRYP",
@@ -763,8 +763,8 @@
       "metadata": {}
     },
     {
-      "id": "e35b525c3fcb46718aebc37e77913040",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "d1098114c7254cc7a2cf0479778ef22e",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "8b187a79911dbcf9d43c7f4c",
       "check_id": "header.strict-transport-security",
       "title": "HTTP Strict Transport Security",
@@ -777,14 +777,14 @@
       "description": "Checks whether the Strict-Transport-Security response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Set Strict-Transport-Security after validating HTTPS coverage.",
-      "lifecycle_id": "4cd56eedc396416881de5ffe2482d3eb",
+      "lifecycle_id": "430c4f54664648c99e84239038c8ba2d",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-CRYP",
@@ -793,8 +793,8 @@
       "metadata": {}
     },
     {
-      "id": "7263e532882c41c3b5351175061dba7a",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "04145be532564caeb5495d033915963e",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "527c80b8f5ede0881add1264",
       "check_id": "cookie.httponly",
       "title": "demo_session: Httponly Attribute",
@@ -807,14 +807,14 @@
       "description": "Checks whether the demo_session cookie includes httponly.",
       "impact": "Weak cookie attributes can increase session exposure.",
       "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
-      "lifecycle_id": "a4ea90f305a740bfae21ea09e43018b5",
+      "lifecycle_id": "c444efbac65b4fad9c49441cf3d7cf80",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-SESS-02",
@@ -823,8 +823,8 @@
       "metadata": {}
     },
     {
-      "id": "4471d64f72e747b58ae3e14ee79e1b0d",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "59ea4edfc6464103879582aa35d04515",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "9f53fef9ee934cb38955a587",
       "check_id": "cookie.httponly",
       "title": "demo_session: Httponly Attribute",
@@ -837,14 +837,14 @@
       "description": "Checks whether the demo_session cookie includes httponly.",
       "impact": "Weak cookie attributes can increase session exposure.",
       "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
-      "lifecycle_id": "977fb22d86444e11840d318915229a2d",
+      "lifecycle_id": "3c26b06a00d24083b4fb1c7005de73cf",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-SESS-02",
@@ -853,8 +853,8 @@
       "metadata": {}
     },
     {
-      "id": "ddb07b8ba3a0418ab354d9001d8d0371",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "48b0d0cc37ff4904b820d725351fa5f6",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "410e7fd095106bb8e6edee5a",
       "check_id": "cookie.httponly",
       "title": "demo_session: Httponly Attribute",
@@ -867,14 +867,14 @@
       "description": "Checks whether the demo_session cookie includes httponly.",
       "impact": "Weak cookie attributes can increase session exposure.",
       "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
-      "lifecycle_id": "504044f49bdf4080a943458987a17887",
+      "lifecycle_id": "12ab7452bcba44cdbbe78b2db1117852",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-SESS-02",
@@ -883,8 +883,8 @@
       "metadata": {}
     },
     {
-      "id": "8294a7ba77994e20915a663750f340f6",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "aa36dc3f98c042b39e450b9ff3246497",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "33d4860aeed92643f2bf3bef",
       "check_id": "cookie.secure",
       "title": "demo_session: Secure Attribute",
@@ -897,14 +897,14 @@
       "description": "Checks whether the demo_session cookie includes secure.",
       "impact": "Weak cookie attributes can increase session exposure.",
       "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
-      "lifecycle_id": "fbfd81809574450ca4de4444623fad0b",
+      "lifecycle_id": "17bf5a99f25e45cfa72f6117ccef1cab",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-SESS-02",
@@ -913,8 +913,8 @@
       "metadata": {}
     },
     {
-      "id": "7f06b0ceef904d4095764d0d9f131704",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "068abb5a9d79419aa7ca8dabb6c20ca4",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "4a320188047bc601a680f85f",
       "check_id": "cookie.secure",
       "title": "demo_session: Secure Attribute",
@@ -927,14 +927,14 @@
       "description": "Checks whether the demo_session cookie includes secure.",
       "impact": "Weak cookie attributes can increase session exposure.",
       "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
-      "lifecycle_id": "2f770c79a911434ea66495f1bd4c66ca",
+      "lifecycle_id": "fa584f067b2d4112a04acac71cb53b09",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-SESS-02",
@@ -943,8 +943,8 @@
       "metadata": {}
     },
     {
-      "id": "d4f1efada7f441058a66cc38f98ebf1f",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "1dc3b279b2884b1fab85c4d25f41d481",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "816274dda80bc6b46487197d",
       "check_id": "cookie.secure",
       "title": "demo_session: Secure Attribute",
@@ -957,14 +957,14 @@
       "description": "Checks whether the demo_session cookie includes secure.",
       "impact": "Weak cookie attributes can increase session exposure.",
       "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
-      "lifecycle_id": "fd32f5aae078404bbe4ac75cb6032de6",
+      "lifecycle_id": "f4fec62c85194f6dab02f64b0bf7e931",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-01-05",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-SESS-02",
@@ -973,8 +973,8 @@
       "metadata": {}
     },
     {
-      "id": "ab2328d4b16e489dba58156ccdaf4f45",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "4853f6f1b7204be6820dd00540cd7ab1",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "60cb05e9cf17fa4edb384ff9",
       "check_id": "header.cross-origin-opener-policy",
       "title": "Cross-Origin Opener Policy",
@@ -987,14 +987,14 @@
       "description": "Checks whether the Cross-Origin-Opener-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Consider Cross-Origin-Opener-Policy where cross-origin isolation is appropriate.",
-      "lifecycle_id": "106ebb880b9645a38a72643730318af5",
+      "lifecycle_id": "c1f5b51e116245e29f93b8ad9f20113a",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1002,8 +1002,8 @@
       "metadata": {}
     },
     {
-      "id": "04ccec9922004da2b051b328efe65e3a",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "337722bb6d664f649a7d3473191f35e4",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "141eb227c8d69ef56c2dac57",
       "check_id": "header.cross-origin-opener-policy",
       "title": "Cross-Origin Opener Policy",
@@ -1016,14 +1016,14 @@
       "description": "Checks whether the Cross-Origin-Opener-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Consider Cross-Origin-Opener-Policy where cross-origin isolation is appropriate.",
-      "lifecycle_id": "29722dfa65c748598d5e702c3c0b93e2",
+      "lifecycle_id": "72aec03c590e4d5c9023948cec63c83e",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1031,8 +1031,8 @@
       "metadata": {}
     },
     {
-      "id": "b16817ab41554f1ead2e8058d2b1f50e",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "b10f59e50da34f919d7e46d8472cdad0",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "9ea2c36301fdd1dbbafd6535",
       "check_id": "header.cross-origin-opener-policy",
       "title": "Cross-Origin Opener Policy",
@@ -1045,14 +1045,14 @@
       "description": "Checks whether the Cross-Origin-Opener-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Consider Cross-Origin-Opener-Policy where cross-origin isolation is appropriate.",
-      "lifecycle_id": "c7a0631de08a471096a227369a1b332a",
+      "lifecycle_id": "9bf0eb14776e4be0b487eab726e17bce",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1060,8 +1060,8 @@
       "metadata": {}
     },
     {
-      "id": "f05d5899d6c049c78091e8ef646becc8",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "5a9dccff147c450f9f57de0c2213655a",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "1ddbe7546ead7ca494bb2fec",
       "check_id": "header.cross-origin-resource-policy",
       "title": "Cross-Origin Resource Policy",
@@ -1074,14 +1074,14 @@
       "description": "Checks whether the Cross-Origin-Resource-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Consider Cross-Origin-Resource-Policy for sensitive resources.",
-      "lifecycle_id": "c8a99194867c41e287c1ce5dd04e3cbd",
+      "lifecycle_id": "0725900534a14b37812af1d6b22e1099",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1089,8 +1089,8 @@
       "metadata": {}
     },
     {
-      "id": "84149800429c4409a282e18b240f1ff5",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "c7350dbdb14a4df2a1ac3726b9416110",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "7546f3a02a3a512a074569f8",
       "check_id": "header.cross-origin-resource-policy",
       "title": "Cross-Origin Resource Policy",
@@ -1103,14 +1103,14 @@
       "description": "Checks whether the Cross-Origin-Resource-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Consider Cross-Origin-Resource-Policy for sensitive resources.",
-      "lifecycle_id": "0a954714e2eb4f19a45db70bc6225ea8",
+      "lifecycle_id": "b0fbfb033398489da47629500775c28a",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1118,8 +1118,8 @@
       "metadata": {}
     },
     {
-      "id": "adff6ff6886345c6bcad7c8958eacde7",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "1b7a46ea37974a2bb58ce233e0bf2bca",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "b89d518217b806b45fcb9e32",
       "check_id": "header.cross-origin-resource-policy",
       "title": "Cross-Origin Resource Policy",
@@ -1132,14 +1132,14 @@
       "description": "Checks whether the Cross-Origin-Resource-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Consider Cross-Origin-Resource-Policy for sensitive resources.",
-      "lifecycle_id": "f52e119f088e4ffcb1bd16e1b0ebf3e8",
+      "lifecycle_id": "ef1a423f96954473a3a2a8acdd10a407",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1147,8 +1147,8 @@
       "metadata": {}
     },
     {
-      "id": "627c1d421e794733a7805c1c6a374ac6",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "f2acf45e7a0344728a0057f49db5b4f5",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "8a2762a907cf591fca8ea176",
       "check_id": "header.x-content-type-options",
       "title": "MIME Sniffing Protection",
@@ -1161,14 +1161,14 @@
       "description": "Checks whether the X-Content-Type-Options response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Set X-Content-Type-Options: nosniff.",
-      "lifecycle_id": "5e83515a0b754f16b2408a9d65a35a1e",
+      "lifecycle_id": "263a9d34411747b2a979343a52e90bca",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1176,8 +1176,8 @@
       "metadata": {}
     },
     {
-      "id": "de4c85395cdb4848a4c8c268b101fc15",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "d80b900647d64552941c7d2133f1afb1",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "7db789c7143c551528c91fa9",
       "check_id": "header.x-content-type-options",
       "title": "MIME Sniffing Protection",
@@ -1190,14 +1190,14 @@
       "description": "Checks whether the X-Content-Type-Options response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Set X-Content-Type-Options: nosniff.",
-      "lifecycle_id": "395231a2033541b988b7071cf06929a3",
+      "lifecycle_id": "33161cc942644d3d95c1b8664965f9f9",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1205,8 +1205,8 @@
       "metadata": {}
     },
     {
-      "id": "e6fb2fa594c541ef92f1c4aa83b313e6",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "c6c55c6ff3b3492bbc78c192b2943208",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "49564b34e78efb87ff69733c",
       "check_id": "header.x-content-type-options",
       "title": "MIME Sniffing Protection",
@@ -1219,14 +1219,14 @@
       "description": "Checks whether the X-Content-Type-Options response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Set X-Content-Type-Options: nosniff.",
-      "lifecycle_id": "c3e6673c0dd94d3a90ac753dc6797d5d",
+      "lifecycle_id": "62eb29866292422cbb2fd0cfd243059f",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1234,8 +1234,8 @@
       "metadata": {}
     },
     {
-      "id": "3a32210680b24701b4e03a3657859f6f",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "44e86b2bb1734a93991e0b303018c205",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "66039edba7c8ba5a39a35be3",
       "check_id": "forms.password_autocomplete",
       "title": "Password Autocomplete Semantics",
@@ -1248,14 +1248,14 @@
       "description": "Reviews password fields for modern autocomplete hints.",
       "impact": "Correct semantics improve password-manager behavior and reduce user workarounds.",
       "remediation": "Use autocomplete=current-password or new-password as appropriate.",
-      "lifecycle_id": "405feb3deb67479aba634ad7a76ca162",
+      "lifecycle_id": "dc4af5283bd54f2aa0eec1914a89346f",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V2"
@@ -1263,8 +1263,8 @@
       "metadata": {}
     },
     {
-      "id": "38a47269272142a9b8532e8f25051198",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "ebc15f70847a420493768e3d75a1523a",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "5cdd3fb284a91da1e06b55da",
       "check_id": "header.permissions-policy",
       "title": "Permissions Policy",
@@ -1277,14 +1277,14 @@
       "description": "Checks whether the Permissions-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Define a Permissions-Policy limiting unnecessary browser capabilities.",
-      "lifecycle_id": "cff3b785d9fe4c0cb9fcb1e982251317",
+      "lifecycle_id": "7fd084c236554950a611c7a7e0583e5f",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1292,8 +1292,8 @@
       "metadata": {}
     },
     {
-      "id": "7b10a319e35d441fb0d80a29bfad4930",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "11d1263f5c40427ca5e562a8c8c414bf",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "68b8f06ebebbdf5f863b6012",
       "check_id": "header.permissions-policy",
       "title": "Permissions Policy",
@@ -1306,14 +1306,14 @@
       "description": "Checks whether the Permissions-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Define a Permissions-Policy limiting unnecessary browser capabilities.",
-      "lifecycle_id": "09e45cdf147d4cba80380c654bed5524",
+      "lifecycle_id": "dba465600af445a6bf9a70143dd05f84",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1321,8 +1321,8 @@
       "metadata": {}
     },
     {
-      "id": "a8e8faadd8fd494a9825f6b420208d16",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "5229a1484fdc4f15b8ef199b6724c48e",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "c74e827428dd65f1ee6083e4",
       "check_id": "header.permissions-policy",
       "title": "Permissions Policy",
@@ -1335,14 +1335,14 @@
       "description": "Checks whether the Permissions-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Define a Permissions-Policy limiting unnecessary browser capabilities.",
-      "lifecycle_id": "35590073e4bf4751b5a57082e4bd6e0e",
+      "lifecycle_id": "b89aefc87f004323b0f1dab1384eb55c",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1350,8 +1350,8 @@
       "metadata": {}
     },
     {
-      "id": "561ea5ca76514270a669d78683675aa2",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "2198c84d2f9640f3a66173880d085618",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "bb37280b24406dcdcb3c8ef2",
       "check_id": "disclosure.comments",
       "title": "Potential Developer Comment Disclosure",
@@ -1364,14 +1364,14 @@
       "description": "Looks for obvious development markers in rendered HTML.",
       "impact": "Developer comments can reveal implementation details.",
       "remediation": "Remove sensitive development comments from production output.",
-      "lifecycle_id": "d179fc6b4ebc45ccb293559fa028d790",
+      "lifecycle_id": "0190dc441d484c11bc72fb8919c6bc48",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-INFO"
@@ -1379,8 +1379,8 @@
       "metadata": {}
     },
     {
-      "id": "cdabb04ff1e440f4837680d76e1b845c",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "141e9495d3f64a8fbe940bb95212a1f7",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "3ae245d1a77b3d1ee49483d1",
       "check_id": "header.referrer-policy",
       "title": "Referrer Policy",
@@ -1393,14 +1393,14 @@
       "description": "Checks whether the Referrer-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Set a privacy-preserving Referrer-Policy such as strict-origin-when-cross-origin.",
-      "lifecycle_id": "7090f84868484819aabd976371051b24",
+      "lifecycle_id": "0a971283b49c42a8b6e7e816db7312c7",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1408,8 +1408,8 @@
       "metadata": {}
     },
     {
-      "id": "41e7096133724b47bc0b11111ca50043",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "f7cd61b70699471981344dd9d8e76ade",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "f972feebaaa746f9b1c8c986",
       "check_id": "header.referrer-policy",
       "title": "Referrer Policy",
@@ -1422,14 +1422,14 @@
       "description": "Checks whether the Referrer-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Set a privacy-preserving Referrer-Policy such as strict-origin-when-cross-origin.",
-      "lifecycle_id": "8f0b0c88e94542eeb63c30b120c40435",
+      "lifecycle_id": "3c2ddab305b0437888876c8c51c82939",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1437,8 +1437,8 @@
       "metadata": {}
     },
     {
-      "id": "4cbf0067fcb247a6983ae6269db330f9",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "a181f46e44b24fbda9555a6f80bb84c1",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "c31fc796908393cc5759cc88",
       "check_id": "header.referrer-policy",
       "title": "Referrer Policy",
@@ -1451,14 +1451,14 @@
       "description": "Checks whether the Referrer-Policy response header is present.",
       "impact": "Missing browser security controls can increase exposure to client-side attacks or unsafe browser behaviour.",
       "remediation": "Set a privacy-preserving Referrer-Policy such as strict-origin-when-cross-origin.",
-      "lifecycle_id": "e0b513a97f18427886ad8ba1e62c6839",
+      "lifecycle_id": "1b5b8bf6ee384f7b92c77004ac56673d",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP ASVS V14"
@@ -1466,8 +1466,8 @@
       "metadata": {}
     },
     {
-      "id": "fcfb668a6abd45d2924c54d533335b72",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "47cca82faf624b03a6e146296979d90d",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "545c24cb9efa12159e749a8b",
       "check_id": "input.reflected",
       "title": "Reflected Input Handling",
@@ -1475,19 +1475,19 @@
       "status": "WARNING",
       "severity": "LOW",
       "confidence": "MEDIUM",
-      "url": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure/search?q=%3Csscope-probe-SENTINELSCOPE-8ae4bc020ac8b6c4%3E",
+      "url": "https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure/search?q=%3Csscope-probe-SENTINELSCOPE-1563bcf3a54efb2a%3E",
       "evidence": "The marker was reflected without HTML entity encoding, but a plain-text response was not confirmed.",
       "description": "Sends a unique non-executable marker to the built-in demo search endpoint and checks whether it is returned raw or HTML-encoded.",
       "impact": "Raw reflection can become unsafe if the value is later inserted into an HTML context; this check does not execute JavaScript.",
       "remediation": "Apply context-aware output encoding whenever untrusted input is rendered into HTML or another active content context.",
-      "lifecycle_id": "4e6784fecb1d4f8fb33afe14b55dba95",
+      "lifecycle_id": "99c00c02bebf461d815be61e7ef59462",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-INPV-01",
@@ -1500,8 +1500,8 @@
       }
     },
     {
-      "id": "d58828a81a1f40bd9158d51582146ec5",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "9205e389778549819bb18a161e41fbdc",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "a1e2538f5e16e38fccc47e50",
       "check_id": "disclosure.server",
       "title": "Technology Banner Exposure",
@@ -1514,14 +1514,14 @@
       "description": "Reviews response headers for unnecessary technology and version disclosure.",
       "impact": "Detailed banners can help attackers fingerprint software and select targeted exploits.",
       "remediation": "Remove unnecessary product and version details from Server and X-Powered-By response headers.",
-      "lifecycle_id": "48b983d5c0934cfc980fcdfddae14a70",
+      "lifecycle_id": "c45c29caa22346818ed8a1318188f0da",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-INFO-02"
@@ -1529,8 +1529,8 @@
       "metadata": {}
     },
     {
-      "id": "bd217ae8f9ed4efe9241345610b2ca5e",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "17e3720e7a1f494dab2777225c0a8d14",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "72fc4fa149d97d34fb962806",
       "check_id": "disclosure.server",
       "title": "Technology Banner Exposure",
@@ -1543,14 +1543,14 @@
       "description": "Reviews response headers for unnecessary technology and version disclosure.",
       "impact": "Detailed banners can help attackers fingerprint software and select targeted exploits.",
       "remediation": "Remove unnecessary product and version details from Server and X-Powered-By response headers.",
-      "lifecycle_id": "e76dc5cbece945529833e32d3973e899",
+      "lifecycle_id": "bb803e370a014cb597d38934ccbe5d46",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-INFO-02"
@@ -1558,8 +1558,8 @@
       "metadata": {}
     },
     {
-      "id": "c5246383f2ff40ffac77fedd8138eabc",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "eb15744123634d2d9644fe124a00eaec",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "d836ca7a27507c8f8464eb99",
       "check_id": "disclosure.server",
       "title": "Technology Banner Exposure",
@@ -1572,14 +1572,14 @@
       "description": "Reviews response headers for unnecessary technology and version disclosure.",
       "impact": "Detailed banners can help attackers fingerprint software and select targeted exploits.",
       "remediation": "Remove unnecessary product and version details from Server and X-Powered-By response headers.",
-      "lifecycle_id": "839db5b0c69543a89bb402c6d0313a4a",
+      "lifecycle_id": "77ad45136ae94a3eb4fb42cc626222a4",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-INFO-02"
@@ -1587,8 +1587,8 @@
       "metadata": {}
     },
     {
-      "id": "2a5cdb579d3a4f31bb4e8e596e576839",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "7fb054324ea84c939d2f8a57175fd289",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "efee95f84bce99c9a1aef181",
       "check_id": "disclosure.verbose_errors",
       "title": "Verbose Error Disclosure",
@@ -1601,14 +1601,14 @@
       "description": "Checks whether the demo product endpoint exposes database or runtime diagnostics.",
       "impact": "Detailed errors can disclose framework, database and implementation details.",
       "remediation": "Return generic client-facing errors and keep diagnostics in protected server logs.",
-      "lifecycle_id": "4988d1995342468d9223ed4bd2329cbf",
+      "lifecycle_id": "9ab55dadc7894b2eb7a5e77d3d5f9f13",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-ERRH-01",
@@ -1620,8 +1620,8 @@
       }
     },
     {
-      "id": "bc7c83b0df184d9fa884e860243e1ecf",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "214225a3a9734e7ab1c67ef1d316646d",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "8d4259a7d77178c4a17cefad",
       "check_id": "cookie.samesite",
       "title": "demo_session: Samesite Attribute",
@@ -1634,14 +1634,14 @@
       "description": "Checks whether the demo_session cookie includes samesite.",
       "impact": "Weak cookie attributes can increase session exposure.",
       "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
-      "lifecycle_id": "e6e3dcf893174e3487a57ee958b2afaf",
+      "lifecycle_id": "87cea524c5724a3b8e8078e1e5029f49",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-SESS-02",
@@ -1650,8 +1650,8 @@
       "metadata": {}
     },
     {
-      "id": "6b729b57215646558d0dd7b61ffd2d57",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "f3c93dff486d416c946583845969add4",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "17d0f57dafbd4c1fa45cdcd6",
       "check_id": "cookie.samesite",
       "title": "demo_session: Samesite Attribute",
@@ -1664,14 +1664,14 @@
       "description": "Checks whether the demo_session cookie includes samesite.",
       "impact": "Weak cookie attributes can increase session exposure.",
       "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
-      "lifecycle_id": "84ef9d586a7b4d7e89dd8397cfffc8d5",
+      "lifecycle_id": "822d4f6083ac4e17816f70bfe4777eea",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-SESS-02",
@@ -1680,8 +1680,8 @@
       "metadata": {}
     },
     {
-      "id": "694513c9b3734302b8587ae4df4e5117",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "77c6241c61a049589f8f2e888cc77462",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "98c98adc40f2818c83b96032",
       "check_id": "cookie.samesite",
       "title": "demo_session: Samesite Attribute",
@@ -1694,14 +1694,14 @@
       "description": "Checks whether the demo_session cookie includes samesite.",
       "impact": "Weak cookie attributes can increase session exposure.",
       "remediation": "Set appropriate Secure, HttpOnly and SameSite attributes for sensitive cookies.",
-      "lifecycle_id": "1c5c77c0a2f1408799cac80e6fe0894a",
+      "lifecycle_id": "a5a93e8f4ebd41cf99d0bbf106fd03f1",
       "lifecycle_state": "OPEN",
       "severity_override": null,
       "assignee_user_id": null,
       "due_at": "2027-02-04",
       "risk_reason": null,
-      "first_seen_at": "2026-12-06T17:20:45.361380+00:00",
-      "last_seen_at": "2026-12-06T17:20:45.361380+00:00",
+      "first_seen_at": "2026-12-06T17:31:15.267629+00:00",
+      "last_seen_at": "2026-12-06T17:31:15.267629+00:00",
       "occurrences": 1,
       "standards": [
         "OWASP WSTG-SESS-02",
@@ -1710,8 +1710,8 @@
       "metadata": {}
     },
     {
-      "id": "0189269e5f664e7ba73dba2d41698a3a",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "56d7963f828f477a990787156f221cfa",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "49292318a8e89c4572489007",
       "check_id": "http.methods",
       "title": "Advertised HTTP Methods",
@@ -1739,8 +1739,8 @@
       "metadata": {}
     },
     {
-      "id": "3640aeb9bf9748de91d7dd860853539c",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "7cb41a1db1d44c92bcb0339dc5abc55f",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "3300efbd83275e6bdcb977ab",
       "check_id": "cors.origin_reflection",
       "title": "Arbitrary Origin CORS Reflection",
@@ -1769,8 +1769,8 @@
       "metadata": {}
     },
     {
-      "id": "059eb154c99a41ff830f4b480470d99d",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "db07c147a0664b53b525ebb2446160df",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "0df24620cc6a4dd650859eb6",
       "check_id": "cors.policy",
       "title": "CORS Policy Review",
@@ -1798,8 +1798,8 @@
       "metadata": {}
     },
     {
-      "id": "e88c6e17f6e644c1b7ae2d30b654c8a6",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "3e9b9f15e1804dd49d9122a4c873b87d",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "15a01b83768d0fd95a107dec",
       "check_id": "cors.policy",
       "title": "CORS Policy Review",
@@ -1827,8 +1827,8 @@
       "metadata": {}
     },
     {
-      "id": "56d4a0c6909c431d9c62e197836cf933",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "5ad0e3b4686d45b3b37993389724f5f5",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "61b4d545fcf7dabc23654017",
       "check_id": "cors.policy",
       "title": "CORS Policy Review",
@@ -1856,8 +1856,8 @@
       "metadata": {}
     },
     {
-      "id": "8ab048d7c9714eb180efe14d24e2b39e",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "77164e7fdb4048cdbb57b25600ecb1af",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "49ffb0d009bc0946e50a0dc0",
       "check_id": "forms.csrf",
       "title": "CSRF Token Heuristic",
@@ -1885,8 +1885,8 @@
       "metadata": {}
     },
     {
-      "id": "5462b2ce0222412295d1fc626d4f3c12",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "f6e4ef7f111843f9bfdec1b30c00e451",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "b9dd381fe4b25075c94eedcd",
       "check_id": "forms.csrf",
       "title": "CSRF Token Heuristic",
@@ -1914,8 +1914,8 @@
       "metadata": {}
     },
     {
-      "id": "12aec75694d74c52838961199d403b31",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "9483ba6f38b348f0b36b28a96c34a261",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "578473d4fee08a8bf56c3637",
       "check_id": "forms.cross_origin",
       "title": "Cross-Origin Sensitive Form Action",
@@ -1944,8 +1944,8 @@
       "metadata": {}
     },
     {
-      "id": "451302988846430386c48c5aa1bda29e",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "7355ebea19f540eb87f4ada1f673d3d5",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "fe4158713366387c95e02c8a",
       "check_id": "forms.cross_origin",
       "title": "Cross-Origin Sensitive Form Action",
@@ -1974,8 +1974,8 @@
       "metadata": {}
     },
     {
-      "id": "33f7c9e4613a41ebacae34e56de76ea4",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "137fb3bc5de545cda8e1a495e70b19ff",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "1b7b35304eade277d121a44e",
       "check_id": "forms.cross_origin",
       "title": "Cross-Origin Sensitive Form Action",
@@ -2004,8 +2004,8 @@
       "metadata": {}
     },
     {
-      "id": "2e412acde89b4457a8caf7f18460c888",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "fe9b56df2fe6499ab3395647c31b0126",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "bdaa5623bda2a809dede79ea",
       "check_id": "browser.sri",
       "title": "External Script Integrity",
@@ -2033,8 +2033,8 @@
       "metadata": {}
     },
     {
-      "id": "3ed477a0ee72411fb46f8e1dd13cc26b",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "c87c0a107dff4a5d91f0f07a3aea9426",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "4a11fddc7c7b8ff7a0595506",
       "check_id": "browser.sri",
       "title": "External Script Integrity",
@@ -2062,8 +2062,8 @@
       "metadata": {}
     },
     {
-      "id": "b7c9668682b846cfb5501546d9c52732",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "c5c9df9d53bd42ffa31a22d3aeff77d7",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "efa6c3a529db1030b35ff5c2",
       "check_id": "browser.sri",
       "title": "External Script Integrity",
@@ -2091,8 +2091,8 @@
       "metadata": {}
     },
     {
-      "id": "ec60d73338f347d1bf8f806a2dd93774",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "3d46accab1e04c29bb82b6ca9f205ee8",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "cee434508953fc1b4972b94c",
       "check_id": "transport.https",
       "title": "HTTPS Transport",
@@ -2120,8 +2120,8 @@
       "metadata": {}
     },
     {
-      "id": "f00d9fdffb64406c92be8d859fc1d650",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "88664393868447d9906090d08889d6c3",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "e8aa92f021e966cddd2b5842",
       "check_id": "browser.mixed",
       "title": "Mixed Content",
@@ -2149,8 +2149,8 @@
       "metadata": {}
     },
     {
-      "id": "b4e5f3f96f7147ee9854d0d6abf402bf",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "d80d42c58fe3467699163c393432288c",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "cb00cfadc7b1e4d2551878b4",
       "check_id": "browser.mixed",
       "title": "Mixed Content",
@@ -2178,8 +2178,8 @@
       "metadata": {}
     },
     {
-      "id": "cc51ea929d9142e9bab81ffc1522184e",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "93a8dd2a77ba4fe0a159db3bc6d93778",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "36f3e073ff5af01c2f40b9ee",
       "check_id": "browser.mixed",
       "title": "Mixed Content",
@@ -2207,8 +2207,8 @@
       "metadata": {}
     },
     {
-      "id": "3d85213907a4400db33951ca4694dda9",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "61576408a94e4bffae5f31201e308669",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "1aaddef25340d22a42262f16",
       "check_id": "forms.password_autocomplete",
       "title": "Password Autocomplete Semantics",
@@ -2236,8 +2236,8 @@
       "metadata": {}
     },
     {
-      "id": "2873ee605c234c35bf6370b8dd257a04",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "1e70a489a7a64868ab70911a225dca63",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "3eea74f1b7269c65f057e9c8",
       "check_id": "forms.password_autocomplete",
       "title": "Password Autocomplete Semantics",
@@ -2265,8 +2265,8 @@
       "metadata": {}
     },
     {
-      "id": "8317a8dd35d244d3ae1d3b3bcf67456b",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "34d9eab0708f4ad38cd5c71e5dc5af20",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "711d576908178e8e6141a661",
       "check_id": "forms.password_get",
       "title": "Password Form Method",
@@ -2294,8 +2294,8 @@
       "metadata": {}
     },
     {
-      "id": "4ea47b0eaef845108e162476cfa56453",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "63a0484eb9cc43969fd77c67907096d7",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "57610624f76bda20c92c665d",
       "check_id": "forms.password_get",
       "title": "Password Form Method",
@@ -2323,8 +2323,8 @@
       "metadata": {}
     },
     {
-      "id": "ce24fd10f4dc4e9aa6a51024c0892ff4",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "af8f797129b340c8a1400841945b7255",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "6e69801bb787935ae5a4a4b2",
       "check_id": "forms.password_get",
       "title": "Password Form Method",
@@ -2352,8 +2352,8 @@
       "metadata": {}
     },
     {
-      "id": "b0a0f1b6eda94e738fe56834376b05b2",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "9378de6b092c44f4822b70cd5623c8c9",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "4b6aeafbf7e36c2f46be34c0",
       "check_id": "disclosure.comments",
       "title": "Potential Developer Comment Disclosure",
@@ -2381,8 +2381,8 @@
       "metadata": {}
     },
     {
-      "id": "3aaa08a7e05e42d2ad4c28e17e28c80b",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "008da37b3c9d483abd395667eecf050e",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "45dad2432b7fad402e75d497",
       "check_id": "disclosure.comments",
       "title": "Potential Developer Comment Disclosure",
@@ -2410,8 +2410,8 @@
       "metadata": {}
     },
     {
-      "id": "243e8620b7fd4437ad67caf2d202c96e",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "f9b829117f71414c922c8b7c7f920966",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "c5268e72f41beb756fdf2bc5",
       "check_id": "forms.transport",
       "title": "Secure Form Submission",
@@ -2439,8 +2439,8 @@
       "metadata": {}
     },
     {
-      "id": "4ca8e92ab3334a05bf9af28cd8683841",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "b097004c1c5e444ca914b1e8d082561d",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "d4d29bc0c3fb1101b9378eda",
       "check_id": "forms.transport",
       "title": "Secure Form Submission",
@@ -2468,8 +2468,8 @@
       "metadata": {}
     },
     {
-      "id": "10de2d14efc94ed99e40bc620f259a53",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "ba39ce422019456693f3f825f1b4a513",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "cf691e1864a655732101cf16",
       "check_id": "forms.transport",
       "title": "Secure Form Submission",
@@ -2497,8 +2497,8 @@
       "metadata": {}
     },
     {
-      "id": "28e0b69d9d2445a685d5e23c82f2ea9e",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "536e9c5e1f74414d94ec33d6e4478e60",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "8e7495b871f073ade3271ea2",
       "check_id": "wellknown.security_txt",
       "title": "Security.txt Disclosure Channel",
@@ -2526,8 +2526,8 @@
       "metadata": {}
     },
     {
-      "id": "fbb5bd1033a54fce99dd9559dc0aa38a",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "f07960e01b6f4973929011b27691a536",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "7a74713a3181abde2dd7dbf1",
       "check_id": "forms.sensitive_get",
       "title": "Sensitive Data in GET Form",
@@ -2556,8 +2556,8 @@
       "metadata": {}
     },
     {
-      "id": "28ab11d1ad4c496c8b2a4b50b9b3f911",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "8e0e768ca442445cb6c0ef691bf21079",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "93f0d83ced61823f91619088",
       "check_id": "forms.sensitive_get",
       "title": "Sensitive Data in GET Form",
@@ -2586,8 +2586,8 @@
       "metadata": {}
     },
     {
-      "id": "a0e80900ae1e41308eb2318f4f6e5447",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "a02bf803676645139d09db8ebc162d22",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "657e38269a63f433d908b7b0",
       "check_id": "forms.sensitive_get",
       "title": "Sensitive Data in GET Form",
@@ -2616,8 +2616,8 @@
       "metadata": {}
     },
     {
-      "id": "7fc2981a87554b268533e26fa0dfe8e3",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "a17570f294a242098d8f038fbcb515af",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "b94b8143d4895fc281dec8f1",
       "check_id": "cache.sensitive_page",
       "title": "Sensitive Page Cache Policy",
@@ -2645,8 +2645,8 @@
       "metadata": {}
     },
     {
-      "id": "c7087e674585458bb54274d6266f7c80",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "25672a32885b496c9ab01af062fd3dfe",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "af725d487637faa1cf334f13",
       "check_id": "tls.expiry",
       "title": "TLS Certificate Expiry",
@@ -2674,8 +2674,8 @@
       "metadata": {}
     },
     {
-      "id": "10c656bb8aa140a5bef1da16cdcfb128",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "1cb74df959d74fff974e279e8311c51f",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "262093e3360540166b68fd66",
       "check_id": "tls.certificate",
       "title": "TLS Certificate Validation",
@@ -2703,8 +2703,8 @@
       "metadata": {}
     },
     {
-      "id": "f2e86020ef5e45598675603cb5cf9435",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "79833cd03e7d4f2786afa34a3c2bef2f",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "8f152886676b5ab59df5d537",
       "check_id": "tls.cipher",
       "title": "TLS Negotiated Cipher",
@@ -2732,8 +2732,8 @@
       "metadata": {}
     },
     {
-      "id": "4081a6b1aedd4d2fa8429536e02ed7bf",
-      "scan_id": "ec74ce85a3aa4312b1fff6ecf39e4efb",
+      "id": "fc470431b6e14174901dd18b53075faa",
+      "scan_id": "1599da3e58fd449e9fdfc27aa760db0d",
       "fingerprint": "df686954acd98084aef55b6a",
       "check_id": "tls.version",
       "title": "TLS Protocol Version",

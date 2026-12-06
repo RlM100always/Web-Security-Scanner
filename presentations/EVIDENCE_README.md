@@ -1,12 +1,12 @@
 # Live Render Evidence
 
-- GitHub Actions capture run: #47678310237 — https://github.com/RlM100always/Web-Security-Scanner/actions/runs/47678310237
-- Captured at (UTC): 2026-12-06T17:20:39.880Z
+- GitHub Actions capture run: #47679397109 — https://github.com/RlM100always/Web-Security-Scanner/actions/runs/47679397109
+- Captured at (UTC): 2026-12-06T17:31:09.213Z
 - Target: https://sentinelscope-web-security-scanner.onrender.com/lab-demo/insecure
 - Target authorised: True | verified: True
-- Live scan: COMPLETED | profile: lab | pages: 3 | duration: 969 ms
+- Live scan: COMPLETED | profile: lab | pages: 3 | duration: 960 ms
 - Scan score: 0/100 | assets: 3 | stored findings: 80 | active issues: 44
-- PDF export: HTTP 200 | 40920 bytes | SHA-256: 1740ce5831140d6b6c4022f9b36314b4ffd49de49d37da43d4e675bb809d0531
+- PDF export: HTTP 200 | 40919 bytes | SHA-256: a5215b16b025fce0405e568acdd294d49f6c043a5f2a56bffe1b91f9a4596a76
 - Temporary test-account cleanup: HTTP 200
 
 ## Controlled secure/insecure fixture evaluation
@@ -14,8 +14,8 @@
 - Planted check IDs: 20
 - True positives: 20 | false negatives: 0 | false positives: 0
 - Detection rate: 100.0% | precision: 100.0%
-- Secure fixture: 3 pages | 2807 ms | score 100/100
-- Insecure fixture: 3 pages | 3461 ms | score 0/100
+- Secure fixture: 3 pages | 3375 ms | score 100/100
+- Insecure fixture: 3 pages | 3352 ms | score 0/100
 
 ## OWASP ZAP Baseline cross-check
 
