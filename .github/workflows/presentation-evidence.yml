@@ -133,6 +133,134 @@ jobs:
             "${{ github.run_id }}" \
             "${{ github.run_attempt }}" > presentation-evidence/live-ui-workflow-status.json
 
+      - name: Build final PowerPoint, PDF and slide overview
+        if: steps.live-ui.outcome == 'success'
+        shell: bash
+        run: |
+          evaluation_status="$(cat demo-evaluation.exit 2>/dev/null || echo 1)"
+          secure_zap_status="$(cat zap-secure.exit 2>/dev/null || echo 99)"
+          insecure_zap_status="$(cat zap-insecure.exit 2>/dev/null || echo 99)"
+          if [ "$evaluation_status" -ne 0 ] || [ "$secure_zap_status" -gt 2 ] || [ "$insecure_zap_status" -gt 2 ]; then
+            echo "Evaluation thresholds failed; refusing to publish a deck from incomplete evidence."
+            exit 1
+          fi
+          python -m pip install python-pptx Pillow cairosvg
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-impress poppler-utils
+          pdftoppm -f 1 -singlefile -png -r 120 presentation-evidence/live-scan-report.pdf presentation-evidence/09-live-pdf-report
+          python presentations/build_presentation.py --evidence-dir presentation-evidence --out-dir presentations
+          rm -f presentations/CPS6001_Thesis_Progress_Presentation.pdf
+          libreoffice --headless --convert-to pdf --outdir presentations presentations/CPS6001_Thesis_Progress_Presentation.pptx
+          rm -rf presentations/preview
+          mkdir -p presentations/preview
+          pdftoppm -png -r 40 presentations/CPS6001_Thesis_Progress_Presentation.pdf presentations/preview/slide
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          files = sorted(Path("presentations/preview").glob("slide-*.png"))
+          thumbs = []
+          for file in files:
+              image = Image.open(file).convert("RGB")
+              image.thumbnail((480, 270))
+              tile = Image.new("RGB", (500, 300), "white")
+              tile.paste(image, ((500-image.width)//2, 8))
+              ImageDraw.Draw(tile).text((10, 280), file.name, fill="black")
+              thumbs.append(tile)
+          columns = 3
+          rows = (len(thumbs) + columns - 1) // columns
+          overview = Image.new("RGB", (columns*500, rows*300), (230, 235, 240))
+          for index, tile in enumerate(thumbs):
+              overview.paste(tile, ((index % columns)*500, (index // columns)*300))
+          overview.save("presentations/presentation_overview.png")
+          PY
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          ui = json.loads(Path("presentation-evidence/live-ui-evidence.json").read_text())
+          evaluation = json.loads(Path("demo-evaluation.json").read_text())
+          zap = json.loads(Path("zap-comparison.json").read_text())
+          status = json.loads(Path("presentation-evidence/live-ui-workflow-status.json").read_text())
+          secure = evaluation["scans"]["secure"]
+          insecure = evaluation["scans"]["insecure"]
+          zi = zap["insecure"]["summary"]
+          zs = zap["secure"]["summary"]
+          run_id = status.get("run_id", "")
+          lines = [
+              "# Live Render Evidence",
+              "",
+              f"- GitHub Actions capture run: #{run_id} — https://github.com/RlM100always/Web-Security-Scanner/actions/runs/{run_id}",
+              f"- Captured at (UTC): {ui['captured_at_utc']}",
+              f"- Target: {ui['target_url']}",
+              f"- Target authorised: {ui['target_authorized']} | verified: {ui['target_verified']}",
+              f"- Live scan: {ui['scan_status']} | profile: {ui['scan_profile']} | pages: {ui['pages_scanned']} | duration: {ui['duration_ms']} ms",
+              f"- Scan score: {ui['score']}/100 | assets: {ui['assets_found_in_scan']} | stored findings: {ui['findings_in_scan']} | active issues: {ui['persistent_issue_count']}",
+              f"- PDF export: HTTP {ui['pdf_export_status']} | {ui['pdf_export_bytes']} bytes | SHA-256: {ui['pdf_sha256']}",
+              f"- Temporary test-account cleanup: {ui['disposable_account_cleanup']}",
+              "",
+              "## Controlled secure/insecure fixture evaluation",
+              "",
+              f"- Planted check IDs: {evaluation['planted_check_count']}",
+              f"- True positives: {evaluation['true_positives']} | false negatives: {evaluation['false_negatives']} | false positives: {evaluation['false_positives']}",
+              f"- Detection rate: {evaluation['detection_rate_percent']}% | precision: {evaluation['precision_percent']}%",
+              f"- Secure fixture: {secure['pages_scanned']} pages | {secure['duration_ms']} ms | score {secure['score']}/100",
+              f"- Insecure fixture: {insecure['pages_scanned']} pages | {insecure['duration_ms']} ms | score {insecure['score']}/100",
+              "",
+              "## OWASP ZAP Baseline cross-check",
+              "",
+              f"- Insecure fixture: {zi['zap_alerts']} path-filtered alerts | {zi['matched_alerts']} mapped overlaps | {zi['zap_only_alerts']} ZAP-only alerts | {zi['scanner_only_checks']} SentinelScope-only checks",
+              f"- Secure fixture: {zs['zap_alerts']} path-filtered alerts | {zs['zap_only_alerts']} ZAP-only alerts",
+              "- ZAP is passive; title mapping is approximate and differences need manual review.",
+              "",
+              "## Screenshot evidence",
+              "",
+              "- 01-live-scan-summary.png — completed scan list and run status",
+              "- 02-live-finding-evidence.png — finding evidence, remediation and workflow",
+              "- 03-live-issue-inbox.png — issue rows, severity, state and owner fields",
+              "- 04-live-asset-inventory.png — discovered HTML assets, status and crawl data",
+              "- 05-live-exposure-map.png — target, asset and issue relationships",
+              "- 06-live-report-centre.png — report history and export ledger",
+              "- 09-live-pdf-report.png — first page of the generated PDF report",
+              "",
+              "## Limits",
+              "",
+              "- This was one controlled pair of built-in demo fixtures, not a general website benchmark.",
+              "- The test did not scan a third-party website.",
+              "- The SQL-related check detects error disclosure; it does not exploit SQL injection.",
+              "- The CSRF check is a form-field heuristic; it does not prove server-side token validation.",
+              "- ZAP and SentinelScope use different checks, so their counts are not a direct accuracy comparison.",
+          ]
+          Path("presentations/EVIDENCE_README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          cat > presentations/ASSET_SOURCES.md <<'EOF'
+          # Asset Sources
+
+          - Technology and security-reference icons (Python, Flask, React, SQLite, Render, GitHub Actions and OWASP) were downloaded from Simple Icons: https://github.com/simple-icons/simple-icons
+          - Simple Icons artwork is released under CC0 1.0 Universal: https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+          - Product names and trademarks remain the property of their respective owners.
+          - The OWASP icon identifies standards references only. It does not imply OWASP certification or endorsement.
+          - Application screenshots were captured from the live Render deployment using the repository Playwright evidence workflow on 6 December 2026.
+          - Architecture, process flows, metric cards and diagrams are native PowerPoint shapes created for this presentation. They are not stock images.
+          EOF
+
+      - name: Copy evidence into presentation assets and commit the deck
+        if: steps.live-ui.outcome == 'success'
+        shell: bash
+        run: |
+          mkdir -p presentations/assets/evidence presentations/assets/logos
+          cp -f presentation-evidence/*.png presentations/assets/evidence/
+          cp -f presentation-evidence/*.json presentations/assets/evidence/
+          cp -f presentation-evidence/*.pdf presentations/assets/evidence/
+          cp -f presentation-evidence/logos/*.svg presentations/assets/logos/
+          cp -f presentation-evidence/logos/*.md presentations/assets/logos/ || true
+          cp -f render-health.json presentations/assets/evidence/ || true
+          cp -f demo-evaluation.json presentations/assets/evidence/
+          cp -f zap-secure.json zap-insecure.json zap-comparison.json presentations/assets/evidence/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add presentations
+          git commit -m "Add verified live Render evidence and revised thesis presentation" || echo "No presentation changes to commit."
+          git push origin HEAD:refs/heads/presentation-evidence-capture-20261206
+
       - name: Upload screenshots, scan results and report proof
         if: always()
         uses: actions/upload-artifact@v4
@@ -150,6 +278,12 @@ jobs:
             zap-comparison.json
             presentation-evidence/**
             frontend/test-results/**
+            presentations/CPS6001_Thesis_Progress_Presentation.pptx
+            presentations/CPS6001_Thesis_Progress_Presentation.pdf
+            presentations/presentation_overview.png
+            presentations/EVIDENCE_README.md
+            presentations/ASSET_SOURCES.md
+            presentations/assets/**
 
       - name: Enforce scanner and ZAP evaluation thresholds
         if: always()
