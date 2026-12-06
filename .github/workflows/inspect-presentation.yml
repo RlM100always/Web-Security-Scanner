@@ -1,0 +1,51 @@
+name: Inspect Thesis Presentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "presentations/CPS6001_Thesis_Progress_Presentation.pptx"
+      - ".github/workflows/inspect-presentation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Extract slide text and upload source deck
+        run: |
+          python -m pip install python-pptx
+          python - <<'PY'
+          from pptx import Presentation
+          from pathlib import Path
+          p = Path("presentations/CPS6001_Thesis_Progress_Presentation.pptx")
+          prs = Presentation(p)
+          lines = [f"slides={len(prs.slides)} size={prs.slide_width/914400:.2f}x{prs.slide_height/914400:.2f}in"]
+          for i, slide in enumerate(prs.slides, 1):
+              lines.append(f"\\n--- SLIDE {i} ---")
+              for shape in slide.shapes:
+                  if getattr(shape, "has_text_frame", False):
+                      text = " ".join(x.text for x in shape.text_frame.paragraphs).strip()
+                      if text:
+                          lines.append(f"[{shape.shape_type}] x={shape.left/914400:.2f} y={shape.top/914400:.2f} w={shape.width/914400:.2f} h={shape.height/914400:.2f}: {text}")
+                  if getattr(shape, "has_table", False):
+                      for row in shape.table.rows:
+                          lines.append(" | ".join(cell.text.replace("\\n", " / ") for cell in row.cells))
+              for rel in slide.part.rels.values():
+                  if "image" in rel.reltype:
+                      lines.append(f"[IMAGE] {rel.target_ref}")
+          Path("presentation_text.txt").write_text("\\n".join(lines), encoding="utf-8")
+          print("\\n".join(lines))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thesis-presentation-inspection
+          path: |
+            presentations/CPS6001_Thesis_Progress_Presentation.pptx
+            presentation_text.txt
