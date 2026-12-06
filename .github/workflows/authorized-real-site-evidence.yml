@@ -1,0 +1,113 @@
+name: Authorized Real-Site Evidence Capture
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "Exact HTTPS URL of a website you own or have written permission to assess"
+        required: true
+        type: string
+      target_name:
+        description: "Optional display name for the target"
+        required: false
+        type: string
+      target_environment:
+        description: "Environment label for the target"
+        required: true
+        type: choice
+        options:
+          - production
+          - staging
+          - test
+        default: production
+      authorization_confirmed:
+        description: "I own this website or have explicit written permission to scan it"
+        required: true
+        type: boolean
+        default: false
+      public_evidence_approved:
+        description: "I approve publishing the target, screenshots and report files as artifacts in this PUBLIC repository"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_URL: https://sentinelscope-web-security-scanner.onrender.com
+      EVIDENCE_TARGET_URL: ${{ inputs.target_url }}
+      EVIDENCE_TARGET_NAME: ${{ inputs.target_name }}
+      EVIDENCE_TARGET_ENVIRONMENT: ${{ inputs.target_environment }}
+      EVIDENCE_AUTHORIZATION_CONFIRMED: ${{ inputs.authorization_confirmed }}
+      EVIDENCE_PUBLICATION_APPROVED: ${{ inputs.public_evidence_approved }}
+      CAPTURE_AUTHORIZED_REAL_EVIDENCE: "1"
+    steps:
+      - name: Require scan permission and public publication approval
+        shell: bash
+        run: |
+          if [ "$EVIDENCE_AUTHORIZATION_CONFIRMED" != "true" ]; then
+            echo "::error::Confirm that you own the target or have written permission."
+            exit 1
+          fi
+          if [ "$EVIDENCE_PUBLICATION_APPROVED" != "true" ]; then
+            echo "::error::This is a public repository. Approve public publication of the target and evidence before running."
+            exit 1
+          fi
+          node <<'NODE'
+          const u = new URL(process.env.EVIDENCE_TARGET_URL);
+          const app = new URL(process.env.BASE_URL);
+          if (u.protocol !== 'https:') throw new Error('Target must use HTTPS.');
+          if (u.origin === app.origin) throw new Error('Do not use the scanner application itself as the external target.');
+          if (/\/lab-demo(?:\/|$)/i.test(u.pathname)) throw new Error('Built-in demo paths are forbidden.');
+          if (/^(example\.(com|org|net)|localhost)$/i.test(u.hostname)) throw new Error('Placeholder/localhost targets are forbidden.');
+          if (u.username || u.password) throw new Error('Do not embed credentials in the target URL.');
+          console.log('Target accepted for an authorised, bounded Standard assessment:', u.origin);
+          NODE
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm install --no-fund --no-audit
+
+      - name: Install Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Wait for the deployed scanner application
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error "$BASE_URL/health" >/tmp/health.json; then
+              cat /tmp/health.json
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The Render scanner application did not become healthy."
+          exit 1
+
+      - name: Run bounded authorised real-site assessment and capture evidence
+        working-directory: frontend
+        run: npx playwright test --config=playwright.authorized-evidence.config.ts
+
+      - name: Upload real-site evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: authorised-real-site-evidence-${{ github.run_id }}
+          path: presentation-evidence/
+          if-no-files-found: error
+          retention-days: 3

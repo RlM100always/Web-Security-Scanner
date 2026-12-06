@@ -1,34 +1,31 @@
 # CPS6001 Thesis Progress Presentation
 
-## Main deliverables
+**Status: DRAFT ONLY — not verified with real external-site evidence.**
 
-- CPS6001_Thesis_Progress_Presentation.pptx — editable 18-slide PowerPoint, 4:3 layout.
-- CPS6001_Thesis_Progress_Presentation.pdf — matching 18-page PDF export.
-- CPS6001_Thesis_Progress_Speech.docx — speaking script.
-- presentation_overview.png — all-slide overview.
-- preview/slide-01.png through preview/slide-18.png — individual slide previews.
+The current 18-slide PPTX/PDF still contains screenshots and result claims from the application's built-in demo fixture. Do **not** submit this version as evidence from a real external website.
 
-## Supporting files
+The previous screenshots are authentic Render UI captures, but the target was `/lab-demo/insecure`. The 20/20, 100% detection and 100% precision figures are controlled fixture results only.
 
-- build_live_presentation.py — reproducible live-evidence presentation builder.
-- validate_presentation.py — read-only validation for slide count, 4:3 layout, Times New Roman, minimum font size and PDF page count.
-- presentation-validation.json — builder validation summary.
-- EVIDENCE_README.md — live test run, measurements, screenshots and limitations.
-- ASSET_SOURCES.md — technology icon and image sources.
-- assets/evidence/ — actual live Render screenshots, scan output, PDF report, evaluation results and ZAP comparison files.
-- assets/logos/ — downloaded technology and security-reference SVG icons with licence notes.
-- assets/ — additional UI screenshots used in the project presentation.
+See [VERIFICATION_AUDIT.md](VERIFICATION_AUDIT.md) for the exact audit and [EVIDENCE_README.md](EVIDENCE_README.md) for the historical fixture run.
 
-## Formatting checks
+## Existing draft files
 
-The final deck contains 18 slides in 4:3 format. All authored text runs use Times New Roman. The smallest authored text is 24 pt. The validation report records the slide count, page size, font, minimum font size, text runs and picture shapes.
+- `CPS6001_Thesis_Progress_Presentation.pptx` — editable 18-slide draft.
+- `CPS6001_Thesis_Progress_Presentation.pdf` — matching draft PDF.
+- `CPS6001_Thesis_Progress_Speech.docx` — speech file; not yet revalidated against real-site evidence.
+- `presentation_overview.png` — low-resolution slide overview, not a substitute for checking individual slides.
+- `preview/slide-01.png` through `preview/slide-18.png` — draft slide previews.
 
-The deck uses short bullet points, simple language, coloured title bands, native PowerPoint shapes and diagrams, and relevant technology/security icons. The validation workflow does not restyle or rewrite the presentation.
+## Validation tools
 
-## Evidence and limits
+- `validate_presentation.py` — checks slide count, 4:3 layout, Times New Roman, minimum font size and PDF page count.
+- `presentation-validation.json` — structural validation metadata only.
+- `assets/logos/` — technology/security icons and licence notes.
 
-The live screenshots and measurements were captured from the deployed Render application using the built-in, intentionally insecure demo target. The target was verified and authorised before the bounded LAB scan. The disposable test account was deleted after capture. No third-party production website was scanned.
+## Real-site evidence workflow
 
-The paired secure/insecure fixture evaluation found 20 of 20 planted check IDs, with 0 false negatives and 0 false positives on the secure fixture in that run. This is a controlled fixture result, not a general website accuracy benchmark. The OWASP ZAP Baseline comparison is passive and uses approximate title mapping; it is not an equal-coverage accuracy comparison.
+The manual workflow `.github/workflows/authorized-real-site-evidence.yml` accepts an HTTPS target URL, requires the user to confirm ownership or written permission, rejects built-in demo paths, and runs a bounded Standard-profile assessment. Because this repository is public, it also requires explicit approval to publish the target and evidence as workflow artifacts.
 
-See EVIDENCE_README.md for the exact run, scan score, report hash, metrics and test limitations. See ASSET_SOURCES.md for image/icon licensing and attribution notes.
+The capture uses a 1920 × 1200 CSS viewport at DPR 2 (3840 × 2400 image output). It does not use the built-in secure/insecure fixtures.
+
+A final presentation must be rebuilt after a successful authorised real-site run. The existing draft is not promoted to final by structural validation alone.

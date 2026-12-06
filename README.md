@@ -428,12 +428,11 @@ The **Controlled Demo Evaluation** GitHub Actions workflow runs the scanner agai
 
 ## Thesis presentation package
 
-The editable 18-slide CPS6001 thesis progress presentation and its supporting evidence are stored in [presentations/](presentations/).
+**Current status: DRAFT ONLY — not verified with a real external website.** The current PPTX/PDF contains built-in fixture screenshots and fixture-only metrics. Do not submit it as real-site evidence.
 
-- [PowerPoint deck](presentations/CPS6001_Thesis_Progress_Presentation.pptx)
-- [PDF deck](presentations/CPS6001_Thesis_Progress_Presentation.pdf)
-- [All-slide preview](presentations/presentation_overview.png)
-- [Live Render evidence and test limits](presentations/EVIDENCE_README.md)
-- [Presentation files and build instructions](presentations/README.md)
+- [Presentation draft folder](presentations/)
+- [Verification audit](presentations/VERIFICATION_AUDIT.md)
+- [Historical fixture evidence (not real-site proof)](presentations/EVIDENCE_README.md)
+- [Presentation files and next steps](presentations/README.md)
 
-The deck uses Times New Roman and a 24 pt minimum for authored text. Its application screenshots come from a controlled test of the built-in demo target; see the evidence notes before treating the measured results as general performance claims.
+The final deck will be rebuilt only after an authorised external target has been scanned using the Standard profile and the new high-resolution capture workflow.
