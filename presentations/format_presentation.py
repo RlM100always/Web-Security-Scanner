@@ -203,7 +203,7 @@ def main():
 
         for shape in iter_shapes(slide.shapes):
             if getattr(shape, "has_text_frame", False):
-                style_text_frame(shape.text_frame, title=(shape is title_shape))
+                style_text_frame(shape.text_frame, title=(shape._element is title_shape._element))
             if getattr(shape, "has_table", False):
                 for row in shape.table.rows:
                     for cell in row.cells:
