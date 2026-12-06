@@ -28,7 +28,7 @@ TITLE_REPLACEMENTS = {
     15: "Evaluation measures detection and misses",
     16: "Controlled demo: 20 of 20 checks detected",
     17: "What remains: research analysis",
-    18: "A working platform; research still in progress",
+    18: "A working platform; research continues",
 }
 
 def set_default_run_properties(paragraph) -> None:
@@ -182,11 +182,16 @@ def main():
         "Fixture measurements only · not a live-site benchmark": "Detection 100% · Precision 100% · FN 0",
         "The 289 ms run on slide 12 is a separate application capture.": "The 289 ms app capture on slide 12 is a separate scan.",
     }
+    slide16_shapes = list(iter_shapes(slide16.shapes))
     for old, new in replacements.items():
         if old == new:
             continue
-        changed = any(set_text_in_shape(shape, old, new) for shape in iter_shapes(slide16.shapes))
-        if not changed:
+        changed = any(set_text_in_shape(shape, old, new) for shape in slide16_shapes)
+        already_updated = any(
+            getattr(shape, "has_text_frame", False) and new in shape.text_frame.text
+            for shape in slide16_shapes
+        )
+        if not changed and not already_updated:
             raise RuntimeError(f"Expected slide 16 text not found: {old}")
 
     # Make every slide use the dark background so white text remains readable.
