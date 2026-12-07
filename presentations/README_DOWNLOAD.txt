@@ -1,10 +1,10 @@
 SentinelScope — CPS6001 Thesis Progress Presentation
 
 Files in this folder:
-- CPS6001_Thesis_Progress_Presentation.pptx — editable 18-slide deck.
+- CPS6001_Thesis_Progress_Presentation.pptx — editable 18-slide deck in 16:9 widescreen format (Google Slides ratio).
 - CPS6001_Thesis_Progress_Presentation.pdf — matching 18-page PDF.
 - CPS6001_Thesis_Progress_Speech.docx — speaking script.
-- presentation_overview.png — all-slide preview.
+- presentation_overview.png — all-slide 16:9 preview.
 - preview/ — individual slide images.
 - assets/evidence/ — actual live Render screenshots, scan report, evaluation JSON and ZAP comparison.
 - assets/logos/ — technology/security icons and licence notes.

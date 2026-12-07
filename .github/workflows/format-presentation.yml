@@ -1,4 +1,4 @@
-name: Validate Thesis Progress Presentation
+name: Build and Validate Google Slides-Compatible Presentation
 
 on:
   push:
@@ -8,16 +8,19 @@ on:
       - "presentations/CPS6001_Thesis_Progress_Presentation.pdf"
       - "presentations/presentation-validation.json"
       - "presentations/presentation_overview.png"
+      - "presentations/preview/**"
       - "presentations/validate_presentation.py"
+      - "presentations/resize_presentation_16_9.py"
+      - "presentations/build_live_presentation.py"
       - ".github/workflows/format-presentation.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  validate:
+  format-and-validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -27,21 +30,44 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install presentation validation tools
+      - name: Install presentation tools
         run: |
           python -m pip install --upgrade pip
-          python -m pip install python-pptx pypdf
+          python -m pip install python-pptx pypdf pillow
+          sudo apt-get update
+          sudo apt-get install -y libreoffice poppler-utils
 
-      - name: Validate slide count, 4:3 layout, font sizes and PDF
+      - name: Set the deck to Google Slides 16:9 widescreen
+        run: python presentations/resize_presentation_16_9.py
+
+      - name: Validate slide count, 16:9 layout, fonts, PDF and bounds
         run: python presentations/validate_presentation.py
 
-      - name: Upload validated presentation
+      - name: Commit the resized deck and matching previews
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add presentations/CPS6001_Thesis_Progress_Presentation.pptx
+          git add presentations/CPS6001_Thesis_Progress_Presentation.pdf
+          git add presentations/presentation-validation.json
+          git add presentations/presentation_overview.png
+          git add presentations/format-validation.json
+          git add presentations/preview/
+          if ! git diff --cached --quiet; then
+            git commit -m "Set thesis presentation to Google Slides 16:9 [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "Presentation already matches the 16:9 format."
+          fi
+
+      - name: Upload the 16:9 presentation and previews
         uses: actions/upload-artifact@v4
         with:
-          name: sentinelscope-validated-thesis-presentation
+          name: sentinelscope-google-slides-16-9-presentation
           path: |
             presentations/CPS6001_Thesis_Progress_Presentation.pptx
             presentations/CPS6001_Thesis_Progress_Presentation.pdf
             presentations/presentation_overview.png
             presentations/presentation-validation.json
             presentations/format-validation.json
+            presentations/preview/*.png

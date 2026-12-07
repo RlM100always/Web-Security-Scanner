@@ -16,8 +16,9 @@ OUTPUT = ROOT / "format-validation.json"
 FONT = "Times New Roman"
 MIN_FONT_PT = 24
 EXPECTED_SLIDES = 18
-EXPECTED_WIDTH_IN = 10.0
+EXPECTED_WIDTH_IN = 13.33
 EXPECTED_HEIGHT_IN = 7.5
+EXPECTED_LAYOUT = "16:9 widescreen (original 4:3 composition centred without stretching)"
 
 
 def iter_shapes(shapes):
@@ -40,7 +41,7 @@ def main() -> None:
     if slides != EXPECTED_SLIDES:
         raise RuntimeError(f"Expected {EXPECTED_SLIDES} slides; found {slides}")
     if width_in != EXPECTED_WIDTH_IN or height_in != EXPECTED_HEIGHT_IN:
-        raise RuntimeError(f"Expected 4:3 10 x 7.5 in; found {width_in} x {height_in} in")
+        raise RuntimeError(f"Expected 16:9 13.33 x 7.5 in; found {width_in} x {height_in} in")
 
     text_runs = 0
     picture_shapes = 0
@@ -50,6 +51,10 @@ def main() -> None:
         for shape in iter_shapes(slide.shapes):
             if shape.shape_type == MSO_SHAPE_TYPE.PICTURE:
                 picture_shapes += 1
+            if (shape.left < 0 or shape.top < 0 or
+                    shape.left + shape.width > prs.slide_width or
+                    shape.top + shape.height > prs.slide_height):
+                errors.append(f"Slide {slide_number}: shape '{shape.name}' is outside the slide bounds")
             if not getattr(shape, "has_text_frame", False):
                 continue
             for paragraph in shape.text_frame.paragraphs:
@@ -78,14 +83,19 @@ def main() -> None:
         errors.append("presentation-validation.json does not confirm Times New Roman")
     if manifest.get("minimum_font_pt") != MIN_FONT_PT:
         errors.append("presentation-validation.json does not confirm a 24 pt minimum")
+    if manifest.get("layout") != EXPECTED_LAYOUT:
+        errors.append("presentation-validation.json does not confirm the 16:9 widescreen layout")
 
-    try:
-        from pypdf import PdfReader
-        pdf_pages = len(PdfReader(str(PDF)).pages)
-        if pdf_pages != EXPECTED_SLIDES:
-            errors.append(f"PDF has {pdf_pages} pages; expected {EXPECTED_SLIDES}")
-    except ImportError:
-        pdf_pages = None
+    from pypdf import PdfReader
+    reader = PdfReader(str(PDF))
+    pdf_pages = len(reader.pages)
+    if pdf_pages != EXPECTED_SLIDES:
+        errors.append(f"PDF has {pdf_pages} pages; expected {EXPECTED_SLIDES}")
+    if pdf_pages:
+        page = reader.pages[0]
+        pdf_ratio = float(page.mediabox.width) / float(page.mediabox.height)
+        if abs(pdf_ratio - (16 / 9)) > 0.002:
+            errors.append(f"PDF page ratio is {pdf_ratio:.4f}; expected 16:9")
 
     report = {
         "status": "passed" if not errors else "failed",
@@ -93,6 +103,7 @@ def main() -> None:
         "pdf_pages": pdf_pages,
         "width_in": width_in,
         "height_in": height_in,
+        "aspect_ratio": round(prs.slide_width / prs.slide_height, 4),
         "font": FONT,
         "minimum_font_pt": MIN_FONT_PT,
         "text_runs_checked": text_runs,
@@ -101,7 +112,7 @@ def main() -> None:
         "overview_bytes": OVERVIEW.stat().st_size,
         "errors": errors,
     }
-    OUTPUT.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    OUTPUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
 
     if errors:

@@ -321,6 +321,17 @@ def main():
                         if run.font.color.rgb is None:
                             run.font.color.rgb = TEXT
 
+    # Export the existing 4:3 composition on a Google Slides-compatible 16:9 canvas.
+    # Keep object sizes unchanged and centre them to avoid stretching text, circles or screenshots.
+    target_width = Inches(13.3333333333)
+    target_height = Inches(7.5)
+    horizontal_offset = int((target_width - prs.slide_width) / 2)
+    for slide in prs.slides:
+        for shape in slide.shapes:
+            shape.left = shape.left + horizontal_offset
+    prs.slide_width = target_width
+    prs.slide_height = target_height
+
     pptx_path = outdir/'CPS6001_Thesis_Progress_Presentation.pptx'
     prs.save(pptx_path)
     pdf_dir = outdir/'_pdf_tmp'; pdf_dir.mkdir(exist_ok=True)
@@ -334,6 +345,7 @@ def main():
 
     check = Presentation(pptx_path)
     report={'slides':len(check.slides),'width_in':check.slide_width/914400,'height_in':check.slide_height/914400,
+            'layout':'16:9 widescreen (original 4:3 composition centred without stretching)',
             'font':FONT,'minimum_font_pt':24,'text_runs':0,'picture_shapes':0}
     if len(check.slides)!=18: raise RuntimeError(f"Expected 18 slides, got {len(check.slides)}")
     for i,slide in enumerate(check.slides,1):
