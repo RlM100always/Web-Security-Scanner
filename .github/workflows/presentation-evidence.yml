@@ -24,7 +24,7 @@ jobs:
       PUBLIC_APP_URL: https://sentinelscope-web-security-scanner.onrender.com
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -188,7 +188,7 @@ jobs:
       actions: read
     steps:
       - name: Check out the evidence branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
