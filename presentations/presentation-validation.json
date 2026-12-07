@@ -1,7 +1,8 @@
 {
   "slides": 18,
-  "width_in": 10.0,
+  "width_in": 13.333,
   "height_in": 7.5,
+  "layout": "16:9 widescreen (original 4:3 composition centred without stretching)",
   "font": "Times New Roman",
   "minimum_font_pt": 24,
   "text_runs": 197,
