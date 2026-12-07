@@ -89,7 +89,7 @@ jobs:
           cp zap-secure.exit zap-insecure.exit presentation-evidence/
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
