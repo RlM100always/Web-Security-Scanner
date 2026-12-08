@@ -85,8 +85,7 @@ SLIDES = [
             "within the allowed scope, and the scanner runs its selected checks. The results "
             "are saved so they can be reviewed later. SQLite is used for data storage, while "
             "the reporting layer can produce PDF, HTML and JSON output. The worker carries out "
-            "the checks and stores the results; this separates the scan process from the user's "
-            "browser session."
+            "the checks and stores the results, which can then be reviewed later."
         ),
         "cue": "Trace the process from UI through Results, then point to storage and report output."
     },
