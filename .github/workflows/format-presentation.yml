@@ -62,7 +62,7 @@ jobs:
           fi
 
       - name: Upload the reflowed presentation and previews
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sentinelscope-reflowed-16-9-presentation
           path: |
