@@ -1,0 +1,50 @@
+name: Build slide-aligned thesis progress speech
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-aligned-speech.yml"
+      - "presentations/build_aligned_speech.py"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install document tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install python-docx
+          sudo apt-get update
+          sudo apt-get install -y libreoffice
+      - name: Build and validate the 18-slide speech
+        run: python presentations/build_aligned_speech.py
+      - name: Commit revised speech files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add presentations/CPS6001_Thesis_Progress_Speech.docx
+          git add presentations/CPS6001_Thesis_Progress_Speech.pdf
+          git add presentations/SPEECH_VALIDATION.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Rewrite thesis progress speech to match all 18 slides [skip ci]"
+            git push origin HEAD:main
+          fi
+      - name: Upload revised speech files
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-scope-slide-aligned-speech
+          path: |
+            presentations/CPS6001_Thesis_Progress_Speech.docx
+            presentations/CPS6001_Thesis_Progress_Speech.pdf
+            presentations/SPEECH_VALIDATION.json
