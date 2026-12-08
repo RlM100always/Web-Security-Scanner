@@ -15,7 +15,7 @@ Files in this folder:
 - ASSET_SOURCES.md — icon and screenshot sources.
 
 Formatting validation:
-18 slides; 4:3; Times New Roman throughout; 24 pt minimum authored text.
+18 slides; 16:9 widescreen; Times New Roman throughout; 28 pt minimum authored text; text-box overlap check passed.
 
 Evidence note:
 Screenshots and measured values come from a controlled test using the built-in demo target. No third-party production website was scanned. The fixture evaluation is not a general production-site benchmark. Read EVIDENCE_README.md before quoting its results.

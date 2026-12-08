@@ -1,4 +1,4 @@
-name: Build and Validate Google Slides-Compatible Presentation
+name: Reflow and Validate Google Slides-Compatible Presentation
 
 on:
   push:
@@ -10,6 +10,7 @@ on:
       - "presentations/presentation_overview.png"
       - "presentations/preview/**"
       - "presentations/validate_presentation.py"
+      - "presentations/reflow_presentation_16_9.py"
       - "presentations/resize_presentation_16_9.py"
       - "presentations/build_live_presentation.py"
       - ".github/workflows/format-presentation.yml"
@@ -37,16 +38,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libreoffice poppler-utils
 
-      - name: Set the deck to Google Slides 16:9 widescreen
-        run: python presentations/resize_presentation_16_9.py
+      - name: Reflow all 18 slides to 16:9 and raise minimum text size
+        run: python presentations/reflow_presentation_16_9.py
 
-      - name: Validate slide count, 16:9 layout, fonts, PDF and bounds
+      - name: Validate layout, text size, overlaps and PDF
         run: python presentations/validate_presentation.py
 
-      - name: Commit the resized deck and matching previews
+      - name: Commit the reflowed deck and matching previews
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+RlM100always@users.noreply.github.com"
           git add presentations/CPS6001_Thesis_Progress_Presentation.pptx
           git add presentations/CPS6001_Thesis_Progress_Presentation.pdf
           git add presentations/presentation-validation.json
@@ -54,16 +55,16 @@ jobs:
           git add presentations/format-validation.json
           git add presentations/preview/
           if ! git diff --cached --quiet; then
-            git commit -m "Set thesis presentation to Google Slides 16:9 [skip ci]"
+            git commit -m "Reflow thesis presentation for widescreen and larger text [skip ci]"
             git push origin HEAD:main
           else
-            echo "Presentation already matches the 16:9 format."
+            echo "Presentation already matches the full-width 16:9 layout."
           fi
 
-      - name: Upload the 16:9 presentation and previews
+      - name: Upload the reflowed presentation and previews
         uses: actions/upload-artifact@v4
         with:
-          name: sentinelscope-google-slides-16-9-presentation
+          name: sentinelscope-reflowed-16-9-presentation
           path: |
             presentations/CPS6001_Thesis_Progress_Presentation.pptx
             presentations/CPS6001_Thesis_Progress_Presentation.pdf

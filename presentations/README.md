@@ -2,7 +2,7 @@
 
 ## Main deliverables
 
-- CPS6001_Thesis_Progress_Presentation.pptx — editable 18-slide PowerPoint, 16:9 widescreen layout. The original 4:3 composition is centred without stretching.
+- CPS6001_Thesis_Progress_Presentation.pptx — editable 18-slide PowerPoint, fully reflowed to 16:9 widescreen. Content uses the full slide width with no stretching.
 - CPS6001_Thesis_Progress_Presentation.pdf — matching 18-page PDF export.
 - CPS6001_Thesis_Progress_Speech.docx — speaking script.
 - presentation_overview.png — all-slide overview.
@@ -11,7 +11,8 @@
 ## Supporting files
 
 - build_live_presentation.py — reproducible live-evidence presentation builder.
-- validate_presentation.py — read-only validation for slide count, 16:9 layout, Times New Roman, minimum font size and PDF page count.
+- reflow_presentation_16_9.py — arranges all 18 slides for widescreen, fixes arrow labels and exports matching PDF/previews.
+- validate_presentation.py — read-only validation for slide count, full-width 16:9 layout, text-box overlaps, Times New Roman, 28 pt minimum text and PDF page count.
 - presentation-validation.json — builder validation summary.
 - EVIDENCE_README.md — live test run, measurements, screenshots and limitations.
 - ASSET_SOURCES.md — technology icon and image sources.
@@ -21,9 +22,9 @@
 
 ## Formatting checks
 
-The final deck contains 18 slides in 16:9 widescreen format (13.333 × 7.5 in). The original 4:3 composition is centred to preserve shape and image proportions. All authored text runs use Times New Roman. The smallest authored text is 24 pt. The validation report records the slide count, page size, font, minimum font size, text runs and picture shapes.
+The final deck contains 18 slides in 16:9 widescreen format (13.333 × 7.5 in). Cards, diagrams, screenshots and captions are repositioned across the full slide width. All authored text runs use Times New Roman, with a 28 pt minimum. The validation report records the slide count, page size, font, minimum font size, text runs and picture shapes.
 
-The deck uses short bullet points, simple language, coloured title bands, native PowerPoint shapes and diagrams, and relevant technology/security icons. The formatting workflow preserves the original slide content and checks the widescreen page size, text, images and matching PDF.
+The deck uses short bullet points, simple language, coloured title bands, native PowerPoint shapes and diagrams, and relevant technology/security icons. The workflow checks slide bounds, text-box overlap, font size, slide count, screenshot placement and the matching 16:9 PDF.
 
 ## Evidence and limits
 
