@@ -284,7 +284,7 @@ def render_previews(slide_count: int) -> None:
             with Image.open(source) as opened:
                 page=opened.convert("RGB")
             page.save(PREVIEW/f"slide-{number:02d}.png",optimize=True)
-            thumbs.append((number,ImageOps.contain(page,(460,259),Image.Resampling.LANCZOS).copy())
+            thumbs.append((number,ImageOps.contain(page,(460,259),Image.Resampling.LANCZOS).copy()))
     cols=3; rows=(len(thumbs)+cols-1)//cols
     cw,ch=480,292; margin,gap=20,12
     sheet=Image.new("RGB",(margin*2+cols*cw+gap*(cols-1),margin*2+rows*ch+gap*(rows-1)),"#eef2f7")
