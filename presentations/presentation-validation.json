@@ -2,9 +2,9 @@
   "slides": 18,
   "width_in": 13.333,
   "height_in": 7.5,
-  "layout": "16:9 widescreen (original 4:3 composition centred without stretching)",
+  "layout": "16:9 widescreen with full-width content reflow and 28 pt minimum text",
   "font": "Times New Roman",
-  "minimum_font_pt": 24,
+  "minimum_font_pt": 28,
   "text_runs": 197,
   "picture_shapes": 13
 }

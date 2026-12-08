@@ -6,10 +6,9 @@
   "height_in": 7.5,
   "aspect_ratio": 1.7778,
   "font": "Times New Roman",
-  "minimum_font_pt": 24,
+  "minimum_font_pt": 28,
   "text_runs_checked": 197,
   "picture_shapes": 13,
-  "pdf_bytes": 1028321,
-  "overview_bytes": 729592,
+  "text_box_overlap_errors": 0,
   "errors": []
 }
