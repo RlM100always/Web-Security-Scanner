@@ -1,0 +1,168 @@
+{
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Web Security Scanner",
+      "start": "00:00",
+      "end": "00:21",
+      "speech": "Hello, I am Amir Hamja Rifat. Today I will present the progress of my individual project, SentinelScope, a web security scanner. I will explain the problem, the design, the evidence from the working application and the next steps for evaluation."
+    },
+    {
+      "slide": 2,
+      "title": "Project Overview",
+      "start": "00:21",
+      "end": "00:50",
+      "speech": "The project has four main implementation objectives: scan authorised websites, implement at least ten non-destructive checks, keep evidence and remediation advice, and export reports. For evaluation, I built two demo sites. The proposal targets at least ninety percent detection and at most one false positive on the secure fixture, with a comparison against ZAP."
+    },
+    {
+      "slide": 3,
+      "title": "Problem and Need",
+      "start": "00:50",
+      "end": "01:18",
+      "speech": "Web applications may expose sensitive information or use weak security settings. Different tools can report different findings, and raw technical alerts may be difficult to interpret. Without a clear record of responsibility and follow-up, problems can remain unresolved. My proposed response is a single workflow where findings, supporting evidence and remediation can be reviewed over time."
+    },
+    {
+      "slide": 4,
+      "title": "Aim and Research Questions",
+      "start": "01:18",
+      "end": "01:44",
+      "speech": "My aim is to build and evaluate an authorised web security scanner. The first question concerns detection: can the tool recognise known weaknesses in a controlled environment? The second concerns interpretation: which results still require human review? A tool can detect a signal without proving that a real vulnerability is exploitable."
+    },
+    {
+      "slide": 5,
+      "title": "Research and Existing Approaches",
+      "start": "01:44",
+      "end": "02:22",
+      "speech": "Research by Doupé, Cova and Vigna, and by Bau and colleagues, shows the value and limitations of black-box web vulnerability scanners. In particular, coverage and complex application behaviour make automated detection difficult. OWASP testing and verification guidance informs the check catalogue. ZAP Baseline provides a useful passive comparator. This is why I use controlled ground truth and retain explainable findings instead of claiming that automation can replace a security analyst."
+    },
+    {
+      "slide": 6,
+      "title": "How the System Works",
+      "start": "02:22",
+      "end": "02:52",
+      "speech": "The interface sends a scan request to the Flask API. The system checks the target and scope before placing work in a queue. A separate worker crawls permitted pages, runs selected checks and normalises findings. SQLite keeps scan data and the queue, while the reporting layer creates PDF, HTML and JSON. Separating these parts helps with testing and maintenance."
+    },
+    {
+      "slide": 7,
+      "title": "Tools Used to Build It",
+      "start": "02:52",
+      "end": "03:19",
+      "speech": "Python and Flask support the scanner logic and API, React provides a responsive interface, and SQLite simplifies the prototype database. Render hosts the working demo and GitHub Actions supports reproducible tests. OWASP and NCSC guidance help define appropriate checks. Standards references are used to explain findings, not to claim formal certification."
+    },
+    {
+      "slide": 8,
+      "title": "What the Scanner Checks",
+      "start": "03:19",
+      "end": "03:40",
+      "speech": "The current scope includes TLS, headers, cookies, forms, cross-origin resource sharing and information disclosure. Each result may include severity, evidence and a suggested fix. Configuration checks are useful for initial review, but this scope cannot cover all possible vulnerabilities."
+    },
+    {
+      "slide": 9,
+      "title": "Test Design",
+      "start": "03:40",
+      "end": "04:16",
+      "speech": "For a repeatable evaluation, I use a secure fixture and an intentionally insecure fixture. Both contain three pages and use the same LAB profile. The insecure fixture contains twenty known check IDs, while the secure fixture helps measure unexpected alerts. I record true positives, missed checks, false positives and scan duration. Detection is true positives divided by expected positives; precision is true positives divided by all reported positives under this evaluation definition."
+    },
+    {
+      "slide": 10,
+      "title": "Ethics and Test Boundaries",
+      "start": "04:16",
+      "end": "04:49",
+      "speech": "Security testing requires explicit permission. The scanner verifies LAB targets, restricts crawling to the same origin and limits pages and depth. The tests use built-in demo sites without real customer information, and destructive actions are excluded. This reduces harm and supports professional responsibility. Any wider testing would need written authorisation, appropriate handling of evidence and compliance with university ethics requirements."
+    },
+    {
+      "slide": 11,
+      "title": "Issue Workflow",
+      "start": "04:49",
+      "end": "05:08",
+      "speech": "The system records findings so they can be assigned, fixed and checked again. The issue history allows a user to track progress beyond one scan. This is intended to support remediation rather than simply producing a list of alerts."
+    },
+    {
+      "slide": 12,
+      "title": "Live Render: Completed Scan",
+      "start": "05:08",
+      "end": "05:35",
+      "speech": "This screenshot shows the deployed Render application, not a mock-up. The authorised insecure demo completed a LAB scan covering three pages and three assets. The recorded scan took nine hundred and sixty milliseconds. This proves that the scan queue, worker and storage worked together in this particular live run."
+    },
+    {
+      "slide": 13,
+      "title": "Live Render: Finding Evidence",
+      "start": "05:35",
+      "end": "06:04",
+      "speech": "Here is an example of a high-severity finding: database error disclosure. The tool records an error signature and suggests using parameterised queries and generic client-facing errors. The demo returns a simulated SQLite diagnostic, so the finding demonstrates error disclosure rather than proving SQL injection. This distinction is important when interpreting automated results."
+    },
+    {
+      "slide": 14,
+      "title": "Live Render: Issue Inbox",
+      "start": "06:04",
+      "end": "06:25",
+      "speech": "The issue inbox shows forty-four active issues from the captured workspace, with severity, state, owner and due-date fields. These are operational issue records, not forty-four separate planted check IDs. This view supports prioritisation and accountability after scanning."
+    },
+    {
+      "slide": 15,
+      "title": "Live Render: Asset Inventory",
+      "start": "06:25",
+      "end": "06:43",
+      "speech": "The asset inventory records three HTML pages, their HTTP response status, depth and response time. This gives a visible record of the pages that the crawler reached and helps explain the actual coverage of the assessment."
+    },
+    {
+      "slide": 16,
+      "title": "Live Render: Exposure Map",
+      "start": "06:43",
+      "end": "07:00",
+      "speech": "The exposure map connects the project target, discovered assets and active issues. This gives a user a higher-level view of where findings are located and how they relate to the authorised assessment scope."
+    },
+    {
+      "slide": 17,
+      "title": "Live Render: Report Centre",
+      "start": "07:00",
+      "end": "07:24",
+      "speech": "The report centre shows a completed report and recorded PDF and JSON exports. The PDF is approximately forty kilobytes, and the export ledger records a SHA-256 hash. This supports traceability of the generated report, although the hash alone does not establish the accuracy of the findings."
+    },
+    {
+      "slide": 18,
+      "title": "Controlled Evaluation Results",
+      "start": "07:24",
+      "end": "08:02",
+      "speech": "In the controlled fixture comparison, all twenty planted check IDs were detected, with zero missed checks and zero false positives on the secure fixture. That gives one hundred percent detection and precision under the stated test definition. The scans took about three point three five and three point three eight seconds. These results meet the proposal targets for this run, but the dataset is small and was designed around known checks. They do not establish accuracy on arbitrary websites."
+    },
+    {
+      "slide": 19,
+      "title": "ZAP Cross-check and Limitations",
+      "start": "08:02",
+      "end": "08:40",
+      "speech": "The passive ZAP comparison on the insecure fixture found nine mapped overlaps, eleven scanner-only check IDs and nine ZAP-only alerts. The secure fixture also produced four ZAP-only alerts. These figures are not directly comparable accuracy measures because the tools have different coverage and the title mapping is approximate. Manual review is required. Business logic, complex authorisation and authenticated journeys remain gaps. A token-like form field, for instance, does not prove server-side validation."
+    },
+    {
+      "slide": 20,
+      "title": "Next Steps and Project Plan",
+      "start": "08:40",
+      "end": "09:13",
+      "speech": "My next stage is to repeat the controlled runs and manually review the unmatched ZAP alerts. Then I will test larger authorised fixtures, including cases that are different from the original demo, and investigate coverage and false alarms. Finally, I will address confirmed problems, re-test and write up the results and limitations. I will keep the policy and evidence consistent to make the comparisons meaningful."
+    },
+    {
+      "slide": 21,
+      "title": "Conclusion",
+      "start": "09:13",
+      "end": "09:36",
+      "speech": "The project has reached a working prototype with live scanning, persistent issues and report generation. The initial controlled results are encouraging within their limited scope. The expected contribution is an explainable, authorised scanner that helps users track remediation. Broader testing and manual review are still required before drawing stronger conclusions."
+    },
+    {
+      "slide": 22,
+      "title": "References and Evidence",
+      "start": "09:36",
+      "end": "09:50",
+      "speech": "The academic studies, OWASP and NCSC guidance, and the repository evidence support the work presented here. Thank you for listening."
+    }
+  ],
+  "references": [
+    "Doupé, A., Cova, M. and Vigna, G. (2010). Why Johnny Can’t Pentest: An Analysis of Black-box Web Vulnerability Scanners. https://seclab.cs.ucsb.edu/publications/doup%C3%A92010why_johnny/",
+    "Bau, J., Bursztein, E., Gupta, D. and Mitchell, J. (2010). State of the Art: Automated Black-Box Web Application Vulnerability Testing. https://elie.net/publication/state-of-the-art-automated-black-box-web-application-vulnerability-testing",
+    "OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/",
+    "OWASP ASVS: https://owasp.org/www-project-application-security-verification-standard/",
+    "NCSC Web Check: https://www.ncsc.gov.uk/sites/default/files/pdfs/publication/web-check.pdf",
+    "ZAP Baseline: https://www.zaproxy.org/docs/docker/baseline-scan/",
+    "Project evidence: https://github.com/RlM100always/Web-Security-Scanner/blob/main/presentations/EVIDENCE_README.md",
+    "Capture run: https://github.com/RlM100always/Web-Security-Scanner/actions/runs/47679397109"
+  ]
+}

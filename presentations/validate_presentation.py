@@ -16,7 +16,7 @@ OUTPUT = ROOT / "format-validation.json"
 
 FONT = "Times New Roman"
 MIN_FONT_PT = 28
-EXPECTED_SLIDES = 18
+EXPECTED_SLIDES = 22
 EXPECTED_WIDTH_IN = 13.33
 EXPECTED_HEIGHT_IN = 7.5
 EXPECTED_LAYOUT = "16:9 widescreen with full-width content reflow and 28 pt minimum text"
