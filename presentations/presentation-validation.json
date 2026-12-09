@@ -1,10 +1,9 @@
 {
-  "slides": 18,
-  "width_in": 13.333,
-  "height_in": 7.5,
-  "layout": "16:9 widescreen with full-width content reflow and 28 pt minimum text",
+  "slides": 22,
   "font": "Times New Roman",
   "minimum_font_pt": 28,
-  "text_runs": 197,
-  "picture_shapes": 13
+  "layout": "16:9 widescreen with full-width content reflow and 28 pt minimum text",
+  "original_pictures_preserved": 13,
+  "notes": 22,
+  "source_blob": "ce8100a9e452f56681ed12143bac92cc7737595a"
 }

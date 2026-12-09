@@ -1,13 +1,13 @@
 {
   "status": "passed",
-  "slides": 18,
-  "pdf_pages": 18,
+  "slides": 22,
+  "pdf_pages": 22,
   "width_in": 13.33,
   "height_in": 7.5,
   "aspect_ratio": 1.7778,
   "font": "Times New Roman",
   "minimum_font_pt": 28,
-  "text_runs_checked": 197,
+  "text_runs_checked": 242,
   "picture_shapes": 13,
   "text_box_overlap_errors": 0,
   "errors": []

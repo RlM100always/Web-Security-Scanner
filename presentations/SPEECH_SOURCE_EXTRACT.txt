@@ -1,319 +1,75 @@
-POWERPOINT SOURCE
-Slides: 18
-Page size: 13.33 x 7.50 inches
+SLIDE 01 | Web Security Scanner | 00:00–00:21
+Hello, I am Amir Hamja Rifat. Today I will present the progress of my individual project, SentinelScope, a web security scanner. I will explain the problem, the design, the evidence from the working application and the next steps for evaluation.
 
-==============================================================================
-SLIDE 1
-==============================================================================
-[TextBox 2 | x=0.95, y=0.58] CPS6001 • THESIS PROGRESS
-[TextBox 5 | x=2.85, y=1.88] SentinelScope
-[TextBox 4 | x=1.37, y=2.39] SS
-[TextBox 6 | x=2.87, y=2.60] Web Security Scanner
-[TextBox 7 | x=2.87, y=3.30] CPS6001 Thesis Progress Presentation
-[TextBox 9 | x=1.02, y=4.62] Safe testing
-[TextBox 12 | x=5.01, y=4.62] Real evidence
-[TextBox 15 | x=9.00, y=4.62] Clear reports
-[TextBox 10 | x=1.02, y=5.24] • Authorised targets
-[TextBox 13 | x=5.01, y=5.24] • Live Render scan
-[TextBox 16 | x=9.00, y=5.24] • PDF and JSON
-[TextBox 17 | x=0.80, y=6.52] Live Render and GitHub Actions evidence • 6 December 2026
+SLIDE 02 | Project Overview | 00:21–00:50
+The project has four main implementation objectives: scan authorised websites, implement at least ten non-destructive checks, keep evidence and remediation advice, and export reports. For evaluation, I built two demo sites. The proposal targets at least ninety percent detection and at most one false positive on the secure fixture, with a comparison against ZAP.
 
-==============================================================================
-SLIDE 2
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Project Overview
-[TextBox 4 | x=12.35, y=0.34] 2
-[TextBox 6 | x=1.05, y=1.64] What it does
-[TextBox 9 | x=7.08, y=1.64] What it records
-[TextBox 7 | x=1.05, y=2.34] • Scans approved sites • Checks common risks • Saves proof • Builds reports
-[TextBox 10 | x=7.08, y=2.34] • Pages and assets • Risk level and proof • Fix tips • Issue history
-[TextBox 12 | x=0.90, y=5.66] Choose target
-[TextBox 14 | x=3.88, y=5.66] Run scan
-[TextBox 16 | x=6.86, y=5.66] Review issues
-[TextBox 18 | x=9.84, y=5.66] Export report
+SLIDE 03 | Problem and Need | 00:50–01:18
+Web applications may expose sensitive information or use weak security settings. Different tools can report different findings, and raw technical alerts may be difficult to interpret. Without a clear record of responsibility and follow-up, problems can remain unresolved. My proposed response is a single workflow where findings, supporting evidence and remediation can be reviewed over time.
 
-==============================================================================
-SLIDE 3
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Problem and Need
-[TextBox 4 | x=12.35, y=0.34] 3
-[TextBox 6 | x=1.02, y=1.73] Many checks
-[TextBox 9 | x=5.01, y=1.73] Hard to read
-[TextBox 12 | x=9.00, y=1.73] Weak follow-up
-[TextBox 7 | x=1.02, y=2.40] • Many tools • Mixed results
-[TextBox 10 | x=5.01, y=2.40] • Raw results • Hard to read
-[TextBox 13 | x=9.00, y=2.40] • No clear owner • No follow-up
-[TextBox 15 | x=1.05, y=4.72] Project response
-[TextBox 16 | x=1.05, y=5.38] • One place for scans, proof and issue follow-up.
+SLIDE 04 | Aim and Research Questions | 01:18–01:44
+My aim is to build and evaluate an authorised web security scanner. The first question concerns detection: can the tool recognise known weaknesses in a controlled environment? The second concerns interpretation: which results still require human review? A tool can detect a signal without proving that a real vulnerability is exploitable.
 
-==============================================================================
-SLIDE 4
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Aim and Research Questions
-[TextBox 4 | x=12.35, y=0.34] 4
-[TextBox 6 | x=1.05, y=1.58] Aim
-[TextBox 7 | x=1.05, y=2.15] • Build and test a simple web security scanner.
-[TextBox 9 | x=1.05, y=3.22] Question 1
-[TextBox 12 | x=7.08, y=3.22] Question 2
-[TextBox 10 | x=1.05, y=3.92] • How well does it find • known test weaknesses?
-[TextBox 13 | x=7.08, y=3.92] • Which checks can run • without human review?
+SLIDE 05 | Research and Existing Approaches | 01:44–02:22
+Research by Doupé, Cova and Vigna, and by Bau and colleagues, shows the value and limitations of black-box web vulnerability scanners. In particular, coverage and complex application behaviour make automated detection difficult. OWASP testing and verification guidance informs the check catalogue. ZAP Baseline provides a useful passive comparator. This is why I use controlled ground truth and retain explainable findings instead of claiming that automation can replace a security analyst.
 
-==============================================================================
-SLIDE 5
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] How the System Works
-[TextBox 4 | x=12.35, y=0.34] 5
-[TextBox 6 | x=0.82, y=1.65] UI
-[TextBox 8 | x=2.87, y=1.65] API
-[TextBox 10 | x=4.92, y=1.65] Scope
-[TextBox 12 | x=6.97, y=1.65] Crawl
-[TextBox 14 | x=9.02, y=1.65] Checks
-[TextBox 16 | x=11.07, y=1.65] Results
-[TextBox 18 | x=1.05, y=3.52] Data storage
-[TextBox 21 | x=7.08, y=3.52] Report output
-[TextBox 19 | x=1.05, y=4.20] • SQLite
-[TextBox 22 | x=7.08, y=4.20] • PDF • HTML • JSON
-[TextBox 23 | x=0.80, y=5.55] The worker runs the checks and saves the results for later review.
+SLIDE 06 | How the System Works | 02:22–02:52
+The interface sends a scan request to the Flask API. The system checks the target and scope before placing work in a queue. A separate worker crawls permitted pages, runs selected checks and normalises findings. SQLite keeps scan data and the queue, while the reporting layer creates PDF, HTML and JSON. Separating these parts helps with testing and maintenance.
 
-==============================================================================
-SLIDE 6
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Tools Used to Build It
-[TextBox 4 | x=12.35, y=0.34] 6
-[IMAGE] Picture 6 | x=1.17, y=1.78, w=1.08, h=1.08
-[IMAGE] Picture 9 | x=3.15, y=1.78, w=1.08, h=1.08
-[IMAGE] Picture 12 | x=5.13, y=1.78, w=1.08, h=1.08
-[IMAGE] Picture 15 | x=7.11, y=1.78, w=1.08, h=1.08
-[IMAGE] Picture 18 | x=9.09, y=1.78, w=1.08, h=1.08
-[IMAGE] Picture 21 | x=11.07, y=1.78, w=1.08, h=1.08
-[TextBox 7 | x=0.91, y=3.02] Python
-[TextBox 10 | x=2.89, y=3.02] Flask
-[TextBox 13 | x=4.87, y=3.02] React
-[TextBox 16 | x=6.85, y=3.02] SQLite
-[TextBox 19 | x=8.83, y=3.02] Render
-[TextBox 22 | x=10.81, y=3.02] GitHub Actions
-[IMAGE] Picture 24 | x=1.75, y=4.48, w=1.10, h=1.10
-[TextBox 26 | x=4.05, y=4.62] WSTG and ASVS links explain checks. They do not mean certification.
-[TextBox 25 | x=1.00, y=5.62] OWASP refs
-[TextBox 27 | x=0.80, y=6.42] Technology marks: Simple Icons • CC0 1.0 • trademarks belong to their owners
+SLIDE 07 | Tools Used to Build It | 02:52–03:19
+Python and Flask support the scanner logic and API, React provides a responsive interface, and SQLite simplifies the prototype database. Render hosts the working demo and GitHub Actions supports reproducible tests. OWASP and NCSC guidance help define appropriate checks. Standards references are used to explain findings, not to claim formal certification.
 
-==============================================================================
-SLIDE 7
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] What the Scanner Checks
-[TextBox 4 | x=12.35, y=0.34] 7
-[TextBox 6 | x=1.45, y=2.20] TLS
-[TextBox 8 | x=5.82, y=2.20] Headers
-[TextBox 10 | x=10.18, y=2.20] Cookies
-[TextBox 12 | x=1.45, y=4.60] Forms
-[TextBox 14 | x=5.82, y=4.60] CORS
-[TextBox 16 | x=10.18, y=4.60] Info leaks
-[TextBox 17 | x=0.80, y=6.42] Each result can show severity, evidence and a suggested fix.
+SLIDE 08 | What the Scanner Checks | 03:19–03:40
+The current scope includes TLS, headers, cookies, forms, cross-origin resource sharing and information disclosure. Each result may include severity, evidence and a suggested fix. Configuration checks are useful for initial review, but this scope cannot cover all possible vulnerabilities.
 
-==============================================================================
-SLIDE 8
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Test Design
-[TextBox 4 | x=12.35, y=0.34] 8
-[TextBox 6 | x=1.05, y=1.64] Secure demo site
-[TextBox 9 | x=7.08, y=1.64] Insecure demo site
-[TextBox 7 | x=1.05, y=2.34] • Expected to stay clean • Checks false alarms
-[TextBox 10 | x=7.08, y=2.34] • Has 20 planted checks • Checks true detection
-[TextBox 12 | x=1.32, y=4.90] Same scan
-[TextBox 14 | x=5.11, y=4.90] Same profile
-[TextBox 16 | x=8.90, y=4.90] Compare
-[TextBox 17 | x=0.80, y=6.12] Both are built-in test pages. No real user data or live third-party site is used.
+SLIDE 09 | Test Design | 03:40–04:16
+For a repeatable evaluation, I use a secure fixture and an intentionally insecure fixture. Both contain three pages and use the same LAB profile. The insecure fixture contains twenty known check IDs, while the secure fixture helps measure unexpected alerts. I record true positives, missed checks, false positives and scan duration. Detection is true positives divided by expected positives; precision is true positives divided by all reported positives under this evaluation definition.
 
-==============================================================================
-SLIDE 9
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Safety and Test Boundaries
-[TextBox 4 | x=12.35, y=0.34] 9
-[TextBox 8 | x=4.98, y=1.68] Safety rules
-[TextBox 9 | x=4.98, y=2.38] • Permission first • Verify the target • Same-origin crawl • Limit pages and depth • No destructive actions • Lab checks on demo sites
-[TextBox 6 | x=1.32, y=2.90] SAFE SCANS
+SLIDE 10 | Ethics and Test Boundaries | 04:16–04:49
+Security testing requires explicit permission. The scanner verifies LAB targets, restricts crawling to the same origin and limits pages and depth. The tests use built-in demo sites without real customer information, and destructive actions are excluded. This reduces harm and supports professional responsibility. Any wider testing would need written authorisation, appropriate handling of evidence and compliance with university ethics requirements.
 
-==============================================================================
-SLIDE 10
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Issue Workflow
-[TextBox 4 | x=12.35, y=0.34] 10
-[TextBox 6 | x=0.86, y=1.92] Detect
-[TextBox 8 | x=3.26, y=1.92] Save
-[TextBox 10 | x=5.66, y=1.92] Assign
-[TextBox 12 | x=8.06, y=1.92] Fix
-[TextBox 14 | x=10.46, y=1.92] Re-scan
-[TextBox 16 | x=1.05, y=4.18] Why it matters
-[TextBox 17 | x=1.05, y=4.88] • Proof and status stay after the scan ends.
+SLIDE 11 | Issue Workflow | 04:49–05:08
+The system records findings so they can be assigned, fixed and checked again. The issue history allows a user to track progress beyond one scan. This is intended to support remediation rather than simply producing a list of alerts.
 
-==============================================================================
-SLIDE 11
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Live Render: Completed Scan
-[TextBox 4 | x=12.35, y=0.34] 11
-[IMAGE] Picture 6 | x=0.82, y=1.49, w=8.28, h=3.01
-[TextBox 8 | x=9.60, y=1.51] DONE
-[TextBox 9 | x=9.60, y=1.96] Status
-[TextBox 11 | x=9.60, y=2.67] LAB
-[TextBox 12 | x=9.60, y=3.12] Profile
-[TextBox 14 | x=9.60, y=3.83] 3
-[TextBox 15 | x=9.60, y=4.28] Pages
-[TextBox 19 | x=0.95, y=4.68] A real scan was queued, completed and stored in the Render workspace.
-[TextBox 17 | x=9.60, y=4.99] 3
-[TextBox 18 | x=9.60, y=5.44] Assets
+SLIDE 12 | Live Render: Completed Scan | 05:08–05:35
+This screenshot shows the deployed Render application, not a mock-up. The authorised insecure demo completed a LAB scan covering three pages and three assets. The recorded scan took nine hundred and sixty milliseconds. This proves that the scan queue, worker and storage worked together in this particular live run.
 
-==============================================================================
-SLIDE 12
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Live Render: Finding Evidence
-[TextBox 4 | x=12.35, y=0.34] 12
-[IMAGE] Picture 6 | x=0.82, y=1.55, w=8.28, h=2.47
-[TextBox 8 | x=9.60, y=1.58] HIGH
-[TextBox 9 | x=9.60, y=2.08] Severity
-[TextBox 11 | x=9.60, y=3.08] SQLite
-[TextBox 12 | x=9.60, y=3.58] Evidence
-[TextBox 16 | x=0.95, y=4.32] Standards links: OWASP WSTG-INPV-05 • ASVS V5
-[TextBox 14 | x=9.60, y=4.58] SQL FIX
-[TextBox 15 | x=9.60, y=5.08] Remediation
+SLIDE 13 | Live Render: Finding Evidence | 05:35–06:04
+Here is an example of a high-severity finding: database error disclosure. The tool records an error signature and suggests using parameterised queries and generic client-facing errors. The demo returns a simulated SQLite diagnostic, so the finding demonstrates error disclosure rather than proving SQL injection. This distinction is important when interpreting automated results.
 
-==============================================================================
-SLIDE 13
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Live Render: Issue Inbox
-[TextBox 4 | x=12.35, y=0.34] 13
-[IMAGE] Picture 6 | x=1.42, y=1.19, w=10.49, h=5.66
-[TextBox 7 | x=0.80, y=6.88] 44 active issues • severity • status • owner • due date
+SLIDE 14 | Live Render: Issue Inbox | 06:04–06:25
+The issue inbox shows forty-four active issues from the captured workspace, with severity, state, owner and due-date fields. These are operational issue records, not forty-four separate planted check IDs. This view supports prioritisation and accountability after scanning.
 
-==============================================================================
-SLIDE 14
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Live Render: Asset Inventory
-[TextBox 4 | x=12.35, y=0.34] 14
-[IMAGE] Picture 6 | x=0.82, y=1.49, w=8.28, h=3.12
-[TextBox 8 | x=9.60, y=1.52] 3
-[TextBox 9 | x=9.60, y=2.02] Assets found
-[TextBox 11 | x=9.60, y=3.02] 3
-[TextBox 12 | x=9.60, y=3.52] HTML pages
-[TextBox 14 | x=9.60, y=4.52] 200
-[TextBox 16 | x=0.95, y=4.82] 3 HTML assets • HTTP 200 • depth 0–1 • response time recorded
-[TextBox 15 | x=9.60, y=5.02] HTTP status
+SLIDE 15 | Live Render: Asset Inventory | 06:25–06:43
+The asset inventory records three HTML pages, their HTTP response status, depth and response time. This gives a visible record of the pages that the crawler reached and helps explain the actual coverage of the assessment.
 
-==============================================================================
-SLIDE 15
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Live Render: Exposure Map
-[TextBox 4 | x=12.35, y=0.34] 15
-[IMAGE] Picture 6 | x=0.82, y=1.55, w=8.28, h=2.61
-[TextBox 8 | x=9.60, y=1.58] 44
-[TextBox 9 | x=9.60, y=2.08] Active issues
-[TextBox 11 | x=9.60, y=3.08] 1
-[TextBox 12 | x=9.60, y=3.58] Target
-[TextBox 16 | x=0.95, y=4.50] The view connects the project, target, assets and active issues.
-[TextBox 14 | x=9.60, y=4.58] 3
-[TextBox 15 | x=9.60, y=5.08] Assets
+SLIDE 16 | Live Render: Exposure Map | 06:43–07:00
+The exposure map connects the project target, discovered assets and active issues. This gives a user a higher-level view of where findings are located and how they relate to the authorised assessment scope.
 
-==============================================================================
-SLIDE 16
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Live Render: Report Centre
-[TextBox 4 | x=12.35, y=0.34] 16
-[IMAGE] Picture 6 | x=1.42, y=1.19, w=10.49, h=5.66
-[TextBox 7 | x=0.80, y=6.88] 1 completed report • PDF + JSON • PDF 40 KB • SHA-256 recorded
+SLIDE 17 | Live Render: Report Centre | 07:00–07:24
+The report centre shows a completed report and recorded PDF and JSON exports. The PDF is approximately forty kilobytes, and the export ledger records a SHA-256 hash. This supports traceability of the generated report, although the hash alone does not establish the accuracy of the findings.
 
-==============================================================================
-SLIDE 17
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] Controlled Evaluation Results
-[TextBox 4 | x=12.35, y=0.34] 17
-[TextBox 6 | x=0.85, y=1.64] 20 / 20
-[TextBox 9 | x=3.85, y=1.64] 0
-[TextBox 12 | x=6.85, y=1.64] 0
-[TextBox 15 | x=9.85, y=1.64] 100%
-[TextBox 7 | x=0.85, y=2.30] Found
-[TextBox 10 | x=3.85, y=2.30] Missed
-[TextBox 13 | x=6.85, y=2.30] False alarms
-[TextBox 16 | x=9.85, y=2.30] Detection
-[TextBox 18 | x=0.85, y=3.78] 100%
-[TextBox 21 | x=3.85, y=3.78] 3.35s
-[TextBox 24 | x=6.85, y=3.78] 3.38s
-[TextBox 27 | x=9.85, y=3.78] 3
-[TextBox 19 | x=0.85, y=4.44] Precision
-[TextBox 22 | x=3.85, y=4.44] Insecure
-[TextBox 25 | x=6.85, y=4.44] Secure
-[TextBox 28 | x=9.85, y=4.44] Pages / site
-[TextBox 29 | x=0.80, y=5.75] One controlled pair of built-in demos. Results may differ on larger websites.
+SLIDE 18 | Controlled Evaluation Results | 07:24–08:02
+In the controlled fixture comparison, all twenty planted check IDs were detected, with zero missed checks and zero false positives on the secure fixture. That gives one hundred percent detection and precision under the stated test definition. The scans took about three point three five and three point three eight seconds. These results meet the proposal targets for this run, but the dataset is small and was designed around known checks. They do not establish accuracy on arbitrary websites.
 
-==============================================================================
-SLIDE 18
-==============================================================================
-[TextBox 2 | x=0.95, y=0.32] ZAP Cross-check and Next Steps
-[TextBox 4 | x=12.35, y=0.34] 18
-[TextBox 6 | x=0.95, y=1.54] 9
-[TextBox 9 | x=4.94, y=1.54] 11
-[TextBox 12 | x=8.93, y=1.54] 9
-[TextBox 7 | x=0.95, y=2.08] Mapped overlaps
-[TextBox 10 | x=4.94, y=2.08] Scanner-only
-[TextBox 13 | x=8.93, y=2.08] ZAP-only
-[TextBox 15 | x=1.05, y=3.36] What this means
-[TextBox 18 | x=7.08, y=3.36] Next steps
-[TextBox 16 | x=1.05, y=4.05] • Passive only • Approximate mapping • Different checks
-[TextBox 19 | x=7.08, y=4.05] • Repeat tests • Larger sites • Manual logic review
-[TextBox 20 | x=0.80, y=5.98] A working prototype is ready. The research evaluation continues.
+SLIDE 19 | ZAP Cross-check and Limitations | 08:02–08:40
+The passive ZAP comparison on the insecure fixture found nine mapped overlaps, eleven scanner-only check IDs and nine ZAP-only alerts. The secure fixture also produced four ZAP-only alerts. These figures are not directly comparable accuracy measures because the tools have different coverage and the title mapping is approximate. Manual review is required. Business logic, complex authorisation and authenticated journeys remain gaps. A token-like form field, for instance, does not prove server-side validation.
 
+SLIDE 20 | Next Steps and Project Plan | 08:40–09:13
+My next stage is to repeat the controlled runs and manually review the unmatched ZAP alerts. Then I will test larger authorised fixtures, including cases that are different from the original demo, and investigate coverage and false alarms. Finally, I will address confirmed problems, re-test and write up the results and limitations. I will keep the policy and evidence consistent to make the comparisons meaningful.
 
+SLIDE 21 | Conclusion | 09:13–09:36
+The project has reached a working prototype with live scanning, persistent issues and report generation. The initial controlled results are encouraging within their limited scope. The expected contribution is an explainable, authorised scanner that helps users track remediation. Broader testing and manual review are still required before drawing stronger conclusions.
 
-EXISTING SPEECH DOCUMENT
-Paragraphs: 51
+SLIDE 22 | References and Evidence | 09:36–09:50
+The academic studies, OWASP and NCSC guidance, and the repository evidence support the work presented here. Thank you for listening.
 
-[P1 | Title] Video presentation speaker script
-[P2 | Normal] Design and Development of a Python-Based Web Security Scanner for Automated Vulnerability Assessment Using Flask and React
-[P3 | Normal] CPS6001 Computer Science Dissertation · 18 slides · approximately 12 minutes
-[P5 | Heading 1] Slide 1 · Title 0:00–0:25
-[P6 | Normal] Hello. This presentation reports progress on my CPS6001 thesis project: the design and development of a Python-based web security scanner using Flask and React. The working application is called SentinelScope. I will first explain the research questions, then show what has been implemented, how the evaluation works, and what research work remains.
-[P7 | Heading 1] Slide 2 · Project overview 0:25–0:58
-[P8 | Normal] SentinelScope is a complete assessment workflow around a scanner. It includes user and workspace security, target ownership and permission, scan profiles, a worker-backed assessment, persistent issues and assets, remediation verification, reporting and platform operations. The code and product workflow are substantially implemented. That is different from saying the final dissertation analysis is complete; I will separate the implementation evidence from the research evidence.
-[P9 | Heading 1] Slide 3 · Background and gap 0:58–1:35
-[P10 | Normal] The problem is not simply a shortage of alerts. Scanner coverage varies, crawlers can miss application state, and a severity label does not necessarily explain what an analyst should do. Prior black-box scanner research motivates cautious claims about coverage and effectiveness. This project therefore concentrates on repeatable observations, evidence attached to each finding and practical remediation, while being open about what automation cannot assess.
-[P11 | Heading 1] Slide 4 · Aim and research questions 1:35–2:10
-[P12 | Normal] The aim is to build and evaluate a safe, explainable Python scanner inside a usable Flask and React workflow. Research question one asks how well it identifies common weaknesses in a controlled environment. I measure detection, false positives, duration and observed coverage. Research question two asks which tests can be automated reliably and which require human judgement, especially business logic, full authorization and complex logged-in journeys.
-[P13 | Heading 1] Slide 5 · Objective traceability 2:10–2:55
-[P14 | Normal] The proposal requested a standards-informed check catalogue, a Flask engine with more than ten checks, a React interface, paired secure and insecure targets, portable reports, evaluation against planted weaknesses and a comparison with OWASP ZAP Baseline. The repository contains the implementation for those technical objectives. Evaluation code is also present. Repeated evidence review and final dissertation writing remain, so implementation completion must not be reported as finished research conclusions.
-[P15 | Heading 1] Slide 6 · Implemented system 2:55–3:55
-[P16 | Normal] This slide inventories the application work that was missing from the earlier presentation. The platform includes password and session security, MFA and recovery, workspace isolation and roles, invitations, access review and audit. It governs projects, permission and target ownership, and keeps versioned scan profiles with policy snapshots. The scanner and worker protect target scope, crawl safely and record evidence. Findings become persistent issues and assets with ownership, due dates, remediation verification and change history. The platform also provides PDF, HTML and JSON reporting, ZAP comparison, scoped API keys, signed webhooks, schedules, backup and restore, operational metrics, a responsive React PWA, Docker and Render configuration. These are app capabilities; the demo pages are just controlled test targets.
-[P17 | Heading 1] Slide 7 · Architecture 3:55–4:35
-[P18 | Normal] The React progressive web app uses the Flask API for identity, role enforcement, preflight checks and scan control. SQLite in write-ahead-log mode stores workspace data and the durable job queue. A separate worker validates the target, follows bounded same-origin links and invokes independent checks. Results are normalized into evidence and issue history, then made available in reports. Each scan retains the target, selected profile version and policy snapshot so results can be interpreted later.
-[P19 | Heading 1] Slide 8 · Evaluation ground truth 4:35–5:13
-[P20 | Normal] The repository defines twenty expected check identifiers in tools/evaluate_demo.py before it measures a run. The code classifies a detection only when the expected check ID appears with FAIL or WARNING status. The secure and intentionally insecure fixture routes use the same scanner and profile. That gives a repeatable way to count true detections, missed planted checks and unexpected secure-site findings. These fixture routes are a research instrument; they are not the SentinelScope product itself, and they do not substitute for a representative production dataset.
-[P21 | Heading 1] Slide 9 · Safety and ethics 5:13–5:52
-[P22 | Normal] Every scan starts with an explicit permission acknowledgement and a governed target. DNS and address ranges are validated before requests; private, loopback, link-local and metadata destinations are blocked by default, and each redirect is checked again. Crawling stays same-origin and capped by page, depth, response size, timeout and pacing. A few active input probes are restricted to exact built-in Lab fixture routes. They send harmless values, do not exploit or extract data and do not modify records. This implements the proposal’s non-destructive and permissioned scope.
-[P23 | Heading 1] Slide 10 · Issue and asset lifecycle 5:52–6:35
-[P24 | Normal] A finding can become a persistent issue with a stable fingerprint, owner, due date, comments, risk review, first and last seen times and occurrence count. Analysts can triage issues in bulk and verify remediation with a linked re-scan. Asset inventory records target context, status, type, depth and timing, and later scans show additions, removals or changes. The exposure view connects only projects, targets, discovered assets, issues and accountable owners stored in the workspace. It does not claim internet-wide attack-surface discovery.
-[P25 | Heading 1] Slide 11 · Issue inbox capture 6:35–7:15
-[P26 | Normal] This is the authenticated local application, not an illustration. The inbox joins findings into a portfolio view with severity, scope, status, owner and SLA. This particular test workspace shows forty-four active issues associated with the local intentionally weak fixture. That count is only context for the screenshot. It is not one of the controlled paired-evaluation results.
-[P27 | Heading 1] Slide 12 · Completed scan capture 7:15–8:00
-[P28 | Normal] This real scan detail is from a separate local Lab run on 5 December. It records three discovered assets, a 289 millisecond duration and five high, fourteen medium and twenty-five low findings. A score of zero is expected because the route is intentionally insecure. This is product-output evidence, not the paired evaluation result. The next slide shows a different feature: generated report export and its provenance record.
-[P29 | Heading 1] Slide 13 · Report export evidence 8:00–8:25
-[P30 | Normal] This is the authenticated Report Center after creating a PDF report from the local fixture run. The page shows the completed report and the export ledger. The ledger records the format, target, time, file size and a SHA-256 digest, so an exported result can be traced back to its source run. It proves that report generation and export logging are implemented; it is not a detection metric.
-[P31 | Heading 1] Slide 14 · Responsive navigation 8:25–8:55
-[P32 | Normal] The React progressive web app also has a mobile navigation dock. This crop is from the authenticated Issues screen at a 390-pixel viewport. The bottom navigation keeps Dashboard, Issues, Scans and Settings available and places less frequent sections under More. The repository’s CI includes desktop Chromium and Pixel 7 journeys for workspace and assessment flows. This screenshot is actual UI evidence, not a generated mock-up.
-[P33 | Heading 1] Slide 15 · Evaluation measures 8:55–9:35
-[P34 | Normal] The paired evaluation records true positives, false negatives, false positives, precision, duration and page or asset coverage. The proposal asks for at least ninety percent detection, no more than one false positive on the secure fixture and about sixty seconds for a typical scan. The sixty-second gate here is applied only to the small fixtures. OWASP ZAP Baseline is compared separately and passively; title mapping helps a person review differences but does not prove equal coverage. JSON artifacts are retained for evidence.
-[P35 | Heading 1] Slide 16 · Preliminary paired result 9:35–10:20
-[P36 | Normal] One early local pair detected twenty of twenty planted check IDs on the intentionally weak fixture, with zero false positives on the secure fixture. The runs took 397 and 488 milliseconds. That is encouraging evidence for these small fixtures and meets the proposal thresholds in that one pair. It is not a general detection rate or a live-site benchmark. I still need repeated runs, variation analysis and reviewed ZAP artifacts before drawing a final thesis conclusion.
-[P37 | Heading 1] Slide 17 · Limitations and remaining work 10:20–11:10
-[P38 | Normal] The scanner can flag configuration and response signals, but it cannot determine business logic or complex authorisation rules from a bounded black-box pass. A token-like field does not prove server-side CSRF validation; an error signature does not prove SQL injection; and a reflected marker does not prove exploitable XSS. Those cases need human assessment. The remaining thesis work is to repeat the paired runs, review ZAP differences, analyse variance and limitations, and finish the discussion and dissertation by 7 May 2027.
-[P39 | Heading 1] Slide 18 · Conclusion 11:10–11:45
-[P40 | Normal] The repository now contains a broad assessment platform: governed accounts, projects and targets, safe profiles and scanning, persistent issues and assets, reporting and operations. The remaining work is to repeat and review the evaluation evidence, analyse its limits, and complete the dissertation. The contribution is evidence-linked configuration review with a clear boundary around what automation can establish. It does not certify that a website is secure. Thank you.
-[P41 | Heading 1] Delivery notes
-[P42 | List Bullet] Make the distinction between the implemented SentinelScope platform and its two built-in evaluation fixtures explicit.
-[P43 | List Bullet] Describe the early 20/20 result as one local controlled run. Do not generalise it to typical websites or present proposal thresholds as achieved across repeated runs.
-[P44 | List Bullet] The 289 ms application screenshot is a separate live UI scan from the 397 ms / 488 ms paired-fixture measurement.
-[P45 | List Bullet] Do not claim OWASP/NCSC certification, exploit testing, SQL injection proof, XSS proof, or complete business-logic coverage.
-[P46 | List Bullet] Replace the slide 1 name, registration number and supervisor placeholders before recording.
-[P47 | Heading 1] Selected references
-[P48 | List Bullet] Bau, J. et al. (2010). State of the art: automated black-box web application vulnerability testing. IEEE Symposium on Security and Privacy.
-[P49 | List Bullet] Doupé, A., Cova, M. & Vigna, G. (2010). Why Johnny can’t pentest: an analysis of black-box web vulnerability scanners. DIMVA.
-[P50 | List Bullet] OWASP. Web Security Testing Guide (WSTG); Application Security Verification Standard (ASVS).
-[P51 | List Bullet] National Cyber Security Centre. Web Check; Vulnerability scanning tools and services; Building and operating a secure online service.
-[TABLE 1]
-Before recording: replace the student name, registration number and supervisor placeholders on slide 1. The supplied proposal left these details blank.
+References
+Doupé, A., Cova, M. and Vigna, G. (2010). Why Johnny Can’t Pentest: An Analysis of Black-box Web Vulnerability Scanners. https://seclab.cs.ucsb.edu/publications/doup%C3%A92010why_johnny/
+Bau, J., Bursztein, E., Gupta, D. and Mitchell, J. (2010). State of the Art: Automated Black-Box Web Application Vulnerability Testing. https://elie.net/publication/state-of-the-art-automated-black-box-web-application-vulnerability-testing
+OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/
+OWASP ASVS: https://owasp.org/www-project-application-security-verification-standard/
+NCSC Web Check: https://www.ncsc.gov.uk/sites/default/files/pdfs/publication/web-check.pdf
+ZAP Baseline: https://www.zaproxy.org/docs/docker/baseline-scan/
+Project evidence: https://github.com/RlM100always/Web-Security-Scanner/blob/main/presentations/EVIDENCE_README.md
+Capture run: https://github.com/RlM100always/Web-Security-Scanner/actions/runs/47679397109
